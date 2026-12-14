@@ -6,6 +6,8 @@ forge = "67.0.4"
 fabricApi = "0.169.4+26.4"
 fabricLoader = "0.20.1"
 balm = "26.4.0.3"
+# Kuma ships inside Balm; only needed explicitly to run the Forge dev environment.
+kuma = "26.4.0.3"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -14,6 +16,7 @@ balmCommon = { module = "net.blay09.mods:balm-common", version.ref = "balm" }
 balmNeoForge = { module = "net.blay09.mods:balm-neoforge", version.ref = "balm" }
 balmForge = { module = "net.blay09.mods:balm-forge", version.ref = "balm" }
 balmFabric = { module = "net.blay09.mods:balm-fabric", version.ref = "balm" }
+kumaForge = { module = "net.blay09.mods:kuma-api-forge", version.ref = "kuma" }
 
 neoForm = { module = "net.neoforged:neoform", version.ref = "neoForm" }
 neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }

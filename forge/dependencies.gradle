@@ -2,4 +2,6 @@ dependencies {
     implementation(libs.balmForge) {
         changing = libs.versions.balm.get().endsWith("SNAPSHOT")
     }
+    // Balm's Forge artifact resolves to its slim jar in dev, so its bundled Kuma has to be provided for runClient/runServer.
+    runtimeOnly(libs.kumaForge)
 }
