@@ -3,7 +3,6 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -20,10 +19,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SlimeSpikes extends SlimeBlock implements Spike {
 
-    public SlimeSpikes(ResourceKey<Block> id) {
-        super(Properties.ofFullCopy(Blocks.SLIME_BLOCK)
-                .setId(id)
-        );
+    public SlimeSpikes(Properties properties) {
+        super(properties);
+    }
+
+    public static Properties createProperties() {
+        return Properties.ofFullCopy(Blocks.SLIME_BLOCK);
     }
 
     @Override

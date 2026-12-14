@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "y": "minecraft:pale_oak_planks"
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "id": "simple_spikes:pale_oak_spikes",
+    "count": 3
+  }
+}

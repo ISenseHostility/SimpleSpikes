@@ -1,7 +1,7 @@
 package tech.jarno.simple_spikes;
 
-import net.blay09.mods.balm.api.config.reflection.Comment;
-import net.blay09.mods.balm.api.config.reflection.Config;
+import net.blay09.mods.balm.platform.config.reflection.Comment;
+import net.blay09.mods.balm.platform.config.reflection.Config;
 
 @Config(SimpleSpikes.MOD_ID)
 public class SimpleSpikesConfig {

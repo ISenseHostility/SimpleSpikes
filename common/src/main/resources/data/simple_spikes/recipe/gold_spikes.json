@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": "minecraft:gold_block",
+    "y": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "id": "simple_spikes:gold_spikes",
+    "count": 3
+  }
+}

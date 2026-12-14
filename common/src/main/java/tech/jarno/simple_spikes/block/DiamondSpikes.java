@@ -3,7 +3,6 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,11 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class DiamondSpikes extends AbstractSpike {
 
-    public DiamondSpikes(ResourceKey<Block> id) {
-        super(Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)
-                .requiresCorrectToolForDrops()
-                .setId(id)
-        );
+    public DiamondSpikes(Properties properties) {
+        super(properties);
+    }
+
+    public static Properties createProperties() {
+        return Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)
+                .requiresCorrectToolForDrops();
     }
 
     @Override

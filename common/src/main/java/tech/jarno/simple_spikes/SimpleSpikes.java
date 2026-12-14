@@ -1,15 +1,17 @@
 package tech.jarno.simple_spikes;
 
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.block.BalmBlocks;
-import net.blay09.mods.balm.api.config.BalmConfig;
-import net.blay09.mods.balm.api.item.BalmItems;
-import net.blay09.mods.balm.api.module.BalmModule;
-import net.minecraft.resources.ResourceLocation;
+import net.blay09.mods.balm.Balm;
+import net.blay09.mods.balm.platform.config.BalmConfig;
+import net.blay09.mods.balm.platform.module.BalmModule;
+import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
+import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tech.jarno.simple_spikes.block.ModBlocks;
 import tech.jarno.simple_spikes.item.ModItems;
+
+import java.util.Objects;
 
 public class SimpleSpikes implements BalmModule {
 
@@ -17,12 +19,12 @@ public class SimpleSpikes implements BalmModule {
 
     public static final String MOD_ID = "simple_spikes";
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static SimpleSpikesConfig config() {
-        return Balm.getConfig().getActiveConfig(SimpleSpikesConfig.class);
+        return Objects.requireNonNull(Balm.config().getActiveConfig(SimpleSpikesConfig.class));
     }
 
     @Override
@@ -31,17 +33,17 @@ public class SimpleSpikes implements BalmModule {
     }
 
     @Override
-    public void registerItems(BalmItems items) {
-        ModItems.initialize(items);
-    }
-
-    @Override
-    public void registerBlocks(BalmBlocks blocks) {
+    public void registerBlocks(BalmBlockRegistrar blocks) {
         ModBlocks.initialize(blocks);
     }
 
     @Override
-    public ResourceLocation getId() {
+    public void registerCreativeModeTabs(BalmCreativeModeTabRegistrar creativeModeTabs) {
+        ModItems.initialize(creativeModeTabs);
+    }
+
+    @Override
+    public Identifier getId() {
         return id("common");
     }
 }
