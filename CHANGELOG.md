@@ -6,6 +6,7 @@
 
 - ⬆️ Updated to Minecraft 26.4 and Balm 26.4 (requires Java 25).
 - 🐛 Fixed recipes, loot tables and mining tool tags not loading.
+- ⏸️ Forge builds are paused for 26.x until Balm's Forge support can register blocks again. Fabric and NeoForge are available.
 
 ---
 
