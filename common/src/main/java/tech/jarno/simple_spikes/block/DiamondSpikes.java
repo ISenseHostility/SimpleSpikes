@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +31,7 @@ public class DiamondSpikes extends AbstractSpike {
                     .lookupOrThrow(Registries.DAMAGE_TYPE)
                     .getOrThrow(getType().getDamageType());
 
-            stepper.hurtServer((ServerLevel) level, new DamageSource(spikeDamageType), Mth.clamp(getType().getDamage(), 0, stepper.getHealth() - 1));
+            stepper.hurtServer((ServerLevel) level, new DamageSource(spikeDamageType), Math.max(0f, Math.min(getType().getDamage(), stepper.getHealth() - 1)));
         }
     }
 

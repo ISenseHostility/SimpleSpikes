@@ -11,7 +11,7 @@ public class CopperSpikes extends AbstractSpike {
     }
 
     public static BlockBehaviour.Properties createProperties() {
-        return BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected())
                 .requiresCorrectToolForDrops();
     }
 
