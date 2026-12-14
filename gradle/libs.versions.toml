@@ -1,11 +1,11 @@
 [versions]
-minecraft = "26.4"
-neoForm = "26.4-1"
-neoForge = "26.4.0.31-beta"
-forge = "67.0.4"
-fabricApi = "0.169.4+26.4"
+minecraft = "26.3"
+neoForm = "26.3-1"
+neoForge = "26.3.0.119"
+forge = "66.1.11"
+fabricApi = "0.169.4+26.3"
 fabricLoader = "0.20.1"
-balm = "26.4.0.3"
+balm = "26.3.0.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
