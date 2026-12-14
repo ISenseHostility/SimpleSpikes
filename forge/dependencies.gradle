@@ -1,7 +1,10 @@
 dependencies {
-    implementation(libs.balmForge) {
+    compileOnly(libs.balmForge) {
         changing = libs.versions.balm.get().endsWith("SNAPSHOT")
     }
-    // Balm's Forge artifact resolves to its slim jar in dev, so its bundled Kuma has to be provided for runClient/runServer.
-    runtimeOnly(libs.kumaForge)
+    // Balm's default Forge variant is a slim jar that declares, but does not contain, its jar-in-jar dependencies (Kuma).
+    // Run against the full jar instead so runClient/runServer can resolve them.
+    runtimeOnly("${libs.balmForge.get().module}:${libs.versions.balm.get()}@jar") {
+        changing = libs.versions.balm.get().endsWith("SNAPSHOT")
+    }
 }
