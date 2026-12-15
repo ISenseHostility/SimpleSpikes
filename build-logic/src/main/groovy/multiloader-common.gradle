@@ -69,7 +69,14 @@ tasks.withType(Javadoc).configureEach {
 }
 
 repositories {
-    mavenCentral()
+    mavenCentral {
+        content {
+            // Balm and NeoForge are never published to Maven Central. Skipping it for them avoids needless
+            // requests, which Maven Central rate-limits (HTTP 429) on shared CI runners.
+            excludeGroupAndSubgroups("net.blay09.mods")
+            excludeGroupAndSubgroups("net.neoforged")
+        }
+    }
     // https://docs.gradle.org/current/userguide/declaring_repositories.html#declaring_content_exclusively_found_in_one_repository
     exclusiveContent {
         forRepository {
