@@ -23,10 +23,8 @@ jobs:
             const includeFabric = gradleProperties.match(/^(?!#)include_fabric\s*=\s*true/m);
             const includeForge = gradleProperties.match(/^(?!#)include_forge\s*=\s*true/m);
             const includeNeoForge = gradleProperties.match(/^(?!#)include_neoforge\s*=\s*true/m);
-            const mavenSnapshots = gradleProperties.match(/^(?!#)maven_snapshots\s*=\s*(.+)/m);
             return {
-              loader: ['common', includeFabric ? 'fabric' : false, includeForge ? 'forge' : false, includeNeoForge ? 'neoforge' : false].filter(Boolean),
-              task: [mavenSnapshots ? 'publish' : 'build']
+              loader: ['common', includeFabric ? 'fabric' : false, includeForge ? 'forge' : false, includeNeoForge ? 'neoforge' : false].filter(Boolean)
             };
   publish-snapshot:
     runs-on: ubuntu-latest
@@ -55,6 +53,6 @@ jobs:
           version: ${{ steps.extract-version.outputs.version }}
           bump: revision
         id: bump-version
-      - name: Publish
-        run: ./gradlew :${{ matrix.loader }}:${{ matrix.task }} '-Pversion=${{ steps.bump-version.outputs.version }}-SNAPSHOT' '-PmavenUsername=${{ secrets.MAVEN_USER }}' '-PmavenPassword=${{ secrets.MAVEN_PASSWORD }}'
+      - name: Build
+        run: ./gradlew :${{ matrix.loader }}:build '-Pversion=${{ steps.bump-version.outputs.version }}-SNAPSHOT'
     needs: prepare-matrix
