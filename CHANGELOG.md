@@ -2,7 +2,7 @@
 
 ---
 
-## 26.1.0.0
+## 26.1.0.1
 
 - ⬆️ Updated to Minecraft 26.1 and Balm 26.1 (requires Java 25).
 - 🐛 Fixed recipes, loot tables and mining tool tags not loading.
