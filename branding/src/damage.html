@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes: damage chart</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; }
+  .cell { position: absolute; }
+  .cell b {
+    position: absolute; white-space: nowrap;
+    font: 48px/0.8 'Jersey 10', sans-serif; font-weight: normal; color: var(--mist);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink),
+      4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 0 8px 0 var(--ink);
+  }
+  .cell .tag {
+    position: absolute; white-space: nowrap;
+    font: 700 20px/1 'Silkscreen', monospace; letter-spacing: 2px; color: var(--ink);
+    padding: 6px 10px 6px 12px; border: 4px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+  }
+  .cell .dmg { position: absolute; white-space: nowrap; font: 700 20px/1 'Silkscreen', monospace; letter-spacing: 2px; color: var(--mist-dim); }
+</style>
+</head>
+<body>
+<div id="art"><div class="layer" id="labels"></div></div>
+<script>
+  const { C, canvas, px, rect, draw, S, frame, scaled, bricks, textures, ready } = PX;
+  const SCALE = 4, W = 400, COL = 196, ROW = 26, TOP = 4;
+
+  // Damage is in half hearts, as in Spike.Type.
+  const SPIKES = [
+    { tex: 'oak', name: 'Wooden', dmg: 1, tag: '11 woods', tagColor: '#c29d62' },
+    { tex: 'stone', name: 'Stone', dmg: 2, tag: '+ cobble', tagColor: '#a6a6a6' },
+    { tex: 'copper', name: 'Copper', dmg: 3 },
+    { tex: 'iron', name: 'Iron', dmg: 3 },
+    { tex: 'gold', name: 'Gold', dmg: 3, tag: 'Never kills', tagColor: '#ffd83e' },
+    { tex: 'diamond', name: 'Diamond', dmg: 6, tag: 'Never kills', tagColor: '#4bede6' },
+    { tex: 'netherite', name: 'Netherite', dmg: 10, tag: 'Ignores armor', tagColor: '#ff7b6b' },
+    { tex: 'slime', name: 'Slime', dmg: 3, tag: 'Bouncy', tagColor: '#befe8e' },
+  ];
+  const ROWS = Math.ceil(SPIKES.length / 2);
+  const H = TOP + ROWS * ROW + 4;
+  document.getElementById('art').style.height = H * SCALE + 'px';
+
+  textures(SPIKES.map((s) => s.tex)).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const inside = frame(c, W, H, 4, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+    bricks(c, 0, 0, W, H, { bw: 16, bh: 8, seed: 12, tone: () => 0.14, mask: inner });
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.w6); px(c, x, H - 2, C.w0); }
+
+    SPIKES.forEach((s, k) => {
+      const col = k % 2, row = Math.floor(k / 2);
+      const x0 = 4 + col * (COL + 0), y0 = TOP + row * ROW;
+      // Cell panel: a recessed stone tile.
+      rect(c, x0 + 1, y0 + 1, COL - 2, ROW - 2, C.w2);
+      rect(c, x0 + 1, y0 + 1, COL - 2, 1, C.ink); rect(c, x0 + 1, y0 + 1, 1, ROW - 2, C.ink);
+      rect(c, x0 + 2, y0 + ROW - 2, COL - 3, 1, C.w4); rect(c, x0 + COL - 2, y0 + 2, 1, ROW - 3, C.w4);
+
+      // Inventory slot with the in-game texture.
+      const sx = x0 + 4, sy = y0 + 3;
+      rect(c, sx, sy, 20, 20, C.w1);
+      rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
+      rect(c, sx + 1, sy + 19, 19, 1, C.w5); rect(c, sx + 19, sy + 1, 1, 19, C.w5);
+      c.drawImage(tex[s.tex], 0, 0, 16, 16, sx + 2, sy + 2, 16, 16);
+
+      // A health bar of five hearts: how much of it one hit takes.
+      for (let i = 0; i < 5; i++) {
+        const left = s.dmg - i * 2;
+        draw(c, S.heart(left >= 2 ? 1 : left === 1 ? 0.5 : 0), x0 + 28 + i * 8, y0 + 15);
+      }
+
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.style.left = x0 * SCALE + 'px';
+      cell.style.top = y0 * SCALE + 'px';
+      cell.style.width = COL * SCALE + 'px';
+      cell.style.height = ROW * SCALE + 'px';
+      const hearts = s.dmg / 2;
+      const amount = (hearts === 0.5 ? '½' : String(Math.floor(hearts)) + (hearts % 1 ? '½' : '')) + (hearts > 1 ? ' hearts' : ' heart');
+      cell.innerHTML = `<b style="left:${29 * SCALE}px; top:${4 * SCALE}px">${s.name}</b>`
+        + `<span class="dmg" style="left:${71 * SCALE}px; top:${16 * SCALE + 2}px">${amount}</span>`
+        + (s.tag ? `<span class="tag" style="right:${6 * SCALE}px; top:${4 * SCALE}px; background:${s.tagColor}">${s.tag}</span>` : '');
+      document.getElementById('labels').appendChild(cell);
+    });
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

@@ -30,3 +30,4 @@ common/src/generated/resources/.cache
 .env
 # branding renderer
 node_modules
+package-lock.json

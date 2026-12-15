@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes: section header</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 160px; }
+  .title { position: absolute; left: 200px; top: 22px; }
+  .wordmark { font-size: 104px; --o: 6px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back"></span>
+      <span class="front"><i class="steel"></i></span>
+    </div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, draw, S, frame, scaled, bricks, spikeFloor, motes, textures, ready, param } = PX;
+  const W = 200, H = 20, SCALE = 8;
+  const title = param('title', 'Section');
+  const iconName = param('icon', 'star');
+  const spike = param('spike', 'iron');
+  document.querySelector('.back').textContent = title;
+  document.querySelector('.front i').textContent = title;
+
+  Promise.all([textures([spike]), document.fonts.ready]).then(([tex]) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const inside = frame(c, W, H, 3, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+    // Dungeon wall, a little brighter behind the icon.
+    const tone = (x, y) => Math.max(0.12, 0.4 - Math.hypot(x - 12, (y - 10) * 1.5) / 60);
+    bricks(c, 0, 0, W, H, { bw: 12, bh: 6, seed: title.length * 7 + 3, tone, mask: inner });
+
+    // Bevel: a lit top edge, deep shadow at the bottom.
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.w6); px(c, x, H - 2, C.w0); }
+
+    // After the title, a floor of this section's spikes slides in.
+    const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
+    const x1 = W - 3;
+    spikeFloor(c, tex[spike], titleEnd, x1, H - 3, { fade: Math.min(40, (x1 - titleEnd) * 0.6), mask: inner });
+    motes(c, titleEnd, 3, x1 - titleEnd, 5, (x1 - titleEnd) * 0.05, title.length * 31 + 5, (x, y) => !inner(x, y));
+
+    // Icon slot on the left.
+    const icons = {
+      spike: () => S.miniBlock(),
+      star: () => S.star(),
+      heart: () => S.bigHeart(),
+      grid: () => PX.outlined(S.grid(), C.ink),
+      arrow: () => S.download(),
+      scroll: () => S.scroll(),
+      question: () => S.question(),
+      hammer: () => S.hammer(),
+      bubble: () => S.bubble(),
+      puzzle: () => S.puzzle(),
+    };
+    const spr = icons[iconName]();
+    const slot = { x: 3, y: 1, w: 18, h: 18 };
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.max(1, Math.floor((slot.h - spr.h) / 2)));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

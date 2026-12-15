@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes: every spike</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; }
+  .label { position: absolute; left: 36px; display: flex; flex-direction: column; gap: 6px; }
+  .label b {
+    font: 48px/0.8 'Jersey 10', sans-serif; font-weight: normal; color: var(--mist);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink),
+      4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 0 8px 0 var(--ink);
+  }
+  .label span { font: 700 15px/1 'Silkscreen', monospace; letter-spacing: 2px; color: var(--lime); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="art"><div class="layer" id="labels"></div></div>
+<script>
+  const { C, canvas, px, rect, frame, scaled, bricks, textures, ready } = PX;
+  const SCALE = 4, W = 400, ROW = 24, SLOT = 21, X0 = 98;
+
+  // Every spike in the mod, by material. Names are texture files.
+  const SHELVES = [
+    ['Wooden', ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'crimson', 'warped']],
+    ['Stone & metal', ['stone', 'cobblestone', 'copper', 'iron', 'gold']],
+    ['The good stuff', ['diamond', 'netherite', 'slime']],
+  ];
+  const H = SHELVES.length * ROW + 8;
+  document.getElementById('art').style.height = H * SCALE + 'px';
+
+  textures(SHELVES.flatMap(([, items]) => items)).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const inside = frame(c, W, H, 4, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+    bricks(c, 0, 0, W, H, { bw: 16, bh: 8, seed: 31, tone: () => 0.16, mask: inner });
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.w6); px(c, x, H - 2, C.w0); }
+
+    SHELVES.forEach(([title, items], r) => {
+      const y0 = 4 + r * ROW;
+      // A stone shelf under each row.
+      if (r > 0) for (let x = 2; x < W - 2; x++) { px(c, x, y0 - 1, C.w0); px(c, x, y0, C.w5); }
+
+      items.forEach((name, i) => {
+        const sx = X0 + i * SLOT, sy = y0 + 2;
+        rect(c, sx, sy, 20, 20, C.w1);
+        rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
+        rect(c, sx + 1, sy + 19, 19, 1, C.w5); rect(c, sx + 19, sy + 1, 1, 19, C.w5);
+        c.drawImage(tex[name], 0, 0, 16, 16, sx + 2, sy + 2, 16, 16);
+      });
+
+      const label = document.createElement('div');
+      label.className = 'label';
+      label.style.top = (y0 + 6) * SCALE + 'px';
+      label.innerHTML = `<b>${title.replace('&', '&amp;')}</b><span>${items.length} spike${items.length > 1 ? 's' : ''}</span>`;
+      document.getElementById('labels').appendChild(label);
+    });
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

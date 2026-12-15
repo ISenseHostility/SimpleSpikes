@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes: banner</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 512px; }
+  .title { position: absolute; left: 600px; top: 14px; }
+  .wordmark { font-size: 168px; --o: 8px; }
+  .tagline {
+    position: absolute; left: 608px; top: 200px;
+    font: 500 34px/1.3 'Pixelify Sans', sans-serif;
+    color: var(--mist);
+    --s: 4px;
+  }
+  .tagline b { color: var(--lime); font-weight: 500; }
+  .chips { position: absolute; left: 608px; top: 296px; display: flex; gap: 16px; }
+  .chip { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back">Simple Spikes</span>
+      <span class="front"><i class="steel">Simple</i> <i class="lime">Spikes</i></span>
+    </div>
+    <div class="tagline px-outline">Mob farms, traps and base defense,<br><b>from wooden jabs to armor-piercing netherite!</b></div>
+    <div class="chips"><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">NeoForge</span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, draw, S, frame, scaled, bricks, torchlight, floor, vines, motes, isoBlock, textures, itemSprite, dither, ready } = PX;
+  const W = 200, H = 64, SCALE = 8, FLOOR = 56;
+
+  const LINEUP = ['oak', 'stone', 'copper', 'iron', 'gold', 'diamond', 'netherite', 'slime'];
+
+  textures(LINEUP).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const inside = frame(c, W, H, 4, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+    // Torch-lit dungeon wall, darker towards the ceiling.
+    const torches = [{ x: 9, y: 22, r: 30 }, { x: 190, y: 22, r: 26 }];
+    const light = torchlight(torches, { base: 0.26, falloff: (x, y) => Math.max(0, (14 - y) / 60) });
+    bricks(c, 0, 0, W, FLOOR, { bw: 12, bh: 6, seed: 21, tone: light.tone, ramp: light.ramp, mask: inner });
+
+    // Floor, lit where the torches reach.
+    floor(c, 1, FLOOR, W - 2, H - FLOOR - 1, {
+      seed: 5, mask: inner,
+      lit: (x) => Math.max(0, ...torches.map((k) => 1 - Math.abs(x - k.x) / (k.r * 0.9))),
+    });
+
+    // Cobwebs in the corners, vines creeping in from the ceiling.
+    draw(c, S.web(), 1, 1);
+    draw(c, S.web(), W - 10, 1, { flip: true });
+    vines(c, 52, 1, [6, 11, 4, 8], 7);
+    vines(c, 172, 1, [4, 7, 3], 9);
+
+    // A little dust in the torchlight.
+    motes(c, 2, 4, 66, 40, 14, 3, (x, y) => !inner(x, y) || Math.hypot(x - 33, y - 30) < 18);
+
+    // The hero: the lime spike block from the icon, standing on the floor.
+    const top = FLOOR - 1 - 17 - 6;
+    for (let x = 14; x < 53; x++) { // its shadow on the floor
+      const d = Math.abs(x + 0.5 - 33) / 19;
+      if (d < 1) { px(c, x, FLOOR, dither(x, FLOOR, 1 - d, C.w3, C.w1)); px(c, x, FLOOR + 1, C.w1); }
+    }
+    isoBlock(c, 33, top, { half: 17, depth: 6, grid: 2, coneW: 7, cone: (d) => (d < 0.75 ? 17 : d < 1.25 ? 14 : 11) });
+
+    // A slime, sent flying by the spikes: motion lines under it.
+    const slime = S.slime();
+    draw(c, slime, 27, 2);
+    [[29, 16, 3], [33, 17, 2], [37, 16, 3]].forEach(([x, y, n]) => {
+      for (let j = 0; j < n; j++) px(c, x, y + j, j === 0 ? C.limeLight : C.limeDark);
+    });
+
+    // The in-game spikes, lined up along the floor under the title.
+    LINEUP.forEach((name, i) => {
+      const spr = itemSprite(tex[name]);
+      draw(c, spr, 76 + i * 14, FLOOR - spr.h + 1);
+    });
+
+    // Wall torches.
+    torches.forEach((k) => draw(c, S.torch(), k.x - 3, k.y - 4));
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

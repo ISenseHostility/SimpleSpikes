@@ -1,36 +1,53 @@
-![Simple Spikes: all about spikes!](https://www.bisecthosting.com/images/CF/Simple_Spikes/BH_NU_HEADER.webp)
+<p align="center"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/banner.png" alt="Simple Spikes" width="100%"></p>
 
-[![Downloads on CurseForge](https://img.shields.io/curseforge/dt/662608?style=for-the-badge&logo=curseforge&logoColor=befe8e&label=downloads&labelColor=202b3c&color=befe8e)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes) [![Downloads on Modrinth](https://img.shields.io/modrinth/dt/O7nYnkoe?style=for-the-badge&logo=modrinth&logoColor=befe8e&label=downloads&labelColor=202b3c&color=befe8e)](https://modrinth.com/mod/simple-spikes)
+<p align="center">
+<a href="https://fabricmc.net/use/"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
+<a href="https://files.minecraftforge.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
+<a href="https://neoforged.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
+<a href="https://modrinth.com/mod/balm"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
+<a href="https://github.com/ISenseHostility/SimpleSpikes"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/github.png" alt="Source on GitHub" height="40"></a>
+</p>
 
-![About](https://www.bisecthosting.com/images/CF/Simple_Spikes/BH_NU_BANNER1.webp)
+<p align="center"><b>All about spikes! 19 craftable spike blocks for mob farms, base defense and traps, from wooden jabs to armor-piercing netherite.</b></p>
 
-**Simple Spikes** adds 19 spike blocks to Minecraft. Anything that walks onto a spike gets hurt, and every material hits differently: wooden spikes give a light jab, gold and diamond spikes wear mobs down without killing them, netherite spikes go straight through armor, and slime spikes send their victims bouncing.
+**Simple Spikes** adds **19 spike blocks** to Minecraft. Anything that walks onto a spike gets hurt, and every material hits differently: wooden spikes give a light jab, gold and diamond spikes wear mobs down without killing them, netherite spikes go straight through armor, and slime spikes send their victims bouncing.
 
-Use them to finish off a mob farm, guard the front door, or turn a hallway into a nasty surprise. Spikes are crafted from plain vanilla materials.
+Use them to finish off a mob farm, guard the front door, or turn a hallway into a nasty surprise. Every spike is crafted from plain vanilla materials.
 
-[![Built for Fabric](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/fabric.png)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes/files) [![Built for NeoForge](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/neoforge.png)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes/files) [![Built for Forge](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/forge.png)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes/files) [![Requires Balm](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/balm.png)](https://www.curseforge.com/minecraft/mc-mods/balm)
+![All 19 spikes: eleven wooden ones, stone, cobblestone, copper, iron, gold, diamond, netherite and slime](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/lineup.png)
 
-![Features](https://www.bisecthosting.com/images/CF/Simple_Spikes/BH_NU_BANNER2.webp)
+![Features](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/features.png)
 
-## 🗡️ The spikes
+- **🗡️ 19 spikes:** one for each of the 11 wood types, plus stone, cobblestone, copper, iron, gold, diamond, netherite and slime.
+- **❤️ Every material hits differently:** from a ½-heart jab with wood up to 5 hearts a hit with netherite.
+- **🌾 Farm-friendly gold and diamond:** they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.
+- **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
+- **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
+- **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
+- **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
+- **🌐 Multi-loader:** available for Fabric, Forge and NeoForge, powered by Balm.
 
-| Spike | Damage | What makes it special |
-|:-:|:-:|---|
-| ![Wooden Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/wooden.png)<br>**Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Crimson and Warped), so it matches any build. |
-| ![Stone Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/stone.png)<br>**Stone & Cobblestone** | 1 ❤️ | Twice the bite of wood. |
-| ![Copper Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/copper.png)<br>**Copper** | 1½ ❤️ | Your first metal spikes. |
-| ![Iron Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/iron.png)<br>**Iron** | 1½ ❤️ | The classic, and the base for Diamond Spikes. |
-| ![Gold Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/gold.png)<br>**Gold** | 1½ ❤️ | **Never kills.** Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops. |
-| ![Diamond Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/diamond.png)<br>**Diamond** | 3 ❤️ | **Never kills** either, but gets mobs down to ½ ❤️ twice as fast. |
-| ![Netherite Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/netherite.png)<br>**Netherite** | 5 ❤️ | **Ignores armor.** The strongest spike, for anything that came prepared. |
-| ![Slime Spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/spikes/slime.png)<br>**Slime** | 1½ ❤️ | **Bouncy.** Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down. |
+![The spikes](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/the-spikes.png)
 
-Damage is per hit, and spikes keep hitting for as long as something stands on them.
+![Damage per hit: wooden ½ heart, stone 1, copper, iron, gold and slime 1½, diamond 3, netherite 5](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/damage.png)
 
-## 🔨 Crafting
+| | Spike | Damage | What makes it special |
+| :-: | --- | :-: | --- |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Crimson and Warped), so it matches any build. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/stone.png" alt="" width="32" height="32"> | **Stone & Cobblestone** | 1 ❤️ | Twice the bite of wood. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | Your first metal spikes. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/iron.png" alt="" width="32" height="32"> | **Iron** | 1½ ❤️ | The classic, and the base for Diamond Spikes. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/gold.png" alt="" width="32" height="32"> | **Gold** | 1½ ❤️ | **Never kills.** Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/diamond.png" alt="" width="32" height="32"> | **Diamond** | 3 ❤️ | **Never kills** either, but gets mobs down to ½ ❤️ twice as fast. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/netherite.png" alt="" width="32" height="32"> | **Netherite** | 5 ❤️ | **Ignores armor.** The strongest spike, for anything that came prepared. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/slime.png" alt="" width="32" height="32"> | **Slime** | 1½ ❤️ | **Bouncy.** Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down. |
+
+Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step.
+
+![Crafting](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/crafting.png)
 
 | Spike | Recipe | Makes |
-|---|---|:-:|
+| --- | --- | :-: |
 | Wooden & Stone | 3 planks (or stone) in an arch: one on top, two below | 3 |
 | Copper, Iron & Gold | 3 ingots around a block of the same metal | 3 |
 | Slime | 3 slimeballs around a block of iron | 3 |
@@ -39,19 +56,38 @@ Damage is per hit, and spikes keep hitting for as long as something stands on th
 
 Wooden spikes are mined with an axe, everything else with a pickaxe.
 
-## 📦 Requirements
+![Installation](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/installation.png)
 
-- [**Balm**](https://www.curseforge.com/minecraft/mc-mods/balm) on every loader
-- [**Fabric API**](https://www.curseforge.com/minecraft/mc-mods/fabric-api) on Fabric
+1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for your Minecraft version.
+2. Download [**Balm**](https://modrinth.com/mod/balm) (required on every loader) and, on Fabric, [**Fabric API**](https://modrinth.com/mod/fabric-api).
+3. Put Simple Spikes and its dependencies in your `mods` folder.
+4. Playing multiplayer? Install it on the server and on every client.
 
-Available for Minecraft **1.18.2**, **1.19.2**, **1.21.5** and **26.1 to 26.4**. Fabric and NeoForge builds come with every version from 1.21.5 on. Forge builds follow Balm's Forge support, so check the Files tab for your version.
+Available for Minecraft **1.18.2**, **1.19.2**, **1.21.5** and **26.1 to 26.4**. Fabric and NeoForge builds come with every version from 1.21.5 on. Forge builds follow Balm's Forge support, so check the Versions tab for yours.
 
-## 🐛 Bugs & ideas
+![FAQ](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/faq.png)
 
-Issues and ideas are welcome on GitHub.
+**Which spike should I use for a mob farm?**<br>
+Gold or diamond. They never deal the killing blow, so mobs pile up on ½ heart and you finish them off yourself, with the XP and player-only drops. Diamond gets them there twice as fast.
 
-[![Report it on GitHub](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/issues.png)](https://github.com/ISenseHostility/SimpleSpikes/issues) [![Source on GitHub](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/.github/branding/badges/github.png)](https://github.com/ISenseHostility/SimpleSpikes)
+**Do spikes hurt players too?**<br>
+Yes. Anything alive that walks onto a spike takes damage, players included.
 
----
+**What gets through armor?**<br>
+Netherite spikes. Every other spike deals normal damage, which armor reduces as usual.
+
+**Can I add it to an existing world?**<br>
+Yes. Spikes are crafted, not generated, so nothing changes until you place one.
+
+![Support](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/support.png)
+
+Bugs, crashes and ideas for new spikes go to the [issue tracker on GitHub](https://github.com/ISenseHostility/SimpleSpikes/issues). Please include your Minecraft version, mod loader and a log if something crashed.
+
+<p align="center">
+<a href="https://github.com/ISenseHostility/SimpleSpikes/issues"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/report-a-bug.png" alt="Found a bug? Report it" height="40"></a>
+<a href="https://github.com/ISenseHostility/SimpleSpikes"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/badges/github.png" alt="Source on GitHub" height="40"></a>
+</p>
+
+![Watch your step!](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/footer.png)
 
 ![Power up with BisectHosting: use code HOSTILITY for 25% off](https://www.bisecthosting.com/images/CF/Simple_Spikes/BH_NU_PROMO.webp)
