@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!--
+  Simple Spikes branding: badge and icon source.
+
+  Every element with a data-out attribute is screenshotted by render.mjs into
+  .github/branding/<data-out>.png (1x, for CurseForge and Modrinth) and
+  .github/branding/<data-out>@2x.png (2x, for the GitHub README).
+
+  Palette is sampled from the BisectHosting header and section banners.
+  Fonts: Londrina Solid and Audiowide (SIL Open Font License), via Google Fonts.
+  Platform marks: Simple Icons (CC0).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes badges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Londrina+Solid:wght@900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --navy: #202b3c;
+    --band: #29384a;
+    --shard: #2f4056;
+    --green: #63c351;
+    --green-dark: #357a3a;
+    --lime: #befe8e;
+    --mist: #ccd4db;
+    --spike: #33373a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1117; padding: 24px; font-family: sans-serif; color: #fff; }
+  section { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+
+  /* ---------- badge ---------- */
+  .badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    height: 56px;
+    padding: 0 22px 0 15px;
+    background: var(--navy);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* inset frame, like the section banners */
+  .badge::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--green);
+    opacity: .85;
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* the soft diagonal swoosh from the header */
+  .badge .band {
+    position: absolute;
+    left: -20px; right: -20px;
+    top: 31px; height: 15px;
+    background: var(--band);
+    transform: rotate(-4deg);
+    z-index: -1;
+  }
+  /* broken spike-block debris peeking in from the edges */
+  .badge .shard {
+    position: absolute;
+    background: var(--shard);
+    z-index: -1;
+  }
+  .badge .shard.a {
+    width: 30px; height: 24px; right: -7px; top: -9px;
+    clip-path: polygon(14% 0, 100% 0, 100% 72%, 62% 100%, 18% 88%, 22% 70%, 9% 66%, 13% 48%, 0 42%);
+  }
+  .badge .shard.b {
+    width: 9px; height: 8px; right: 30px; bottom: 7px;
+    clip-path: polygon(30% 0, 100% 22%, 78% 100%, 0 70%);
+  }
+  .badge .shard.c {
+    width: 5px; height: 5px; right: 24px; bottom: 15px;
+    clip-path: polygon(0 20%, 100% 0, 70% 100%);
+  }
+
+  .badge .icon {
+    flex: none;
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+  }
+  .badge .icon svg { width: 100%; height: 100%; display: block; }
+  .badge .icon { color: var(--lime); }
+
+  .badge .text { display: flex; flex-direction: column; gap: 3px; }
+  .badge .small {
+    font-family: "Audiowide", sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    line-height: 1;
+    color: var(--mist);
+    white-space: nowrap;
+  }
+  .badge .big {
+    font-family: "Londrina Solid", sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: .6px;
+    line-height: .92;
+    color: var(--lime);
+    white-space: nowrap;
+  }
+  /* letters are split into spans and nudged, like the hand-cut banner lettering */
+  .big span { display: inline-block; }
+
+  /* ---------- spike icons: item sprites in a framed "inventory slot" ---------- */
+  .slot {
+    position: relative;
+    width: 56px; height: 56px;
+    display: grid; place-items: center;
+    background: var(--navy);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .slot::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--green);
+    opacity: .7;
+    pointer-events: none;
+  }
+  .slot .shard {
+    position: absolute;
+    width: 16px; height: 13px; right: -4px; top: -5px;
+    background: var(--shard);
+    clip-path: polygon(14% 0, 100% 0, 100% 72%, 62% 100%, 18% 88%, 22% 70%, 9% 66%, 13% 48%, 0 42%);
+    z-index: -1;
+  }
+  .slot img {
+    width: 48px; height: 48px;
+    margin-top: 2px;
+    image-rendering: pixelated;
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-curseforge" viewBox="0 0 24 24"><path fill="currentColor" d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></symbol>
+    <symbol id="i-modrinth" viewBox="0 0 24 24"><path fill="currentColor" d="M12.252.004a11.78 11.768 0 0 0-8.92 3.73 11 10.999 0 0 0-2.17 3.11 11.37 11.359 0 0 0-1.16 5.169c0 1.42.17 2.5.6 3.77.24.759.77 1.899 1.17 2.529a12.3 12.298 0 0 0 8.85 5.639c.44.05 2.54.07 2.76.02.2-.04.22.1-.26-1.7l-.36-1.37-1.01-.06a8.5 8.489 0 0 1-5.18-1.8 5.34 5.34 0 0 1-1.3-1.26c0-.05.34-.28.74-.5a37.572 37.545 0 0 1 2.88-1.629c.03 0 .5.45 1.06.98l1 .97 2.07-.43 2.06-.43 1.47-1.47c.8-.8 1.48-1.5 1.48-1.52 0-.09-.42-1.63-.46-1.7-.04-.06-.2-.03-1.02.18-.53.13-1.2.3-1.45.4l-.48.15-.53.53-.53.53-.93.1-.93.07-.52-.5a2.7 2.7 0 0 1-.96-1.7l-.13-.6.43-.57c.68-.9.68-.9 1.46-1.1.4-.1.65-.2.83-.33.13-.099.65-.579 1.14-1.069l.9-.9-.7-.7-.7-.7-1.95.54c-1.07.3-1.96.53-1.97.53-.03 0-2.23 2.48-2.63 2.97l-.29.35.28 1.03c.16.56.3 1.16.31 1.34l.03.3-.34.23c-.37.23-2.22 1.3-2.84 1.63-.36.2-.37.2-.44.1-.08-.1-.23-.6-.32-1.03-.18-.86-.17-2.75.02-3.73a8.84 8.839 0 0 1 7.9-6.93c.43-.03.77-.08.78-.1.06-.17.5-2.999.47-3.039-.01-.02-.1-.02-.2-.03Zm3.68.67c-.2 0-.3.1-.37.38-.06.23-.46 2.42-.46 2.52 0 .04.1.11.22.16a8.51 8.499 0 0 1 2.99 2 8.38 8.379 0 0 1 2.16 3.449 6.9 6.9 0 0 1 .4 2.8c0 1.07 0 1.27-.1 1.73a9.37 9.369 0 0 1-1.76 3.769c-.32.4-.98 1.06-1.37 1.38-.38.32-1.54 1.1-1.7 1.14-.1.03-.1.06-.07.26.03.18.64 2.56.7 2.78l.06.06a12.07 12.058 0 0 0 7.27-9.4c.13-.77.13-2.58 0-3.4a11.96 11.948 0 0 0-5.73-8.578c-.7-.42-2.05-1.06-2.25-1.06Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+
+    <!-- Simple Spikes mark: a green slab with three dark spikes, outlined like the logo -->
+    <symbol id="i-spikes" viewBox="0 0 24 24">
+      <g stroke="#befe8e" stroke-width="1" stroke-linejoin="round">
+        <path d="M3.4 14.6 6.3 4.4l2.9 10.2z" fill="#33373a"/>
+        <path d="M9.1 14.6 12 2.4l2.9 12.2z" fill="#33373a"/>
+        <path d="M14.8 14.6 17.7 4.4l2.9 10.2z" fill="#33373a"/>
+        <path d="M1.2 14.6h21.6v6.6H1.2z" fill="#63c351"/>
+      </g>
+      <path d="M1.7 15.1h20.6v1.6H1.7z" fill="#befe8e"/>
+      <path d="M1.7 19.6h20.6v1.1H1.7z" fill="#357a3a"/>
+      <path d="M6.3 5.6l.8 6.6M12 3.8l.9 8.4M17.7 5.6l.8 6.6" stroke="#e8eef2" stroke-width=".5" stroke-linecap="round" opacity=".85"/>
+    </symbol>
+
+    <!-- a block / library cube, for the Balm dependency -->
+    <symbol id="i-cube" viewBox="0 0 24 24">
+      <path d="M12 2.2 21.2 7 12 11.8 2.8 7z" fill="#befe8e"/>
+      <path d="M2.8 7 12 11.8v10L2.8 17z" fill="#63c351"/>
+      <path d="M21.2 7 12 11.8v10l9.2-4.8z" fill="#357a3a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section id="badges">
+  <a class="badge" data-out="badges/curseforge">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-curseforge"/></svg></span>
+    <span class="text"><span class="small">AVAILABLE ON</span><span class="big">CURSEFORGE</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/modrinth">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-modrinth"/></svg></span>
+    <span class="text"><span class="small">AVAILABLE ON</span><span class="big">MODRINTH</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/balm">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-cube"/></svg></span>
+    <span class="text"><span class="small">REQUIRES</span><span class="big">BALM</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/fabric">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-spikes"/></svg></span>
+    <span class="text"><span class="small">BUILT FOR</span><span class="big">FABRIC</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/neoforge">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-spikes"/></svg></span>
+    <span class="text"><span class="small">BUILT FOR</span><span class="big">NEOFORGE</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/forge">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-spikes"/></svg></span>
+    <span class="text"><span class="small">BUILT FOR</span><span class="big">FORGE</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/github">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-github"/></svg></span>
+    <span class="text"><span class="small">SOURCE ON</span><span class="big">GITHUB</span></span>
+  </a>
+
+  <a class="badge" data-out="badges/issues">
+    <i class="band"></i><i class="shard a"></i><i class="shard b"></i><i class="shard c"></i>
+    <span class="icon"><svg><use href="#i-github"/></svg></span>
+    <span class="text"><span class="small">FOUND A BUG?</span><span class="big">REPORT IT</span></span>
+  </a>
+</section>
+
+<!-- item textures, upscaled with crisp pixels, for the spike tables -->
+<section id="spikes">
+  <div class="slot" data-out="spikes/wooden"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/oak_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/stone"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/stone_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/copper"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/copper_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/iron"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/iron_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/gold"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/gold_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/diamond"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/diamond_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/netherite"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/netherite_spikes.png" alt=""></div>
+  <div class="slot" data-out="spikes/slime"><i class="shard"></i><img src="../../common/src/main/resources/assets/simple_spikes/textures/item/slime_spikes.png" alt=""></div>
+</section>
+
+<script>
+  // Nudge each letter of the big words a little, so they read like the
+  // hand-cut lettering of the banners. Fixed offsets keep renders stable.
+  const tilt = [-3.5, 2.5, -1.5, 3, -2.5, 1.5, -3, 2, -1, 3.5];
+  const lift = [0, -1, 1, -0.5, 0.5, -1, 0.5, 1, -0.5, 0];
+  document.querySelectorAll('.big').forEach((el, b) => {
+    const letters = [...el.textContent];
+    el.textContent = '';
+    letters.forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      const k = (i + b * 3) % tilt.length;
+      s.style.transform = `translateY(${lift[k]}px) rotate(${tilt[k]}deg)`;
+      el.appendChild(s);
+    });
+  });
+</script>
+</body>
+</html>
