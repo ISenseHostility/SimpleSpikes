@@ -1,11 +1,11 @@
 package tech.jarno.simple_spikes.block;
 
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 
 public class StoneSpikes extends AbstractSpike {
 
-    public StoneSpikes() {
-        super(Properties.copy(Blocks.STONE)
+    public StoneSpikes(Block base) {
+        super(Properties.copy(base)
                 .requiresCorrectToolForDrops()
         );
     }
