@@ -11,6 +11,8 @@ logoFile="${mod_id}.png"
 credits="${credits}"
 authors="${mod_author}"
 description='''${description}'''
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

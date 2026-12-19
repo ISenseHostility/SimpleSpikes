@@ -2,6 +2,7 @@ package tech.jarno.simple_spikes.block;
 
 import net.blay09.mods.balm.api.block.BalmBlocks;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -29,47 +30,79 @@ public class ModBlocks {
     public static Block mangroveSpikes;
     public static Block cherrySpikes;
 
+    // Same odds as vanilla planks.
+    private static final int WOOD_IGNITE_ODDS = 5;
+    private static final int WOOD_BURN_ODDS = 20;
+
+    @FunctionalInterface
+    public interface FlammabilityRegistrar {
+        void setFlammable(Block block, int igniteOdds, int burnOdds);
+    }
+
     private record SpikeEntry(
             String name,
             Supplier<Block> factory,
+            boolean flammable,
             Consumer<Block> setter
     ) {}
 
+    private static SpikeEntry spike(String name, Supplier<Block> factory, Consumer<Block> setter) {
+        return new SpikeEntry(name, factory, false, setter);
+    }
+
+    private static SpikeEntry wood(String name, Supplier<Block> planks, boolean flammable, Consumer<Block> setter) {
+        return new SpikeEntry(name, () -> new WoodenSpikes(planks.get()), flammable, setter);
+    }
+
     private static final List<SpikeEntry> SPIKES = List.of(
-            new SpikeEntry("copper_spikes", CopperSpikes::new, b -> copperSpikes = b),
-            new SpikeEntry("diamond_spikes", DiamondSpikes::new, b -> diamondSpikes = b),
-            new SpikeEntry("gold_spikes", GoldSpikes::new, b -> goldSpikes = b),
-            new SpikeEntry("iron_spikes", IronSpikes::new, b -> ironSpikes = b),
-            new SpikeEntry("netherite_spikes", NetheriteSpikes::new, b -> netheriteSpikes = b),
-            new SpikeEntry("slime_spikes", SlimeSpikes::new, b -> slimeSpikes = b),
+            spike("copper_spikes", CopperSpikes::new, b -> copperSpikes = b),
+            spike("diamond_spikes", DiamondSpikes::new, b -> diamondSpikes = b),
+            spike("gold_spikes", GoldSpikes::new, b -> goldSpikes = b),
+            spike("iron_spikes", IronSpikes::new, b -> ironSpikes = b),
+            spike("netherite_spikes", NetheriteSpikes::new, b -> netheriteSpikes = b),
+            spike("slime_spikes", SlimeSpikes::new, b -> slimeSpikes = b),
 
             // stone variants
-            new SpikeEntry("stone_spikes", StoneSpikes::new, b -> stoneSpikes = b),
-            new SpikeEntry("cobblestone_spikes", StoneSpikes::new, b -> cobblestoneSpikes = b),
+            spike("stone_spikes", () -> new StoneSpikes(Blocks.STONE), b -> stoneSpikes = b),
+            spike("cobblestone_spikes", () -> new StoneSpikes(Blocks.COBBLESTONE), b -> cobblestoneSpikes = b),
 
             // wooden variants
-            new SpikeEntry("oak_spikes", WoodenSpikes::new, b -> oakSpikes = b),
-            new SpikeEntry("dark_oak_spikes", WoodenSpikes::new, b -> darkOakSpikes = b),
-            new SpikeEntry("birch_spikes", WoodenSpikes::new, b -> birchSpikes = b),
-            new SpikeEntry("jungle_spikes", WoodenSpikes::new, b -> jungleSpikes = b),
-            new SpikeEntry("acacia_spikes", WoodenSpikes::new, b -> acaciaSpikes = b),
-            new SpikeEntry("spruce_spikes", WoodenSpikes::new, b -> spruceSpikes = b),
-            new SpikeEntry("warped_spikes", WoodenSpikes::new, b -> warpedSpikes = b),
-            new SpikeEntry("crimson_spikes", WoodenSpikes::new, b -> crimsonSpikes = b),
-            new SpikeEntry("cherry_spikes", WoodenSpikes::new, b -> cherrySpikes = b),
-            new SpikeEntry("mangrove_spikes", WoodenSpikes::new, b -> mangroveSpikes = b)
+            wood("oak_spikes", () -> Blocks.OAK_PLANKS, true, b -> oakSpikes = b),
+            wood("dark_oak_spikes", () -> Blocks.DARK_OAK_PLANKS, true, b -> darkOakSpikes = b),
+            wood("birch_spikes", () -> Blocks.BIRCH_PLANKS, true, b -> birchSpikes = b),
+            wood("jungle_spikes", () -> Blocks.JUNGLE_PLANKS, true, b -> jungleSpikes = b),
+            wood("acacia_spikes", () -> Blocks.ACACIA_PLANKS, true, b -> acaciaSpikes = b),
+            wood("spruce_spikes", () -> Blocks.SPRUCE_PLANKS, true, b -> spruceSpikes = b),
+            wood("warped_spikes", () -> Blocks.WARPED_PLANKS, false, b -> warpedSpikes = b),
+            wood("crimson_spikes", () -> Blocks.CRIMSON_PLANKS, false, b -> crimsonSpikes = b),
+            wood("cherry_spikes", () -> Blocks.CHERRY_PLANKS, true, b -> cherrySpikes = b),
+            wood("mangrove_spikes", () -> Blocks.MANGROVE_PLANKS, true, b -> mangroveSpikes = b)
     );
 
+    private static final Block[] registered = new Block[SPIKES.size()];
+
     public static void initialize(BalmBlocks blocks) {
-        for (SpikeEntry entry : SPIKES) {
+        for (int i = 0; i < SPIKES.size(); i++) {
+            SpikeEntry entry = SPIKES.get(i);
+            int index = i;
             blocks.registerBlock(
                     () -> {
                         Block b = entry.factory.get();
                         entry.setter.accept(b);
+                        registered[index] = b;
                         return b;
                     },
                     id(entry.name)
             );
+        }
+    }
+
+    // Each loader passes in its own way to make a block burn. Call it once the blocks are registered.
+    public static void registerFlammability(FlammabilityRegistrar registrar) {
+        for (int i = 0; i < SPIKES.size(); i++) {
+            if (SPIKES.get(i).flammable) {
+                registrar.setFlammable(registered[i], WOOD_IGNITE_ODDS, WOOD_BURN_ODDS);
+            }
         }
     }
 }

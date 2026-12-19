@@ -34,7 +34,7 @@ public class ModItems {
         items.registerItem((location) -> ModItems.diamondSpikesItem = new BlockItem(ModBlocks.diamondSpikes, new Item.Properties()), id("diamond_spikes"));
         items.registerItem((location) -> ModItems.goldSpikesItem = new BlockItem(ModBlocks.goldSpikes, new Item.Properties()), id("gold_spikes"));
         items.registerItem((location) -> ModItems.ironSpikesItem = new BlockItem(ModBlocks.ironSpikes, new Item.Properties()), id("iron_spikes"));
-        items.registerItem((location) -> ModItems.netheriteSpikesItem = new BlockItem(ModBlocks.netheriteSpikes, new Item.Properties()), id("netherite_spikes"));
+        items.registerItem((location) -> ModItems.netheriteSpikesItem = new BlockItem(ModBlocks.netheriteSpikes, new Item.Properties().fireResistant()), id("netherite_spikes"));
         items.registerItem((location) -> ModItems.slimeSpikesItem = new BlockItem(ModBlocks.slimeSpikes, new Item.Properties()), id("slime_spikes"));
         items.registerItem((location) -> ModItems.stoneSpikesItem = new BlockItem(ModBlocks.stoneSpikes, new Item.Properties()), id("stone_spikes"));
         items.registerItem((location) -> ModItems.oakSpikesItem = new BlockItem(ModBlocks.oakSpikes, new Item.Properties()), id("oak_spikes"));
