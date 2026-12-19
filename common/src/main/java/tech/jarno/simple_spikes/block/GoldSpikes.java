@@ -1,17 +1,6 @@
 package tech.jarno.simple_spikes.block;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
 public class GoldSpikes extends AbstractSpike {
 
@@ -22,17 +11,6 @@ public class GoldSpikes extends AbstractSpike {
     public static Properties createProperties() {
         return Properties.ofFullCopy(Blocks.GOLD_BLOCK)
                 .requiresCorrectToolForDrops();
-    }
-
-    @Override
-    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (entity instanceof LivingEntity stepper && !level.isClientSide()) {
-            Holder<DamageType> spikeDamageType = level.registryAccess()
-                    .lookupOrThrow(Registries.DAMAGE_TYPE)
-                    .getOrThrow(getType().getDamageType());
-
-            stepper.hurtServer((ServerLevel) level, new DamageSource(spikeDamageType), Math.max(0f, Math.min(getType().getDamage(), stepper.getHealth() - 1)));
-        }
     }
 
     @Override

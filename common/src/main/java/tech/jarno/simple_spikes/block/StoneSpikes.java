@@ -1,7 +1,6 @@
 package tech.jarno.simple_spikes.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 public class StoneSpikes extends AbstractSpike {
 
@@ -9,8 +8,8 @@ public class StoneSpikes extends AbstractSpike {
         super(properties);
     }
 
-    public static Properties createProperties() {
-        return Properties.ofFullCopy(Blocks.STONE)
+    public static Properties createProperties(Block base) {
+        return Properties.ofFullCopy(base)
                 .requiresCorrectToolForDrops();
     }
 

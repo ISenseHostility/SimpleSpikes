@@ -1,7 +1,6 @@
 package tech.jarno.simple_spikes.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 public class WoodenSpikes extends AbstractSpike {
 
@@ -9,8 +8,9 @@ public class WoodenSpikes extends AbstractSpike {
         super(properties);
     }
 
-    public static Properties createProperties() {
-        return Properties.ofFullCopy(Blocks.OAK_PLANKS);
+    // Copy the matching planks, so each wood keeps its own sounds, map color and (for nether wood) fire resistance.
+    public static Properties createProperties(Block planks) {
+        return Properties.ofFullCopy(planks);
     }
 
     @Override
