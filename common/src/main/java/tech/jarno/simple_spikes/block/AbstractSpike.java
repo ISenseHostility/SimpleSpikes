@@ -3,7 +3,6 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -25,10 +24,10 @@ public abstract class AbstractSpike extends Block implements Spike {
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (entity instanceof LivingEntity stepper && !level.isClientSide()) {
             Holder<DamageType> spikeDamageType = level.registryAccess()
-                    .lookupOrThrow(Registries.DAMAGE_TYPE)
-                    .getOrThrow(getType().getDamageType());
+                    .registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(getType().getDamageType());
 
-            stepper.hurtServer((ServerLevel) level, new DamageSource(spikeDamageType), getType().getDamage());
+            stepper.hurt(new DamageSource(spikeDamageType), getType().getDamage());
         }
     }
 

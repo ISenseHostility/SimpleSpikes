@@ -1,13 +1,11 @@
 package tech.jarno.simple_spikes.block;
 
 import net.blay09.mods.balm.api.block.BalmBlocks;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Function;
+import java.util.function.Supplier;
 
 import static tech.jarno.simple_spikes.SimpleSpikes.id;
 
@@ -30,11 +28,10 @@ public class ModBlocks {
     public static Block crimsonSpikes;
     public static Block mangroveSpikes;
     public static Block cherrySpikes;
-    public static Block paleOakSpikes;
 
     private record SpikeEntry(
             String name,
-            Function<ResourceKey<Block>, Block> factory,
+            Supplier<Block> factory,
             Consumer<Block> setter
     ) {}
 
@@ -60,16 +57,14 @@ public class ModBlocks {
             new SpikeEntry("warped_spikes", WoodenSpikes::new, b -> warpedSpikes = b),
             new SpikeEntry("crimson_spikes", WoodenSpikes::new, b -> crimsonSpikes = b),
             new SpikeEntry("cherry_spikes", WoodenSpikes::new, b -> cherrySpikes = b),
-            new SpikeEntry("mangrove_spikes", WoodenSpikes::new, b -> mangroveSpikes = b),
-            new SpikeEntry("pale_oak_spikes", WoodenSpikes::new, b -> paleOakSpikes = b)
+            new SpikeEntry("mangrove_spikes", WoodenSpikes::new, b -> mangroveSpikes = b)
     );
 
     public static void initialize(BalmBlocks blocks) {
         for (SpikeEntry entry : SPIKES) {
             blocks.registerBlock(
-                    location -> {
-                        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, location);
-                        Block b = entry.factory.apply(key);
+                    () -> {
+                        Block b = entry.factory.get();
                         entry.setter.accept(b);
                         return b;
                     },

@@ -18,7 +18,7 @@ public class SimpleSpikes implements BalmModule {
     public static final String MOD_ID = "simple_spikes";
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return new ResourceLocation(MOD_ID, path);
     }
 
     public static SimpleSpikesConfig config() {

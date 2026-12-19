@@ -1,6 +1,5 @@
 dependencies {
-    implementation("net.blay09.mods:balm-forge:${balm_version}") {
-        changing = balm_version.contains("SNAPSHOT")
-    }
+    // Balm is built for Forge's SRG names; deobfuscate it to the official names the dev environment uses.
+    implementation fg.deobf("net.blay09.mods:balm-forge:${balm_version}")
 //    implementation("net.blay09.mods:kuma-api-forge:${kuma_version}")
 }

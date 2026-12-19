@@ -20,8 +20,6 @@ jar {
 minecraft {
     mappings channel: 'official', version: minecraft_version
 
-    reobf = false
-
     copyIdeResources = true
 
     // Automatically enable forge AccessTransformers if the file exists
@@ -31,6 +29,12 @@ minecraft {
     }
 
     runs {
+        configureEach {
+            // Balm's mixins target SRG names. Remap its refmap to the official names the dev environment runs on.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+        }
+
         client {
             workingDirectory file('runs/client')
             ideaModule "${rootProject.name}.${project.name}.main"
