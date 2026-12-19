@@ -24,15 +24,8 @@
     ],
     "client": [
       "${group}.${mod_id}.fabric.client.Fabric${mod_main}Client"
-    ],
-    "fabric-datagen": [
-      "${group}.${mod_id}.fabric.datagen.ModDataGenerator"
     ]
   },
-  "mixins": [
-    "${mod_id}.mixins.json",
-    "${mod_id}.fabric.mixins.json"
-  ],
   "depends": {
     "java": ">=${java_version}",
     "minecraft": ">=${minimum_minecraft_version}",
@@ -41,12 +34,5 @@
     "balm-fabric": ">=${minimum_balm_version}"
   },
   "suggests": {
-  },
-  "custom": {
-    "modmenu": {
-      "links": {
-        "modmenu.discord": "${discord}"
-      }
-    }
   }
 }
