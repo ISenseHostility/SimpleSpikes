@@ -115,7 +115,6 @@ jar {
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_author,
                 'Built-On-Minecraft'    : libs.minecraft.get().version,
-                'MixinConfigs'          : "${mod_id}.mixins.json,${mod_id}.${project.name}.mixins.json",
         ])
     }
 }
@@ -146,7 +145,6 @@ processResources {
             "credits": credits,
             "java_version": java_version,
             "homepage": homepage,
-            "discord": discord,
             "issues": issues,
             "sources": sources,
             "balm_version": libs.versions.balm.get().split('\\+')[0],
@@ -160,7 +158,7 @@ processResources {
         expand expandProps
     }
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', 'fabric.mod.json']) {
         expand jsonExpandProps
     }
 

@@ -14,9 +14,6 @@ minecraft {
     runs {
         configureEach {
             workingDir.convention layout.projectDirectory.dir('run')
-            // Mixin requires either specifying the config via command line, or in the Manifest
-            args "--mixin.config=${mod_id}.mixins.json"
-            args "--mixin.config=${mod_id}.forge.mixins.json"
         }
         register('client') {
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
@@ -45,12 +42,6 @@ apply from: 'dependencies.gradle'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-}
-
-tasks.named('jar', Jar) {
-    manifest {
-        attributes["MixinConfigs"] = "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
-    }
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
