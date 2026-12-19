@@ -83,7 +83,6 @@ jar {
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_author,
                 'Built-On-Minecraft'    : minecraft_version,
-                'MixinConfigs'          : "${mod_id}.mixins.json,${mod_id}.${project.name}.mixins.json",
         ])
     }
 }
@@ -112,14 +111,13 @@ processResources {
             "credits": credits,
             "java_version": java_version,
             "homepage": homepage,
-            "discord": discord,
             "issues": issues,
             "sources": sources,
             "balm_version_range": balm_version_range,
             "minimum_balm_version": balm_version_range.replaceAll("[\\[\\])]", "").split(",")[0],
     ]
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
         expand expandProps
     }
     inputs.properties(expandProps)

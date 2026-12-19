@@ -1,8 +1,6 @@
 package tech.jarno.simple_spikes;
 
-import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.block.BalmBlocks;
-import net.blay09.mods.balm.api.config.BalmConfig;
 import net.blay09.mods.balm.api.item.BalmItems;
 import net.blay09.mods.balm.api.module.BalmModule;
 import net.minecraft.resources.ResourceLocation;
@@ -19,15 +17,6 @@ public class SimpleSpikes implements BalmModule {
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-    }
-
-    public static SimpleSpikesConfig config() {
-        return Balm.getConfig().getActiveConfig(SimpleSpikesConfig.class);
-    }
-
-    @Override
-    public void registerConfig(BalmConfig config) {
-        config.registerConfig(SimpleSpikesConfig.class);
     }
 
     @Override
