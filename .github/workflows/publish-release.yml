@@ -17,6 +17,21 @@ on:
         required: true
         type: boolean
         default: true
+      curseforge:
+        description: 'CurseForge'
+        required: true
+        type: boolean
+        default: true
+      modrinth:
+        description: 'Modrinth'
+        required: true
+        type: boolean
+        default: true
+      republish:
+        description: 'Publish the version in gradle.properties again, built from the branch as it is, without bumping or tagging it'
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   create-release:
@@ -24,7 +39,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      ref: v${{ steps.bump-version.outputs.version }}
+      ref: ${{ steps.bump-version.outputs.ref }}
       version: ${{ steps.bump-version.outputs.version }}
       build-matrix: ${{ steps.set-build-matrix.outputs.result }}
       publish-matrix: ${{ steps.set-publish-matrix.outputs.result }}
@@ -37,18 +52,26 @@ jobs:
         id: extract-version
       - name: Choosing release version
         # Releases the version in gradle.properties as it is, unless it already has a tag: then it bumps the patch number.
+        # With republish, it publishes that version again from this commit and leaves the tags alone.
         shell: bash
         run: |
           version="$(echo "${EXTRACTED_VERSION}" | xargs)"
-          if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
-            IFS=. read -r major minor patch <<< "${version}"
-            version="${major}.${minor}.$((patch + 1))"
+          if [ "${REPUBLISH}" = "true" ]; then
+            echo "ref=${GITHUB_SHA}" >> $GITHUB_OUTPUT
+          else
+            if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
+              IFS=. read -r major minor patch <<< "${version}"
+              version="${major}.${minor}.$((patch + 1))"
+            fi
+            echo "ref=v${version}" >> $GITHUB_OUTPUT
           fi
           echo "version=${version}" >> $GITHUB_OUTPUT
         env:
           EXTRACTED_VERSION: ${{ steps.extract-version.outputs.version }}
+          REPUBLISH: ${{ inputs.republish }}
         id: bump-version
       - name: Updating version properties
+        if: ${{ !inputs.republish }}
         run: |
           sed -i "s/^\s*version\s*=.*/version = ${VERSION}/g" gradle.properties
           git config user.name "GitHub Actions"
@@ -95,7 +118,7 @@ jobs:
             const modrinthProjectId = gradleProperties.match(/^(?!#)modrinth_project_id\s*=\s*(.+)/m);
             return {
               loader: ['common', includeFabric ? 'fabric' : false, includeForge ? 'forge' : false, includeNeoForge ? 'neoforge' : false].filter(Boolean),
-              site: [curseForgeProjectId ? 'curseforge' : '', modrinthProjectId ? 'modrinth' : ''].filter(Boolean),
+              site: [curseForgeProjectId && ${{inputs.curseforge}} ? 'curseforge' : '', modrinthProjectId && ${{inputs.modrinth}} ? 'modrinth' : ''].filter(Boolean),
               exclude: [
                 {loader: 'common', site: 'curseforge'},
                 {loader: 'common', site: 'modrinth'}
