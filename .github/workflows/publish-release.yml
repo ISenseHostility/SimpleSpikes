@@ -21,6 +21,8 @@ on:
 jobs:
   create-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       ref: v${{ steps.bump-version.outputs.version }}
       version: ${{ steps.bump-version.outputs.version }}
@@ -33,23 +35,33 @@ jobs:
         shell: bash
         run: echo "version=$(cat gradle.properties | grep -w "\bversion\s*=" | cut -d= -f2)" >> $GITHUB_OUTPUT
         id: extract-version
-      - name: Bumping version
-        uses: TwelveIterationMods/bump-version@v1
-        with:
-          version: ${{ steps.extract-version.outputs.version }}
-          bump: patch
+      - name: Choosing release version
+        # Releases the version in gradle.properties as it is, unless it already has a tag: then it bumps the patch number.
+        shell: bash
+        run: |
+          version="$(echo "${EXTRACTED_VERSION}" | xargs)"
+          if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
+            IFS=. read -r major minor patch <<< "${version}"
+            version="${major}.${minor}.$((patch + 1))"
+          fi
+          echo "version=${version}" >> $GITHUB_OUTPUT
+        env:
+          EXTRACTED_VERSION: ${{ steps.extract-version.outputs.version }}
         id: bump-version
       - name: Updating version properties
         run: |
-          sed -i "s/^\s*version\s*=.*/version = ${{ steps.bump-version.outputs.version }}/g" gradle.properties
+          sed -i "s/^\s*version\s*=.*/version = ${VERSION}/g" gradle.properties
           git config user.name "GitHub Actions"
           git config user.email "<>"
-          git commit -am "Set version to ${{ steps.bump-version.outputs.version }}"
-          git push origin ${BRANCH_NAME}
-          git tag -a "v${{ steps.bump-version.outputs.version }}" -m "Release ${{ steps.bump-version.outputs.version }}"
-          git push origin "v${{ steps.bump-version.outputs.version }}"
+          if ! git diff --quiet; then
+            git commit -am "Set version to ${VERSION}"
+            git push origin ${BRANCH_NAME}
+          fi
+          git tag -a "v${VERSION}" -m "Release ${VERSION}"
+          git push origin "v${VERSION}"
         shell: bash
         env:
+          VERSION: ${{ steps.bump-version.outputs.version }}
           BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
       - name: Preparing build matrix
         id: set-build-matrix
@@ -81,10 +93,9 @@ jobs:
             const gradleProperties = fs.readFileSync('gradle.properties', 'utf8');
             const curseForgeProjectId = gradleProperties.match(/^(?!#)curseforge_project_id\s*=\s*(.+)/m);
             const modrinthProjectId = gradleProperties.match(/^(?!#)modrinth_project_id\s*=\s*(.+)/m);
-            const mavenReleases = gradleProperties.match(/^(?!#)maven_releases\s*=\s*(.+)/m);
             return {
               loader: ['common', includeFabric ? 'fabric' : false, includeForge ? 'forge' : false, includeNeoForge ? 'neoforge' : false].filter(Boolean),
-              site: [curseForgeProjectId ? 'curseforge' : '', modrinthProjectId ? 'modrinth' : '', mavenReleases ? 'publish' : ''].filter(Boolean),
+              site: [curseForgeProjectId ? 'curseforge' : '', modrinthProjectId ? 'modrinth' : ''].filter(Boolean),
               exclude: [
                 {loader: 'common', site: 'curseforge'},
                 {loader: 'common', site: 'modrinth'}
@@ -176,7 +187,7 @@ jobs:
       - name: Make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: Publish
-        run: ./gradlew :${{ matrix.loader }}:${{ matrix.site }} '-Pversion=${{needs.create-release.outputs.version}}' '-PmavenUsername=${{ secrets.MAVEN_USER }}' '-PmavenPassword=${{ secrets.MAVEN_PASSWORD }}'
+        run: ./gradlew :${{ matrix.loader }}:${{ matrix.site }} '-Pversion=${{needs.create-release.outputs.version}}'
         env:
           CURSEFORGE_TOKEN: ${{secrets.CURSEFORGE_TOKEN}}
           MODRINTH_TOKEN: ${{secrets.MODRINTH_TOKEN}}
