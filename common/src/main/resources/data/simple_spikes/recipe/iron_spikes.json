@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": "minecraft:iron_block",
+    "y": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "id": "simple_spikes:iron_spikes",
+    "count": 3
+  }
+}

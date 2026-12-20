@@ -1,6 +1,10 @@
 dependencies {
-    implementation("net.blay09.mods:balm-forge:${balm_version}") {
-        changing = balm_version.contains("SNAPSHOT")
+    compileOnly(libs.balmForge) {
+        changing = libs.versions.balm.get().endsWith("SNAPSHOT")
     }
-//    implementation("net.blay09.mods:kuma-api-forge:${kuma_version}")
+    // Balm's default Forge variant is a slim jar that declares, but does not contain, its jar-in-jar dependencies (Kuma).
+    // Run against the full jar instead so runClient/runServer can resolve them.
+    runtimeOnly("${libs.balmForge.get().module}:${libs.versions.balm.get()}@jar") {
+        changing = libs.versions.balm.get().endsWith("SNAPSHOT")
+    }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "y": "minecraft:mangrove_planks"
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "id": "simple_spikes:mangrove_spikes",
+    "count": 3
+  }
+}

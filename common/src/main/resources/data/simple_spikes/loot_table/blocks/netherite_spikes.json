@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "simple_spikes:netherite_spikes"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "simple_spikes:blocks/netherite_spikes"
+}

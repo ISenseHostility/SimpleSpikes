@@ -1,16 +1,16 @@
 package tech.jarno.simple_spikes.block;
 
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 public class StoneSpikes extends AbstractSpike {
 
-    public StoneSpikes(ResourceKey<Block> id) {
-        super(Properties.ofFullCopy(Blocks.STONE)
-                .requiresCorrectToolForDrops()
-                .setId(id)
-        );
+    public StoneSpikes(Properties properties) {
+        super(properties);
+    }
+
+    public static Properties createProperties(Block base) {
+        return Properties.ofFullCopy(base)
+                .requiresCorrectToolForDrops();
     }
 
     @Override

@@ -89,7 +89,7 @@ For multiplayer, install it on the server and on every client.
 <a name="supported-versions"></a>
 <img src="branding/headers/versions.png" alt="Supported versions" width="100%">
 
-Each Minecraft version lives on its own branch.
+Each Minecraft version lives on its own branch. The default branch, `latest`, follows the newest version (26.4 right now).
 
 | Minecraft | Branch | Fabric | NeoForge | Forge |
 | --- | --- | :-: | :-: | :-: |
@@ -99,7 +99,9 @@ Each Minecraft version lives on its own branch.
 | 26.1.2 | [`26.1.2`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.1.2) | ✅ | ✅ | ✅ |
 | 26.1.1 | [`26.1.1`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.1.1) | ✅ | ✅ | ✅ |
 | 26.1 | [`26.1`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.1) | ✅ | ✅ | ⏸️ |
-| 1.21.5 | [`latest`](https://github.com/ISenseHostility/SimpleSpikes/tree/latest) | ✅ | ✅ | ✅ |
+| 1.21.5 | [`1.21.5`](https://github.com/ISenseHostility/SimpleSpikes/tree/1.21.5) | ✅ | ✅ | ✅ |
+| 1.21.1 | [`1.21.1`](https://github.com/ISenseHostility/SimpleSpikes/tree/1.21.1) | ✅ | ✅ | ✅ |
+| 1.20.1 | [`1.20.1`](https://github.com/ISenseHostility/SimpleSpikes/tree/1.20.1) | ✅ | | ✅ |
 | 1.19.2 | [`1.19.2`](https://github.com/ISenseHostility/SimpleSpikes/tree/1.19.2) | | | ✅ |
 | 1.18.2 | [`1.18.2`](https://github.com/ISenseHostility/SimpleSpikes/tree/1.18.2) | | | ✅ |
 
@@ -108,7 +110,7 @@ Each Minecraft version lives on its own branch.
 <a name="building-from-source"></a>
 <img src="branding/headers/building.png" alt="Building from source" width="100%">
 
-You need a JDK that matches the branch: Java 25 for 26.x, Java 21 for 1.21.5.
+You need a JDK that matches the branch: Java 25 for 26.x, Java 21 for 1.21.x and Java 17 for 1.20.1 and older.
 
 ```bash
 git clone https://github.com/ISenseHostility/SimpleSpikes.git
