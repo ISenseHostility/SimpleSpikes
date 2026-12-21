@@ -1,0 +1,52 @@
+package tech.jarno.simple_spikes.fabric.datagen;
+
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import tech.jarno.simple_spikes.SimpleSpikes;
+import tech.jarno.simple_spikes.block.ModBlocks;
+import tech.jarno.simple_spikes.block.SpikeType;
+
+import java.util.Optional;
+
+public class SpikeModelProvider extends FabricModelProvider {
+    // The shared spike shape, drawn in Blockbench. It lives in src/main/resources, as it isn't generated.
+    private static final ModelTemplate SPIKES = new ModelTemplate(
+            Optional.of(SimpleSpikes.id("block/spikes")), Optional.empty(), TextureSlot.TEXTURE, TextureSlot.PARTICLE);
+
+    public SpikeModelProvider(FabricPackOutput output) {
+        super(output);
+    }
+
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators generators) {
+        for (SpikeType type : SpikeType.values()) {
+            Block block = ModBlocks.get(type).asBlock();
+            Identifier blockModel = SPIKES.create(block, TextureMapping.defaultTexture(block), generators.modelOutput);
+            generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(blockModel)))));
+
+            // The item is drawn flat, from its own texture.
+            Item item = block.asItem();
+            Identifier itemModel = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(item), generators.modelOutput);
+            generators.itemModelOutput.accept(item, ItemModelUtils.plainModel(itemModel));
+        }
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators generators) {
+        // Spike items are generated with their blocks.
+    }
+}

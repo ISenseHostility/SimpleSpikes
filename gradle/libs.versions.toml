@@ -6,6 +6,7 @@ forge = "68.0.1"
 fabricApi = "0.170.0+26.4.1"
 fabricLoader = "0.20.1"
 balm = "26.4.0.3"
+junit = "5.13.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -20,6 +21,10 @@ neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }
 forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
 fabricApi = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabricApi" }
 fabricLoader = { module = "net.fabricmc:fabric-loader", version.ref = "fabricLoader" }
+
+junitBom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher" }
 
 mixin = { module = "org.spongepowered:mixin", version = "0.8.7" }
 mixinExtras = { module = "io.github.llamalad7:mixinextras-common", version = "0.5.2" }

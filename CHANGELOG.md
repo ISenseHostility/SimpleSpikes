@@ -2,6 +2,17 @@
 
 ---
 
+## 26.4.1.2
+
+- 🔊 Spikes now prick like a sweet berry bush: players hear the berry-bush hurt sound when a spike hits them. Mobs keep their own hurt sounds.
+- 💬 Reworded two death messages for players killed while fleeing a mob: *"…stepped on spikes while trying to escape …"* and *"…was pierced by a spike while trying to escape …"*.
+- 📖 Spike recipes now show up in the recipe book as soon as you pick up one of their ingredients.
+- 🗂️ The creative tab now lists spikes from weakest to strongest: the wooden spikes, then stone, copper, iron, gold, diamond, netherite and slime.
+- 🏷️ Added the `simple_spikes:spikes` block and item tags, so datapacks and other mods can find every spike.
+- 🧹 Behind the scenes: all spikes now share one block class, and their models, recipes, loot tables, tool tags and names are generated from one list, with a test that fails the build if a spike is missing any of them. Addons that used the old per-material spike classes should switch to `SpikeBlock` or the new tag.
+
+---
+
 ## 26.4.1.1
 
 - ⬆️ Updated to Minecraft 26.4.1 (requires Java 25). Uses the same Balm as 26.4.

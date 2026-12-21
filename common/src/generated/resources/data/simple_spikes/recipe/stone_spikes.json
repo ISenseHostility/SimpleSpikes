@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "y": "minecraft:stone"
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "count": 3,
+    "id": "simple_spikes:stone_spikes"
+  }
+}
