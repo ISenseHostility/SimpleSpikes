@@ -2,6 +2,13 @@
 
 ---
 
+## 26.4.1.1
+
+- ⬆️ Updated to Minecraft 26.4.1 (requires Java 25). Uses the same Balm as 26.4.
+- ⏸️ Still no Forge build until Balm's Forge support can register blocks again. Fabric and NeoForge are available.
+
+---
+
 ## 26.4.0.2
 
 - 🐛 Fixed **Cobblestone Spikes** having no recipe and dropping nothing when mined. They're crafted like Stone Spikes, from 3 cobblestone.

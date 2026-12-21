@@ -63,7 +63,7 @@ Wooden spikes are mined with an axe, everything else with a pickaxe.
 3. Put Simple Spikes and its dependencies in your `mods` folder.
 4. Playing multiplayer? Install it on the server and on every client.
 
-Available for Minecraft **1.18.2**, **1.19.2**, **1.20.1**, **1.21.1**, **1.21.5** and **26.1 to 26.4**. Fabric builds come with every version from 1.20.1 on, and NeoForge builds with every version from 1.21.1 on. Forge builds follow Balm's Forge support, so check the Versions tab for yours.
+Available for Minecraft **1.18.2**, **1.19.2**, **1.20.1**, **1.21.1**, **1.21.5** and **26.1 to 26.4.1**. Fabric builds come with every version from 1.20.1 on, and NeoForge builds with every version from 1.21.1 on. Forge builds follow Balm's Forge support, so check the Versions tab for yours.
 
 ![FAQ](https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/faq.png)
 

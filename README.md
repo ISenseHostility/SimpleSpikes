@@ -5,7 +5,7 @@
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/662608?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=1a2337&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes)
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/O7nYnkoe?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=1a2337&color=1bb35f)](https://modrinth.com/mod/simple-spikes)
 [![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/SimpleSpikes?style=for-the-badge&label=Release&labelColor=1a2337&color=86d65a)](https://github.com/ISenseHostility/SimpleSpikes/tags)
-[![Minecraft 1.18.2 to 26.4](https://img.shields.io/badge/Minecraft-1.18.2%20%E2%80%93%2026.4-86d65a?style=for-the-badge&labelColor=1a2337)](#supported-versions)
+[![Minecraft 1.18.2 to 26.4.1](https://img.shields.io/badge/Minecraft-1.18.2%20%E2%80%93%2026.4.1-86d65a?style=for-the-badge&labelColor=1a2337)](#supported-versions)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-86d65a?style=for-the-badge&labelColor=1a2337)](LICENSE)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/simple-spikes"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
@@ -15,7 +15,7 @@
 <a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
 <a href="https://neoforged.net/"><img src="branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
-<a href="#supported-versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.18.2 to 26.4" height="40"></a>
+<a href="#supported-versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.18.2 to 26.4.1" height="40"></a>
 
 [Features](#features) · [The spikes](#the-spikes) · [Crafting](#crafting) · [Installation](#installation) · [Versions](#supported-versions) · [Building](#building-from-source) · [Support](#support)
 
@@ -89,10 +89,11 @@ For multiplayer, install it on the server and on every client.
 <a name="supported-versions"></a>
 <img src="branding/headers/versions.png" alt="Supported versions" width="100%">
 
-Each Minecraft version lives on its own branch. The default branch, `latest`, follows the newest version (26.4 right now).
+Each Minecraft version lives on its own branch. The default branch, `latest`, follows the newest version (26.4.1 right now) and is the branch for it.
 
 | Minecraft | Branch | Fabric | NeoForge | Forge |
 | --- | --- | :-: | :-: | :-: |
+| 26.4.1 | [`latest`](https://github.com/ISenseHostility/SimpleSpikes/tree/latest) | ✅ | ✅ | ⏸️ |
 | 26.4 | [`26.4`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.4) | ✅ | ✅ | ⏸️ |
 | 26.3 | [`26.3`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.3) | ✅ | ✅ | ⏸️ |
 | 26.2 | [`26.2`](https://github.com/ISenseHostility/SimpleSpikes/tree/26.2) | ✅ | ✅ | ⏸️ |
@@ -115,7 +116,7 @@ You need a JDK that matches the branch: Java 25 for 26.x, Java 21 for 1.21.x and
 ```bash
 git clone https://github.com/ISenseHostility/SimpleSpikes.git
 cd SimpleSpikes
-git checkout 26.4
+git checkout latest
 ./gradlew build
 ```
 
