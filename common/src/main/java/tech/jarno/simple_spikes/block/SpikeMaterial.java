@@ -1,0 +1,84 @@
+package tech.jarno.simple_spikes.block;
+
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.level.block.Block;
+import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
+
+/**
+ * What a spike is made of: how hard it hits and how it is mined. Every {@link SpikeType} of the same material behaves
+ * the same; the types only differ in the block they copy their sounds, map color and strength from.
+ */
+public enum SpikeMaterial {
+    WOOD(1, ModDamageTypes.SPIKE, Flags.NONE, BlockTags.MINEABLE_WITH_AXE, null),
+    STONE(2, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, null),
+    COPPER(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
+    IRON(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
+    GOLD(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
+    DIAMOND(6, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
+    NETHERITE(10, ModDamageTypes.SPIKE_IGNORE_ARMOR, Flags.REQUIRES_TOOL | Flags.FIRE_RESISTANT, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
+    SLIME(3, ModDamageTypes.SPIKE_SLIME, Flags.BOUNCY, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL);
+
+    private static final class Flags {
+        static final int NONE = 0;
+        static final int REQUIRES_TOOL = 1;
+        static final int NEVER_KILLS = 1 << 1;
+        static final int BOUNCY = 1 << 2;
+        static final int FIRE_RESISTANT = 1 << 3;
+    }
+
+    private final int damage;
+    private final ResourceKey<DamageType> damageType;
+    private final int flags;
+    private final TagKey<Block> mineableWith;
+    private final TagKey<Block> neededToolTier; // null if any tier of the tool will do
+
+    SpikeMaterial(int damage, ResourceKey<DamageType> damageType, int flags, TagKey<Block> mineableWith, TagKey<Block> neededToolTier) {
+        this.damage = damage;
+        this.damageType = damageType;
+        this.flags = flags;
+        this.mineableWith = mineableWith;
+        this.neededToolTier = neededToolTier;
+    }
+
+    /** Damage per hit, in half hearts. */
+    public int getDamage() {
+        return damage;
+    }
+
+    public ResourceKey<DamageType> getDamageType() {
+        return damageType;
+    }
+
+    /** Whether the spike drops nothing unless mined with the right tool. */
+    public boolean requiresTool() {
+        return (flags & Flags.REQUIRES_TOOL) != 0;
+    }
+
+    /** Whether the spike stops hurting at half a heart, so the player gets the last hit. */
+    public boolean neverKills() {
+        return (flags & Flags.NEVER_KILLS) != 0;
+    }
+
+    /** Whether the spike bounces entities like a slime block. */
+    public boolean isBouncy() {
+        return (flags & Flags.BOUNCY) != 0;
+    }
+
+    /** Whether the spike's item survives fire and lava. */
+    public boolean isFireResistant() {
+        return (flags & Flags.FIRE_RESISTANT) != 0;
+    }
+
+    /** The {@code mineable/...} block tag of the tool that mines this spike fastest. */
+    public TagKey<Block> getMineableWith() {
+        return mineableWith;
+    }
+
+    /** The {@code needs_..._tool} block tag, or null if any tier of the tool will do. */
+    public TagKey<Block> getNeededToolTier() {
+        return neededToolTier;
+    }
+}

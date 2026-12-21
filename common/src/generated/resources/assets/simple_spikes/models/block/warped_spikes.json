@@ -1,0 +1,7 @@
+{
+  "parent": "simple_spikes:block/spikes",
+  "textures": {
+    "particle": "simple_spikes:block/warped_spikes",
+    "texture": "simple_spikes:block/warped_spikes"
+  }
+}

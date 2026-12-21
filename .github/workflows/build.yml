@@ -1,0 +1,45 @@
+name: build
+on:
+  push:
+    branches:
+      - 'latest'
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v3
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: 21
+          distribution: temurin
+          cache: 'gradle'
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+      # Builds every loader and runs the tests, which check each spike has its recipe, loot table, tags and name.
+      - name: Build and test
+        run: ./gradlew build
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: common/build/reports/tests
+      # Fails if someone changed the spikes or the data generators without running them again.
+      - name: Check generated resources are up to date
+        run: |
+          rm -rf common/src/generated/resources
+          ./gradlew :fabric:runDatagen
+          if [ -n "$(git status --porcelain common/src/generated)" ]; then
+            git status --short common/src/generated
+            echo "::error::The generated resources are out of date. Run ./gradlew :fabric:runDatagen and commit the result."
+            exit 1
+          fi
