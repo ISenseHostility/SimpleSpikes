@@ -117,11 +117,15 @@ git checkout 26.4
 ./gradlew build
 ```
 
-The jars land in each loader's `build/libs` folder (for example `fabric/build/libs`). To try the mod in a development client, run `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
+The jars land in each loader's `build/libs` folder (for example `fabric/build/libs`). To try the mod in a development client, run `./gradlew :fabric:runClient` or `./gradlew :forge:Client`.
+
+Models, blockstates, recipes, loot tables, tags and English names are generated. After you add or change a spike, run `./gradlew :fabric:runDatagen` and commit what changed in `common/src/generated`. `./gradlew build` runs a test that fails if a spike is missing any of them.
 
 | Path | What's in it |
 | --- | --- |
-| [`common/`](common) | Shared code and assets: the spikes, recipes, textures and translations |
+| [`common/`](common) | Shared code and assets: the spikes, textures and damage types |
+| [`common/src/generated/`](common/src/generated) | Generated models, blockstates, recipes, loot tables, tags and English names. Don't edit these by hand |
+| [`fabric/src/datagen/`](fabric/src/datagen) | The data generators that write `common/src/generated` |
 | [`fabric/`](fabric), [`forge/`](forge), [`neoforge/`](neoforge) | One entrypoint per loader, with [Balm](https://github.com/TwelveIterationMods/Balm) bridging them |
 | [`branding/`](branding) | Logo, banners, headers and badges, drawn in code and rendered to PNG |
 

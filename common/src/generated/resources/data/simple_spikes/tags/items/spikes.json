@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "simple_spikes:oak_spikes",
+    "simple_spikes:spruce_spikes",
+    "simple_spikes:birch_spikes",
+    "simple_spikes:jungle_spikes",
+    "simple_spikes:acacia_spikes",
+    "simple_spikes:dark_oak_spikes",
+    "simple_spikes:mangrove_spikes",
+    "simple_spikes:cherry_spikes",
+    "simple_spikes:crimson_spikes",
+    "simple_spikes:warped_spikes",
+    "simple_spikes:cobblestone_spikes",
+    "simple_spikes:stone_spikes",
+    "simple_spikes:copper_spikes",
+    "simple_spikes:iron_spikes",
+    "simple_spikes:gold_spikes",
+    "simple_spikes:diamond_spikes",
+    "simple_spikes:netherite_spikes",
+    "simple_spikes:slime_spikes"
+  ]
+}

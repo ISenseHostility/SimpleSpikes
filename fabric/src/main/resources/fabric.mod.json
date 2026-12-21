@@ -24,6 +24,9 @@
     ],
     "client": [
       "${group}.${mod_id}.fabric.client.Fabric${mod_main}Client"
+    ],
+    "fabric-datagen": [
+      "${group}.${mod_id}.fabric.datagen.SimpleSpikesDataGenerator"
     ]
   },
   "depends": {

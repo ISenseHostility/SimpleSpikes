@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "item": "simple_spikes:iron_spikes"
+    },
+    "y": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "item": "simple_spikes:diamond_spikes"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "y": {
+      "item": "minecraft:acacia_planks"
+    }
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "count": 3,
+    "item": "simple_spikes:acacia_spikes"
+  },
+  "show_notification": true
+}

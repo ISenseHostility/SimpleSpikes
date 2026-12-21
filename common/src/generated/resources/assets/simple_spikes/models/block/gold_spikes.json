@@ -1,0 +1,7 @@
+{
+  "parent": "simple_spikes:block/spikes",
+  "textures": {
+    "particle": "simple_spikes:block/gold_spikes",
+    "texture": "simple_spikes:block/gold_spikes"
+  }
+}

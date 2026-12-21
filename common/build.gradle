@@ -18,10 +18,23 @@ legacyForge {
         minecraftVersion = parchment_minecraft
         mappingsVersion = parchment_version
     }
+    // The tests read the spike list, so they need Minecraft too.
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 dependencies {
     compileOnly "org.spongepowered:mixin:$mixin_version"
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // The tests read these folders, so rerun them when a file in them changes.
+    inputs.dir('src/main/resources').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir('src/generated/resources').withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 apply from: rootProject.file('repositories.gradle')
