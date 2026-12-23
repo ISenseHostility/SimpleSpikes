@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tech.jarno.simple_spikes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NodeEvaluatorMixin",
+    "WalkNodeEvaluatorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

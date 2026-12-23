@@ -2,6 +2,15 @@
 
 ---
 
+## 26.4.1.3
+
+- 💎 **Netherite Spikes are now a smithing upgrade**, like netherite tools and armor: Diamond Spikes, a Netherite Upgrade Smithing Template and a netherite ingot make 1 Netherite Spike. The old recipe, 1 netherite ingot on 3 Diamond Spikes for 3 Netherite Spikes, is gone, so Netherite Spikes now cost far more.
+- 🐕 Pets and villagers now walk around spikes instead of over them, as they do with cactus and sweet berry bushes. Other mobs, hostile ones included, walk exactly as before, so mob farms keep working. Servers can turn this off with `petsAndVillagersAvoidSpikes`.
+- 🔎 Spike tooltips now show the damage per hit, and *Never kills*, *Ignores armor* or *Bouncy* where it applies.
+- ⚙️ Added a config: damage per hit for each material, whether spikes hurt players, pets and villagers, and whether sneaking protects you, as it does on magma blocks. The defaults keep spikes working as before. Edit it in the mod's config screen or in `config/simple_spikes-common.toml` (Fabric) or `config/simple_spikes-local.toml` (NeoForge). On a server, the server's settings apply to everyone, and tooltips show the server's damage.
+
+---
+
 ## 26.4.1.2
 
 - 🔊 Spikes now prick like a sweet berry bush: players hear the berry-bush hurt sound when a spike hits them. Mobs keep their own hurt sounds.

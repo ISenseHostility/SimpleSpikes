@@ -64,7 +64,7 @@ public class SpikeBlock extends Block {
     }
 
     private void hurt(Level level, Entity entity) {
-        if (level.isClientSide() || !(entity instanceof LivingEntity victim)) {
+        if (level.isClientSide() || !(entity instanceof LivingEntity victim) || !SpikeTargets.shouldHurt(victim)) {
             return;
         }
 

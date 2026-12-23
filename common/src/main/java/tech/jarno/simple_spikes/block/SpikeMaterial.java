@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
 
 /**
@@ -13,14 +14,14 @@ import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
  * the same; the types only differ in the block they copy their sounds, map color and strength from.
  */
 public enum SpikeMaterial {
-    WOOD(1, ModDamageTypes.SPIKE, Flags.NONE, BlockTags.MINEABLE_WITH_AXE, null),
-    STONE(2, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, null),
-    COPPER(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
-    IRON(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
-    GOLD(3, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
-    DIAMOND(6, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
-    NETHERITE(10, ModDamageTypes.SPIKE_IGNORE_ARMOR, Flags.REQUIRES_TOOL | Flags.FIRE_RESISTANT, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
-    SLIME(3, ModDamageTypes.SPIKE_SLIME, Flags.BOUNCY, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL);
+    WOOD(1.0F, ModDamageTypes.SPIKE, Flags.NONE, BlockTags.MINEABLE_WITH_AXE, null),
+    STONE(2.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, null),
+    COPPER(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
+    IRON(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
+    GOLD(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
+    DIAMOND(6.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
+    NETHERITE(10.0F, ModDamageTypes.SPIKE_IGNORE_ARMOR, Flags.REQUIRES_TOOL | Flags.FIRE_RESISTANT, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
+    SLIME(3.0F, ModDamageTypes.SPIKE_SLIME, Flags.BOUNCY, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL);
 
     private static final class Flags {
         static final int NONE = 0;
@@ -30,23 +31,28 @@ public enum SpikeMaterial {
         static final int FIRE_RESISTANT = 1 << 3;
     }
 
-    private final int damage;
+    private final float defaultDamage;
     private final ResourceKey<DamageType> damageType;
     private final int flags;
     private final TagKey<Block> mineableWith;
     private final @Nullable TagKey<Block> neededToolTier;
 
-    SpikeMaterial(int damage, ResourceKey<DamageType> damageType, int flags, TagKey<Block> mineableWith, @Nullable TagKey<Block> neededToolTier) {
-        this.damage = damage;
+    SpikeMaterial(float defaultDamage, ResourceKey<DamageType> damageType, int flags, TagKey<Block> mineableWith, @Nullable TagKey<Block> neededToolTier) {
+        this.defaultDamage = defaultDamage;
         this.damageType = damageType;
         this.flags = flags;
         this.mineableWith = mineableWith;
         this.neededToolTier = neededToolTier;
     }
 
-    /** Damage per hit, in half hearts. */
-    public int getDamage() {
-        return damage;
+    /** Damage per hit, in half hearts, as the config sets it. On a client this is the server's value. */
+    public float getDamage() {
+        return SimpleSpikesConfig.get().damage.of(this);
+    }
+
+    /** Damage per hit, in half hearts, before the config changes it. */
+    public float getDefaultDamage() {
+        return defaultDamage;
     }
 
     public ResourceKey<DamageType> getDamageType() {
@@ -56,6 +62,11 @@ public enum SpikeMaterial {
     /** Whether the spike drops nothing unless mined with the right tool. */
     public boolean requiresTool() {
         return (flags & Flags.REQUIRES_TOOL) != 0;
+    }
+
+    /** Whether the spike's damage goes through armor. */
+    public boolean ignoresArmor() {
+        return damageType == ModDamageTypes.SPIKE_IGNORE_ARMOR;
     }
 
     /** Whether the spike stops hurting at half a heart, so the player gets the last hit. */

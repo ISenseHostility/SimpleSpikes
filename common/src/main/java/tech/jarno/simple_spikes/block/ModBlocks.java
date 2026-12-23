@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes.block;
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
+import tech.jarno.simple_spikes.item.SpikeItem;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -22,7 +23,7 @@ public class ModBlocks {
     public static void initialize(BalmBlockRegistrar blocks) {
         for (SpikeType type : SpikeType.values()) {
             DeferredBlock block = blocks.register(type.getName(), properties -> new SpikeBlock(type, properties), type::createProperties)
-                    .withDefaultItem(type::createItemProperties)
+                    .withItem((spike, properties) -> new SpikeItem(type, spike, properties), type::createItemProperties)
                     .asDeferredBlock();
             SPIKES.put(type, block);
         }
