@@ -19,6 +19,10 @@ minecraft {
     }
 
     runs {
+        configureEach {
+            // Outside a jar, Forge doesn't read MixinConfigs from the manifest.
+            arg "-mixin.config=${mod_id}.mixins.json"
+        }
         client {
             workingDirectory file('runs/client')
             ideaModule "${rootProject.name}.${project.name}.main"
@@ -72,6 +76,12 @@ dependencies {
 
 apply from: rootProject.file('repositories.gradle')
 apply from: 'dependencies.gradle'
+
+jar {
+    manifest {
+        attributes('MixinConfigs': "${mod_id}.mixins.json")
+    }
+}
 
 publishing {
     publications {

@@ -9,17 +9,24 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import tech.jarno.simple_spikes.block.SpikeType;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 import tech.jarno.simple_spikes.tag.ModTags;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -38,10 +45,13 @@ class SpikeDataTest {
             ASSETS + "blockstates/%s.json",
             ASSETS + "models/block/%s.json",
             ASSETS + "models/item/%s.json",
-            DATA + "recipe/%s.json",
-            DATA + "advancement/recipes/misc/%s.json",
             DATA + "loot_table/blocks/%s.json"
     );
+
+    // Recipes are named after what they make, but not always just that: netherite_spikes_smithing makes
+    // netherite_spikes. So the recipe checks go by the result in each recipe.
+    private static final Path RECIPES = GENERATED.resolve(DATA + "recipe");
+    private static final Path RECIPE_ADVANCEMENTS = GENERATED.resolve(DATA + "advancement/recipes/misc");
 
     private static final List<String> TEXTURES = List.of(
             ASSETS + "textures/block/%s.png",
@@ -55,6 +65,28 @@ class SpikeDataTest {
             Path path = GENERATED.resolve(file.formatted(type.getName()));
             assertTrue(Files.isRegularFile(path), "Missing " + path + ". Run the data generators.");
         }
+    }
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasRecipe(SpikeType type) throws IOException {
+        List<String> recipes = recipesFor(type);
+        assertFalse(recipes.isEmpty(), "No recipe makes " + type.getId() + ". Run the data generators.");
+        for (String recipe : recipes) {
+            Path advancement = RECIPE_ADVANCEMENTS.resolve(recipe + ".json");
+            assertTrue(Files.isRegularFile(advancement), "Missing " + advancement + ", so the recipe book never shows " + recipe + ". Run the data generators.");
+        }
+    }
+
+    @Test
+    void netheriteSpikesAreAnUpgradeOfDiamondSpikes() throws IOException {
+        List<String> recipes = recipesFor(SpikeType.NETHERITE);
+        assertEquals(List.of("netherite_spikes_smithing"), recipes, "Netherite spikes should only come from the smithing table");
+        JsonObject recipe = readJson(RECIPES.resolve("netherite_spikes_smithing.json")).getAsJsonObject();
+        assertEquals("minecraft:smithing_transform", recipe.get("type").getAsString());
+        assertEquals("minecraft:netherite_upgrade_smithing_template", recipe.getAsJsonObject("template").get("item").getAsString());
+        assertEquals(SpikeType.DIAMOND.getId().toString(), recipe.getAsJsonObject("base").get("item").getAsString());
+        assertEquals("minecraft:netherite_ingot", recipe.getAsJsonObject("addition").get("item").getAsString());
     }
 
     @ParameterizedTest
@@ -85,6 +117,39 @@ class SpikeDataTest {
         }
     }
 
+    // Every config setting needs a name and a tooltip in each config screen: Balm's uses config.simple_spikes.*, and
+    // NeoForge's uses simple_spikes.configuration.* for its headings. The data generator writes them, and fails if a
+    // setting has no name.
+    @Test
+    void configHasNamesAndTooltips() throws IOException {
+        JsonObject lang = readJson(GENERATED.resolve(ASSETS + "lang/en_us.json")).getAsJsonObject();
+        for (Field category : configFields(SimpleSpikesConfig.class)) {
+            List<Field> settings = configFields(category.getType());
+            assertFalse(settings.isEmpty(), "Config category " + category.getName() + " has no settings");
+            for (Field setting : settings) {
+                for (String prefix : List.of("config.simple_spikes.", "simple_spikes.configuration.")) {
+                    String key = prefix + category.getName() + "." + setting.getName();
+                    assertTrue(lang.has(key), "No name for config setting " + key + ". Run the data generators.");
+                    assertTrue(lang.has(key + ".tooltip"), "No tooltip for config setting " + key + ". Run the data generators.");
+                }
+            }
+        }
+    }
+
+    @Test
+    void generatesNoRecipesForSpikesThatAreGone() throws IOException {
+        Set<String> ids = Arrays.stream(SpikeType.values()).map(type -> type.getId().toString()).collect(Collectors.toSet());
+        Set<String> recipes = new HashSet<>();
+        for (Path path : listJson(RECIPES)) {
+            String result = resultOf(path);
+            assertTrue(ids.contains(result), path + " makes " + result + ", which is no spike in SpikeType. Run the data generators.");
+            recipes.add(nameOf(path));
+        }
+        for (Path path : listJson(RECIPE_ADVANCEMENTS)) {
+            assertTrue(recipes.contains(nameOf(path)), path + " unlocks a recipe that is gone. Run the data generators.");
+        }
+    }
+
     @Test
     void generatesNothingForSpikesThatAreGone() throws IOException {
         Set<String> names = Arrays.stream(SpikeType.values()).map(SpikeType::getName).collect(Collectors.toSet());
@@ -106,6 +171,38 @@ class SpikeDataTest {
                 .map(JsonElement::getAsString)
                 .collect(Collectors.toSet());
         assertTrue(values.contains(type.getId().toString()), type.getId() + " is not in " + path);
+    }
+
+    // The names, without .json, of the recipes that make this spike.
+    private static List<String> recipesFor(SpikeType type) throws IOException {
+        List<String> recipes = new ArrayList<>();
+        for (Path path : listJson(RECIPES)) {
+            if (resultOf(path).equals(type.getId().toString())) {
+                recipes.add(nameOf(path));
+            }
+        }
+        return recipes;
+    }
+
+    private static String resultOf(Path recipe) throws IOException {
+        return readJson(recipe).getAsJsonObject().getAsJsonObject("result").get("id").getAsString();
+    }
+
+    private static List<Path> listJson(Path folder) throws IOException {
+        try (Stream<Path> files = Files.list(folder)) {
+            return files.filter(path -> path.toString().endsWith(".json")).sorted().toList();
+        }
+    }
+
+    private static String nameOf(Path path) {
+        return path.getFileName().toString().replace(".json", "");
+    }
+
+    // The fields Balm turns into config settings: public and neither static nor final.
+    private static List<Field> configFields(Class<?> type) {
+        return Arrays.stream(type.getFields())
+                .filter(field -> !Modifier.isStatic(field.getModifiers()) && !Modifier.isFinal(field.getModifiers()))
+                .toList();
     }
 
     private static JsonElement readJson(Path path) throws IOException {
