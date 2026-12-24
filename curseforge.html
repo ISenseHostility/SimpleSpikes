@@ -22,9 +22,11 @@
 <li><strong>🗡️ 19 spikes:</strong> one for each of the 11 wood types, plus stone, cobblestone, copper, iron, gold, diamond, netherite and slime.</li>
 <li><strong>❤️ Every material hits differently:</strong> from a ½-heart jab with wood up to 5 hearts a hit with netherite.</li>
 <li><strong>🌾 Farm-friendly gold and diamond:</strong> they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.</li>
+<li><strong>🐕 Safe for pets and villagers:</strong> they walk around spikes instead of over them. Hostile mobs still walk right onto them.</li>
 <li><strong>🛡️ Armor-piercing netherite:</strong> the strongest spike ignores armor completely.</li>
 <li><strong>🟢 Bouncy slime spikes:</strong> they work like a slime block, bouncing back whatever lands on them.</li>
 <li><strong>💀 Their own death messages:</strong> <em>"Steve found out spikes are sharp"</em>, <em>"…was pierced by a spike"</em> or <em>"…didn't bounce high enough"</em>.</li>
+<li><strong>⚙️ Configurable:</strong> set the damage of each material, and whether spikes hurt players, pets and villagers.</li>
 <li><strong>🧱 Vanilla recipes:</strong> no new ores or machines, and spikes have their own creative tab.</li>
 <li><strong>🌐 Multi-loader:</strong> available for Fabric, Forge and NeoForge, powered by Balm.</li>
 </ul>
@@ -49,7 +51,7 @@
 </tbody>
 </table>
 
-<p>Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step.</p>
+<p>Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step. These are the default damages: servers can change each one in the config.</p>
 
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/crafting.png" alt="Crafting" width="800" /></p>
 
@@ -62,11 +64,13 @@
 <tr><td>Copper, Iron &amp; Gold</td><td>3 ingots around a block of the same metal</td><td>3</td></tr>
 <tr><td>Slime</td><td>3 slimeballs around a block of iron</td><td>3</td></tr>
 <tr><td>Diamond</td><td>3 diamonds around a set of Iron Spikes</td><td>1</td></tr>
-<tr><td>Netherite</td><td>1 netherite ingot on top of a row of 3 Diamond Spikes</td><td>3</td></tr>
+<tr><td>Netherite</td><td>Smithing table: a Netherite Upgrade Smithing Template, Diamond Spikes and a netherite ingot</td><td>1</td></tr>
 </tbody>
 </table>
 
 <p>Wooden spikes are mined with an axe, everything else with a pickaxe.</p>
+
+<p>The config, the smithing recipe and pets walking around spikes come with the newest builds for 1.20.1, 1.21.1 and 26.4.1. Older builds still make 3 Netherite Spikes from 1 netherite ingot on a row of 3 Diamond Spikes.</p>
 
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/installation.png" alt="Installation" width="800" /></p>
 
@@ -83,7 +87,11 @@
 
 <p><strong>Which spike should I use for a mob farm?</strong><br />Gold or diamond. They never deal the killing blow, so mobs pile up on ½ heart and you finish them off yourself, with the XP and player-only drops. Diamond gets them there twice as fast.</p>
 
-<p><strong>Do spikes hurt players too?</strong><br />Yes. Anything alive that walks onto a spike takes damage, players included.</p>
+<p><strong>Do spikes hurt players too?</strong><br />Yes, by default. Anything alive that walks onto a spike takes damage, players included. A server can turn that off in the config, or let sneaking protect you, as it does on magma blocks.</p>
+
+<p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working. The config can also keep spikes from hurting pets and villagers at all.</p>
+
+<p><strong>Where is the config?</strong><br />It's in <code>config/simple_spikes-common.toml</code>, or <code>config/simple_spikes-local.toml</code> with NeoForge on 26.x. NeoForge also has a config screen in the mod list, and Fabric has one with Mod Menu installed (on 1.20.1 and 1.21.1 it also needs Cloth Config). On a server, the server's settings apply to everyone.</p>
 
 <p><strong>What gets through armor?</strong><br />Netherite spikes. Every other spike deals normal damage, which armor reduces as usual.</p>
 
