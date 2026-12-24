@@ -52,6 +52,8 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
         translations.add("death.attack.simple_spike_ignore_armor.player", "%1$s was pierced by a spike while trying to escape %2$s");
         translations.add("death.attack.simple_spike_slime", "%1$s didn't bounce high enough");
         translations.add("death.attack.simple_spike_slime.player", "%1$s got bounced by %2$s");
+        translations.add("death.attack.simple_spike_fall", "%1$s fell onto spikes");
+        translations.add("death.attack.simple_spike_fall.player", "%1$s fell onto spikes while trying to escape %2$s");
     }
 
     // The names shown in the config screen, by field name. Each field's tooltip is its @Comment.
@@ -65,6 +67,7 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
             Map.entry("damage.diamond", "Diamond"),
             Map.entry("damage.netherite", "Netherite"),
             Map.entry("damage.slime", "Slime"),
+            Map.entry("damage.fallDamageMultiplier", "Fall damage multiplier"),
             Map.entry("targets", "Targets"),
             Map.entry("targets.hurtPlayers", "Hurt players"),
             Map.entry("targets.sneakingProtects", "Sneaking protects"),

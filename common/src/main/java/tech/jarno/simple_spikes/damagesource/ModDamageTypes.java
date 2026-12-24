@@ -10,4 +10,6 @@ public class ModDamageTypes {
     public static final ResourceKey<DamageType> SPIKE = ResourceKey.create(Registries.DAMAGE_TYPE, id("simple_spike"));
     public static final ResourceKey<DamageType> SPIKE_IGNORE_ARMOR = ResourceKey.create(Registries.DAMAGE_TYPE, id("simple_spike_ignore_armor"));
     public static final ResourceKey<DamageType> SPIKE_SLIME = ResourceKey.create(Registries.DAMAGE_TYPE, id("simple_spike_slime"));
+    // Falling onto spikes. Tagged like a fall, as pointed dripstone's stalagmite is, so Feather Falling protects from it.
+    public static final ResourceKey<DamageType> SPIKE_FALL = ResourceKey.create(Registries.DAMAGE_TYPE, id("simple_spike_fall"));
 }
