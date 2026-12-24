@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "simple_spikes:netherite_spikes"
+        "recipe": "simple_spikes:netherite_spikes_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "simple_spikes:netherite_spikes"
+      "simple_spikes:netherite_spikes_smithing"
     ]
   },
   "sends_telemetry_event": false

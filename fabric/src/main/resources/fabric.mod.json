@@ -18,6 +18,9 @@
   "icon": "${mod_id}.png",
 
   "environment": "*",
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "${group}.${mod_id}.fabric.Fabric${mod_main}"

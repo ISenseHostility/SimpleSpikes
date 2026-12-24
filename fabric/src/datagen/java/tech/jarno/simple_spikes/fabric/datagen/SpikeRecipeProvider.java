@@ -5,9 +5,12 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+import tech.jarno.simple_spikes.SimpleSpikes;
 import tech.jarno.simple_spikes.block.ModBlocks;
 import tech.jarno.simple_spikes.block.SpikeType;
 
@@ -22,28 +25,37 @@ public class SpikeRecipeProvider extends FabricRecipeProvider {
     public void buildRecipes(Consumer<FinishedRecipe> output) {
         for (SpikeType type : SpikeType.values()) {
             // A switch expression, so a new spike without a recipe doesn't compile.
-            ShapedRecipeBuilder recipe = switch (type) {
+            // Each case saves its recipe to the output it is given.
+            Consumer<Consumer<FinishedRecipe>> recipe = switch (type) {
                 case OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARK_OAK, MANGROVE, CHERRY, CRIMSON, WARPED,
-                     COBBLESTONE, STONE -> points(type, type.getBaseBlock());
-                case COPPER -> pointsOnBlock(type, Items.COPPER_INGOT, type.getBaseBlock());
-                case IRON -> pointsOnBlock(type, Items.IRON_INGOT, type.getBaseBlock());
-                case GOLD -> pointsOnBlock(type, Items.GOLD_INGOT, type.getBaseBlock());
-                case SLIME -> pointsOnBlock(type, Items.SLIME_BALL, Blocks.IRON_BLOCK);
+                     COBBLESTONE, STONE -> points(type, type.getBaseBlock())::save;
+                case COPPER -> pointsOnBlock(type, Items.COPPER_INGOT, type.getBaseBlock())::save;
+                case IRON -> pointsOnBlock(type, Items.IRON_INGOT, type.getBaseBlock())::save;
+                case GOLD -> pointsOnBlock(type, Items.GOLD_INGOT, type.getBaseBlock())::save;
+                case SLIME -> pointsOnBlock(type, Items.SLIME_BALL, Blocks.IRON_BLOCK)::save;
                 case DIAMOND -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, spikes(type))
                         .define('y', Items.DIAMOND)
                         .define('x', spikes(SpikeType.IRON))
                         .pattern(" y ")
                         .pattern("yxy")
-                        .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND));
-                case NETHERITE -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, spikes(type), 3)
-                        .define('y', Items.NETHERITE_INGOT)
-                        .define('x', spikes(SpikeType.DIAMOND))
-                        .pattern(" y ")
-                        .pattern("xxx")
-                        .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT));
+                        .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND))::save;
+                case NETHERITE -> netheriteUpgrade(SpikeType.DIAMOND, type);
             };
-            recipe.save(output);
+            recipe.accept(output);
         }
+    }
+
+    // Like netherite tools and armor: a template, the diamond version and a netherite ingot in the smithing table.
+    // The recipe is named like vanilla's, <result>_smithing.
+    private static Consumer<Consumer<FinishedRecipe>> netheriteUpgrade(SpikeType base, SpikeType result) {
+        SmithingTransformRecipeBuilder recipe = SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(spikes(base)),
+                        Ingredient.of(Items.NETHERITE_INGOT),
+                        RecipeCategory.MISC,
+                        spikes(result).asItem())
+                .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT));
+        return output -> recipe.save(output, SimpleSpikes.id(result.getName() + "_smithing"));
     }
 
     // Three points of planks or stone make 3 spikes.

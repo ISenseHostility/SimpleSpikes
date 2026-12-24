@@ -1,0 +1,51 @@
+package tech.jarno.simple_spikes.block;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+
+/**
+ * Who spikes hurt, as the config sets it.
+ */
+public final class SpikeTargets {
+
+    private SpikeTargets() {
+    }
+
+    /** Whether spikes hurt this entity at all, sneaking aside. */
+    public static boolean canHurt(Entity entity) {
+        SimpleSpikesConfig.Targets targets = SimpleSpikesConfig.get().targets;
+        if (entity instanceof Player) {
+            return targets.hurtPlayers;
+        }
+        if (isPet(entity)) {
+            return targets.hurtPets;
+        }
+        if (isVillager(entity)) {
+            return targets.hurtVillagers;
+        }
+        return true;
+    }
+
+    /** Whether spikes hurt this entity right now: {@link #canHurt}, and not protected by sneaking. */
+    public static boolean shouldHurt(Entity entity) {
+        if (entity.isSteppingCarefully() && SimpleSpikesConfig.get().targets.sneakingProtects) {
+            return false;
+        }
+        return canHurt(entity);
+    }
+
+    /** A tamed animal: wolves, cats, parrots and the like, and tamed horses, donkeys, mules and llamas. */
+    public static boolean isPet(Entity entity) {
+        return entity instanceof TamableAnimal tamable && tamable.isTame()
+                || entity instanceof AbstractHorse horse && horse.isTamed();
+    }
+
+    /** A villager or a wandering trader. */
+    public static boolean isVillager(Entity entity) {
+        return entity instanceof AbstractVillager;
+    }
+}

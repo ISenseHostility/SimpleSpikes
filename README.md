@@ -39,6 +39,8 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
+- **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them.
+- **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, and tooltips show the damage.
 - **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
 - **🌐 Multi-loader:** one codebase for Fabric, Forge and NeoForge, built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
@@ -58,7 +60,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 | <img src="branding/items/netherite.png" alt="" width="32" height="32"> | **Netherite** | 5 ❤️ | **Ignores armor.** The strongest spike, for anything that came prepared. |
 | <img src="branding/items/slime.png" alt="" width="32" height="32"> | **Slime** | 1½ ❤️ | **Bouncy.** Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down. |
 
-Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step.
+Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step. These are the defaults: a server can change them in the config.
 
 <a name="crafting"></a>
 <img src="branding/headers/crafting.png" alt="Crafting" width="100%">
@@ -69,9 +71,22 @@ Damage is per hit, and spikes keep hitting for as long as something stands on th
 | Copper, Iron & Gold | 3 ingots around a block of the same metal | 3 |
 | Slime | 3 slimeballs around a block of iron | 3 |
 | Diamond | 3 diamonds around a set of Iron Spikes | 1 |
-| Netherite | 1 netherite ingot on top of a row of 3 Diamond Spikes | 3 |
+| Netherite | In a smithing table: a Netherite Upgrade Smithing Template, Diamond Spikes and a netherite ingot | 1 |
 
 Wooden spikes are mined with an axe, everything else with a pickaxe.
+
+### Configuration
+
+The config is in `config/simple_spikes-common.toml`. NeoForge also has a config screen for it in the mod list, and Fabric has one with Mod Menu and Cloth Config installed. On a server, the server's settings apply to everyone.
+
+| Setting | Default | What it does |
+| --- | :-: | --- |
+| `damage` | as above | Damage per hit for each material. 2 is one heart. |
+| `hurtPlayers` | `true` | Whether spikes hurt players. |
+| `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |
+| `hurtPets` | `true` | Whether spikes hurt tamed animals. |
+| `hurtVillagers` | `true` | Whether spikes hurt villagers and wandering traders. |
+| `petsAndVillagersAvoidSpikes` | `true` | Whether pets and villagers walk around spikes. Other mobs aren't affected. |
 
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">

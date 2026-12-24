@@ -2,7 +2,6 @@ package tech.jarno.simple_spikes.item;
 
 import net.blay09.mods.balm.api.DeferredObject;
 import net.blay09.mods.balm.api.item.BalmItems;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -21,7 +20,7 @@ public class ModItems {
     public static void initialize(BalmItems items) {
         for (SpikeType type : SpikeType.values()) {
             SPIKES.put(type, items.registerItem(
-                    id -> new BlockItem(ModBlocks.get(type), type.createItemProperties(new Item.Properties())),
+                    id -> new SpikeItem(type, ModBlocks.get(type), type.createItemProperties(new Item.Properties())),
                     type.getId()));
         }
 

@@ -1,12 +1,14 @@
 package tech.jarno.simple_spikes;
 
 import net.blay09.mods.balm.api.block.BalmBlocks;
+import net.blay09.mods.balm.api.config.BalmConfig;
 import net.blay09.mods.balm.api.item.BalmItems;
 import net.blay09.mods.balm.api.module.BalmModule;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tech.jarno.simple_spikes.block.ModBlocks;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 import tech.jarno.simple_spikes.item.ModItems;
 
 public class SimpleSpikes implements BalmModule {
@@ -17,6 +19,11 @@ public class SimpleSpikes implements BalmModule {
 
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MOD_ID, path);
+    }
+
+    @Override
+    public void registerConfig(BalmConfig config) {
+        config.registerConfig(SimpleSpikesConfig.class);
     }
 
     @Override
