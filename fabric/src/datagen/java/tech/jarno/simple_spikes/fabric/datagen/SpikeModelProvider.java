@@ -36,7 +36,9 @@ public class SpikeModelProvider extends FabricModelProvider {
         for (SpikeType type : SpikeType.values()) {
             Block block = ModBlocks.get(type).asBlock();
             Identifier blockModel = SPIKES.create(block, TextureMapping.defaultTexture(block), generators.modelOutput);
-            generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(blockModel)))));
+            // The model points up. Like a lightning rod's, it is turned to point the way the spike faces.
+            generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(blockModel))))
+                    .with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
 
             // The item is drawn flat, from its own texture.
             Item item = block.asItem();

@@ -39,6 +39,8 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
+- **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
+- **🕳️ Spike pits:** landing on spikes deals double fall damage, like pointed dripstone.
 - **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them.
 - **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, and tooltips show the damage.
 - **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
@@ -62,6 +64,8 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 
 Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step. These are the defaults: a server can change them in the config.
 
+A spike points away from the block you place it against: up from a floor, down from a ceiling or out from a wall. Spikes pointing up hurt whatever stands on them, and landing on them from a height deals double fall damage, like landing on pointed dripstone. Gold and diamond spikes add nothing to a fall, as they never kill, and slime spikes take fall damage away. Wall and ceiling spikes hurt whatever walks or jumps into their points. Spikes can also be waterlogged: place one in still water, or empty a water bucket onto it.
+
 <a name="crafting"></a>
 <img src="branding/headers/crafting.png" alt="Crafting" width="100%">
 
@@ -82,6 +86,7 @@ The config is in the mod's config screen, or in `config/simple_spikes-common.tom
 | Setting | Default | What it does |
 | --- | :-: | --- |
 | `damage` | as above | Damage per hit for each material. 2 is one heart. |
+| `fallDamageMultiplier` | `2` | How many times the normal fall damage a fall onto spikes deals. 1 turns spike pits off. Gold and diamond spikes never add any. |
 | `hurtPlayers` | `true` | Whether spikes hurt players. |
 | `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |
 | `hurtPets` | `true` | Whether spikes hurt tamed animals. |

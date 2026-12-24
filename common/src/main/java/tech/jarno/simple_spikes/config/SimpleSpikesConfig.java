@@ -76,6 +76,11 @@ public class SimpleSpikesConfig {
         @Range(min = "0", max = "1000")
         public float slime = SpikeMaterial.SLIME.getDefaultDamage();
 
+        @Synced
+        @Comment("How many times the normal fall damage you take landing on spikes that point up. 2 doubles it, 1 adds nothing. Gold and diamond spikes never add any, and slime spikes still take fall damage away.")
+        @Range(min = "1", max = "100")
+        public float fallDamageMultiplier = 2.0F;
+
         public float of(SpikeMaterial material) {
             return switch (material) {
                 case WOOD -> wood;

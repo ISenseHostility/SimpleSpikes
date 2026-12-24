@@ -22,6 +22,8 @@
 <li><strong>🗡️ 19 spikes:</strong> one for each of the 11 wood types, plus stone, cobblestone, copper, iron, gold, diamond, netherite and slime.</li>
 <li><strong>❤️ Every material hits differently:</strong> from a ½-heart jab with wood up to 5 hearts a hit with netherite.</li>
 <li><strong>🌾 Farm-friendly gold and diamond:</strong> they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.</li>
+<li><strong>🧱 Floors, walls and ceilings:</strong> spikes point away from whatever you place them on, and can be waterlogged.</li>
+<li><strong>🕳️ Spike pits:</strong> landing on spikes deals double fall damage, like pointed dripstone.</li>
 <li><strong>🐕 Safe for pets and villagers:</strong> they walk around spikes instead of over them. Hostile mobs still walk right onto them.</li>
 <li><strong>🛡️ Armor-piercing netherite:</strong> the strongest spike ignores armor completely.</li>
 <li><strong>🟢 Bouncy slime spikes:</strong> they work like a slime block, bouncing back whatever lands on them.</li>
@@ -53,6 +55,8 @@
 
 <p>Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step. These are the default damages: servers can change each one in the config.</p>
 
+<p>Landing on spikes from a height deals double fall damage, like landing on pointed dripstone. Gold and diamond spikes add nothing, as they never kill, and slime spikes take fall damage away.</p>
+
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/crafting.png" alt="Crafting" width="800" /></p>
 
 <table>
@@ -70,7 +74,7 @@
 
 <p>Wooden spikes are mined with an axe, everything else with a pickaxe.</p>
 
-<p>The config, the smithing recipe and pets walking around spikes come with the newest builds for 1.20.1, 1.21.1 and 26.4.1. Older builds still make 3 Netherite Spikes from 1 netherite ingot on a row of 3 Diamond Spikes.</p>
+<p>Everything on this page comes with the newest builds for 1.20.1, 1.21.1 and 26.4.1. Older builds have no config, no wall or ceiling spikes, no waterlogging and no spike pits, pets and villagers walk onto their spikes, and they make 3 Netherite Spikes from 1 netherite ingot on a row of 3 Diamond Spikes.</p>
 
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/installation.png" alt="Installation" width="800" /></p>
 
@@ -92,6 +96,10 @@
 <p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working. The config can also keep spikes from hurting pets and villagers at all.</p>
 
 <p><strong>Where is the config?</strong><br />It's in <code>config/simple_spikes-common.toml</code>, or <code>config/simple_spikes-local.toml</code> with NeoForge on 26.x. NeoForge also has a config screen in the mod list, and Fabric has one with Mod Menu installed (on 1.20.1 and 1.21.1 it also needs Cloth Config). On a server, the server's settings apply to everyone.</p>
+
+<p><strong>Can I put spikes on walls and ceilings?</strong><br />Yes. A spike points away from the face you place it against: up from a floor, down from a ceiling or out from a wall. Wall and ceiling spikes hurt whatever walks or jumps into their points.</p>
+
+<p><strong>Do spikes work underwater?</strong><br />Yes. Place a spike in still water, or empty a water bucket onto one, and it hurts as it does on land, so drowned walking along the bottom get hurt too.</p>
 
 <p><strong>What gets through armor?</strong><br />Netherite spikes. Every other spike deals normal damage, which armor reduces as usual.</p>
 

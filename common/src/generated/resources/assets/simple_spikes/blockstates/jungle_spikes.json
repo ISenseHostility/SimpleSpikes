@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "simple_spikes:block/jungle_spikes",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "simple_spikes:block/jungle_spikes",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "simple_spikes:block/jungle_spikes",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "simple_spikes:block/jungle_spikes",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
       "model": "simple_spikes:block/jungle_spikes"
+    },
+    "facing=west": {
+      "model": "simple_spikes:block/jungle_spikes",
+      "x": 90,
+      "y": 270
     }
   }
 }
