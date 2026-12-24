@@ -1,34 +1,69 @@
 package tech.jarno.simple_spikes.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * The one block class behind every spike. What it does comes from its {@link SpikeType} and {@link SpikeMaterial}.
+ *
+ * <p>A spike points away from the block it was placed against: up on a floor, down from a ceiling, or sideways from a
+ * wall. Spikes pointing up hurt whatever stands on them, and add to the fall damage of whatever lands on them. The
+ * others hurt whatever touches their points.
  */
-public class SpikeBlock extends Block {
-    // Entities stand on the base plate, sunk into the points.
-    private static final VoxelShape COLLISION_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 5.0D, 15.0D);
+public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+
+    // Measured in pixels out from the side a spike is attached to. Entities rest against the base plate, sunk into
+    // the points.
+    private static final double PLATE_HEIGHT = 5.0D;
     // The outline covers the whole model, so the tips of the points can be targeted.
-    private static final VoxelShape OUTLINE_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 9.0D, 15.0D);
+    private static final double POINT_HEIGHT = 9.0D;
+
+    private static final Map<Direction, VoxelShape> COLLISION_SHAPES = shapes(0.0D, PLATE_HEIGHT);
+    private static final Map<Direction, VoxelShape> OUTLINE_SHAPES = shapes(0.0D, POINT_HEIGHT);
+    // Where the points are. Whatever reaches into this gets hurt.
+    private static final Map<Direction, AABB> POINTS = boxes(PLATE_HEIGHT, POINT_HEIGHT);
 
     private final SpikeType type;
 
     public SpikeBlock(SpikeType type, Properties properties) {
         super(properties);
         this.type = type;
+        // Spikes placed before they could face another way, or be waterlogged, load as dry spikes pointing up.
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
     }
 
     public SpikeType getType() {
@@ -36,8 +71,24 @@ public class SpikeBlock extends Block {
     }
 
     @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, WATERLOGGED);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // Like a lightning rod: the spike points away from the face it was placed against. Only still water
+        // waterlogs it: placed in a stream, it would turn into a water source.
+        boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        return defaultBlockState().setValue(FACING, context.getClickedFace()).setValue(WATERLOGGED, inWater);
+    }
+
+    @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        hurt(level, entity);
+        // Only spikes pointing up are stood on point first. Standing on the back or the edge of the others is safe.
+        if (state.getValue(FACING) == Direction.UP) {
+            hurt(level, entity);
+        }
         if (type.getMaterial().isBouncy()) {
             slowDown(entity);
         }
@@ -45,10 +96,23 @@ public class SpikeBlock extends Block {
     }
 
     @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        // Spikes on walls and ceilings hurt whatever touches their points. Spikes pointing up hurt in stepOn, as
+        // they always have, so standing beside one is still safe.
+        Direction facing = state.getValue(FACING);
+        if (facing != Direction.UP && entity.getBoundingBox().intersects(POINTS.get(facing).move(pos))) {
+            hurt(level, entity);
+        }
+    }
+
+    @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         // Like a slime block: bouncy spikes take away fall damage.
         if (type.getMaterial().isBouncy() && !entity.isSuppressingBounce()) {
             entity.causeFallDamage(fallDistance, 0.0F, level.damageSources().fall());
+        } else if (isSpikePit(state, entity)) {
+            // Like pointed dripstone, landing on the points makes the fall hurt more.
+            entity.causeFallDamage(fallDistance, getFallDamageMultiplier(), damageSource(level, ModDamageTypes.SPIKE_FALL));
         } else {
             super.fallOn(level, state, pos, entity, fallDistance);
         }
@@ -70,6 +134,19 @@ public class SpikeBlock extends Block {
             double restitution = entity instanceof LivingEntity ? 1.0 : 0.8;
             entity.setDeltaMovement(movement.x, -movement.y * restitution, movement.z);
         }
+    }
+
+    // Whether landing on this spike adds to the fall damage. Gold and diamond spikes never kill, so they add nothing.
+    private boolean isSpikePit(BlockState state, Entity entity) {
+        return state.getValue(FACING) == Direction.UP
+                && !type.getMaterial().neverKills()
+                && entity instanceof LivingEntity victim
+                && SpikeTargets.shouldHurt(victim);
+    }
+
+    /** How many times the normal fall damage a fall onto spikes deals. Never less than 1. */
+    public static float getFallDamageMultiplier() {
+        return Math.max(1.0F, SimpleSpikesConfig.get().damage.fallDamageMultiplier);
     }
 
     // Like a slime block, walking over bouncy spikes slows you down unless you sneak.
@@ -98,20 +175,66 @@ public class SpikeBlock extends Block {
             damage = Math.min(damage, headroom);
         }
 
-        Holder<DamageType> damageType = level.registryAccess()
-                .registryOrThrow(Registries.DAMAGE_TYPE)
-                .getHolderOrThrow(material.getDamageType());
+        victim.hurt(damageSource(level, material.getDamageType()), damage);
+    }
 
-        victim.hurt(new DamageSource(damageType), damage);
+    private static DamageSource damageSource(Level level, ResourceKey<DamageType> key) {
+        Holder<DamageType> damageType = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key);
+        return new DamageSource(damageType);
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return OUTLINE_SHAPE;
+        return OUTLINE_SHAPES.get(state.getValue(FACING));
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return COLLISION_SHAPE;
+        return COLLISION_SHAPES.get(state.getValue(FACING));
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    private static Map<Direction, VoxelShape> shapes(double from, double to) {
+        Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+        boxes(from, to).forEach((facing, box) -> shapes.put(facing, Shapes.create(box)));
+        return shapes;
+    }
+
+    // For each way a spike can face: the box from `from` to `to` pixels out from the side it is attached to, a pixel
+    // in from each edge, as the model is.
+    private static Map<Direction, AABB> boxes(double from, double to) {
+        double edge = 1.0D / 16.0D;
+        double near = from / 16.0D;
+        double far = to / 16.0D;
+        Map<Direction, AABB> boxes = new EnumMap<>(Direction.class);
+        boxes.put(Direction.UP, new AABB(edge, near, edge, 1 - edge, far, 1 - edge));
+        boxes.put(Direction.DOWN, new AABB(edge, 1 - far, edge, 1 - edge, 1 - near, 1 - edge));
+        boxes.put(Direction.SOUTH, new AABB(edge, edge, near, 1 - edge, 1 - edge, far));
+        boxes.put(Direction.NORTH, new AABB(edge, edge, 1 - far, 1 - edge, 1 - edge, 1 - near));
+        boxes.put(Direction.EAST, new AABB(near, edge, edge, far, 1 - edge, 1 - edge));
+        boxes.put(Direction.WEST, new AABB(1 - far, edge, edge, 1 - near, 1 - edge, 1 - edge));
+        return boxes;
     }
 }

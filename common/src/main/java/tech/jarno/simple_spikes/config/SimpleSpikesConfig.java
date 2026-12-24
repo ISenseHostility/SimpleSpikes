@@ -67,6 +67,10 @@ public class SimpleSpikesConfig {
         @Comment("Damage per hit from slime spikes. 2 is one heart.")
         public float slime = SpikeMaterial.SLIME.getDefaultDamage();
 
+        @Synced
+        @Comment("How many times the normal fall damage you take landing on spikes that point up. 2 doubles it, 1 adds nothing. Gold and diamond spikes never add any, and slime spikes still take fall damage away.")
+        public float fallDamageMultiplier = 2.0F;
+
         /** The damage for a material. A negative value in the file counts as 0. */
         public float of(SpikeMaterial material) {
             return Math.max(0.0F, switch (material) {

@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import org.junit.jupiter.api.Test;
@@ -114,6 +115,42 @@ class SpikeDataTest {
         TagKey<Block> toolTier = type.getMaterial().getNeededToolTier();
         if (toolTier != null) {
             assertInTag(toolTier, type);
+        }
+    }
+
+    // A spike can point any of the six ways, so its block state needs a model for each.
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasAModelForEveryFacing(SpikeType type) throws IOException {
+        JsonObject variants = readJson(GENERATED.resolve(ASSETS + "blockstates/" + type.getName() + ".json")).getAsJsonObject()
+                .getAsJsonObject("variants");
+        for (Direction facing : Direction.values()) {
+            String key = "facing=" + facing.getSerializedName();
+            assertTrue(variants.has(key), type.getName() + " has no model for " + key + ". Run the data generators.");
+        }
+    }
+
+    // Every spike damage type needs a death message, for a death with and without a mob or player to blame.
+    @Test
+    void damageTypesHaveDeathMessages() throws IOException {
+        JsonObject lang = readJson(GENERATED.resolve(ASSETS + "lang/en_us.json")).getAsJsonObject();
+        List<Path> damageTypes = listJson(MAIN.resolve("data/simple_spikes/damage_type"));
+        assertFalse(damageTypes.isEmpty(), "Found no damage types");
+        for (Path path : damageTypes) {
+            String key = "death.attack." + readJson(path).getAsJsonObject().get("message_id").getAsString();
+            assertTrue(lang.has(key), "No death message " + key + " for " + path);
+            assertTrue(lang.has(key + ".player"), "No death message " + key + ".player for " + path);
+        }
+    }
+
+    // Falling onto spikes counts as a fall, like pointed dripstone's stalagmite: Feather Falling protects from it and
+    // armor doesn't.
+    @Test
+    void fallingOntoSpikesIsAFall() throws IOException {
+        for (String tag : List.of("is_fall", "bypasses_armor")) {
+            JsonObject json = readJson(MAIN.resolve("data/minecraft/tags/damage_type/" + tag + ".json")).getAsJsonObject();
+            Set<String> values = json.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
+            assertTrue(values.contains("simple_spikes:simple_spike_fall"), "simple_spikes:simple_spike_fall is not in minecraft:" + tag);
         }
     }
 

@@ -2,6 +2,16 @@
 
 ---
 
+## 21.1.3
+
+- 🧱 **Spikes now go on walls and ceilings.** Like a lightning rod, a spike points away from the face you place it against: up from a floor, down from a ceiling or out from a wall. Wall and ceiling spikes hurt whatever walks or jumps into their points. Standing on their back or their edge is safe.
+- 💧 **Spikes can be waterlogged**, for drowned farms and anything else underwater. Place one in still water, or empty a water bucket onto it. A spike placed in flowing water stays dry, so it doesn't turn a water stream into a water source.
+- 🕳️ **Spike pits:** landing on spikes that point up now deals double fall damage, like landing on pointed dripstone. Feather Falling protects from it, and it has its own death message, *"…fell onto spikes"*. Gold and diamond spikes add nothing, as they never kill, and slime spikes still take fall damage away. **This changes farms that drop mobs onto spikes from a height**: those mobs now take twice the fall damage. Servers can change the extra damage with `fallDamageMultiplier`, and 1 turns it off.
+- 🗺️ Spikes already in your world load as they were: dry and pointing up.
+- ⚙️ The new setting is added to your config file the first time you start the game. Your other settings are kept, but on Fabric, Balm logs this as an error and keeps a copy of the old file as `simple_spikes-common.toml.bak1`.
+
+---
+
 ## 21.1.2
 
 - 💎 **Netherite Spikes are now a smithing upgrade**, like netherite tools and armor: Diamond Spikes, a Netherite Upgrade Smithing Template and a netherite ingot make 1 Netherite Spike. The old recipe, 1 netherite ingot on 3 Diamond Spikes for 3 Netherite Spikes, is gone, so Netherite Spikes now cost far more.
