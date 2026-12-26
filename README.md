@@ -3,13 +3,11 @@
 <img src="branding/banner.png" alt="Simple Spikes" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/662608?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=1a2337&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/simple-spikes)
-[![Modrinth downloads](https://img.shields.io/modrinth/dt/O7nYnkoe?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=1a2337&color=1bb35f)](https://modrinth.com/mod/simple-spikes)
 [![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/SimpleSpikes?style=for-the-badge&label=Release&labelColor=1a2337&color=86d65a)](https://github.com/ISenseHostility/SimpleSpikes/tags)
 [![Minecraft 1.18.2 to 26.4.1](https://img.shields.io/badge/Minecraft-1.18.2%20%E2%80%93%2026.4.1-86d65a?style=for-the-badge&labelColor=1a2337)](#supported-versions)
-[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-86d65a?style=for-the-badge&labelColor=1a2337)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-86d65a?style=for-the-badge&labelColor=1a2337)](LICENSE)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/simple-spikes"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
-<a href="https://modrinth.com/mod/simple-spikes"><img src="branding/badges/modrinth.png" alt="Download on Modrinth" height="40"></a>
 <br>
 <a href="https://fabricmc.net/use/"><img src="branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
 <a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
@@ -105,7 +103,7 @@ The config is in the mod's config screen, or in `config/simple_spikes-common.tom
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
-Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/simple-spikes) or [Modrinth](https://modrinth.com/mod/simple-spikes) and put it in your `mods` folder together with its dependencies:
+Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/simple-spikes) and put it in your `mods` folder together with its dependencies:
 
 | Loader | Also needs |
 | --- | --- |
@@ -171,7 +169,7 @@ Found a bug, or have an idea for a new spike? Open an issue, and please include 
 <a href="https://github.com/ISenseHostility/SimpleSpikes"><img src="branding/badges/github.png" alt="Source on GitHub" height="40"></a>
 </p>
 
-Simple Spikes is © 2025 ISenseHostility, all rights reserved. See [LICENSE](LICENSE).
+Simple Spikes is © 2025 ISenseHostility and released under the [MIT License](LICENSE).
 
 <img src="branding/footer.png" alt="Watch your step!" width="100%">
 
