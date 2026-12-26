@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "simple_spikes:obsidian_spikes",
     "simple_spikes:netherite_spikes"
   ]
 }

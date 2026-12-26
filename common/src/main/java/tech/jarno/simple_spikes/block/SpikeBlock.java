@@ -5,15 +5,25 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -22,9 +32,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -34,6 +46,7 @@ import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * The one block class behind every spike. What it does comes from its {@link SpikeType} and {@link SpikeMaterial}.
@@ -87,7 +100,7 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         // Only spikes pointing up are stood on point first. Standing on the back or the edge of the others is safe.
         if (state.getValue(FACING) == Direction.UP) {
-            hurt(level, entity);
+            hurt(level, pos, state, entity);
         }
         if (type.getMaterial().isBouncy()) {
             slowDown(entity);
@@ -101,7 +114,7 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
         // they always have, so standing beside one is still safe.
         Direction facing = state.getValue(FACING);
         if (facing != Direction.UP && entity.getBoundingBox().intersects(POINTS.get(facing).move(pos))) {
-            hurt(level, entity);
+            hurt(level, pos, state, entity);
         }
     }
 
@@ -158,13 +171,22 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
-    private void hurt(Level level, Entity entity) {
+    /** Damage per hit from this spike, in half hearts. Waterlogged prismarine spikes hit twice as hard. */
+    public float getDamage(BlockState state) {
+        float damage = type.getDamage();
+        if (type.getMaterial().isStrongerWaterlogged() && state.getValue(WATERLOGGED)) {
+            damage *= 2.0F;
+        }
+        return damage;
+    }
+
+    private void hurt(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (level.isClientSide() || !(entity instanceof LivingEntity victim) || !SpikeTargets.shouldHurt(victim)) {
             return;
         }
 
         SpikeMaterial material = type.getMaterial();
-        float damage = material.getDamage();
+        float damage = getDamage(state);
         if (material.neverKills()) {
             // Stop at half a heart. Armor shrinks the last hits, so stop once the mob is within 0.1 of it:
             // a hit that does next to nothing still flashes the mob red and plays the hurt sound.
@@ -175,7 +197,51 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
             damage = Math.min(damage, headroom);
         }
 
-        victim.hurt(damageSource(level, material.getDamageType()), damage);
+        boolean hurt = victim.hurt(damageSource(level, material.getDamageType()), damage);
+        SoundEvent hitSound = material.getHitSound();
+        if (hurt && hitSound != null) {
+            // The same chime an amethyst block makes when a projectile hits it.
+            level.playSound(null, pos, hitSound, SoundSource.BLOCKS, 1.0F, 0.5F + level.getRandom().nextFloat() * 1.2F);
+        }
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack stack = player.getItemInHand(hand);
+        // Like a copper block: honeycomb waxes a copper spike, and an axe takes the wax off or scrapes off an age.
+        // Vanilla only does this for its own blocks, so the spike does it itself, the same way on every loader.
+        if (stack.is(Items.HONEYCOMB)) {
+            Optional<SpikeType> waxed = type.getWaxed();
+            if (waxed.isPresent()) {
+                changeInto(waxed.get(), level, pos, state, player, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, SoundEvents.HONEYCOMB_WAX_ON);
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+        } else if (stack.is(ItemTags.AXES)) {
+            Optional<SpikeType> unwaxed = type.getUnwaxed();
+            Optional<SpikeType> scraped = type.getPreviousAge();
+            if (unwaxed.isPresent()) {
+                changeInto(unwaxed.get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_OFF, SoundEvents.AXE_WAX_OFF);
+            } else if (scraped.isPresent()) {
+                changeInto(scraped.get(), level, pos, state, player, LevelEvent.PARTICLES_SCRAPE, SoundEvents.AXE_SCRAPE);
+            }
+            if (unwaxed.isPresent() || scraped.isPresent()) {
+                stack.hurtAndBreak(1, player, user -> user.broadcastBreakEvent(hand));
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+        }
+        return super.use(state, level, pos, player, hand, hitResult);
+    }
+
+    // Swaps this spike for another, facing the same way, with the particles and sound vanilla copper makes.
+    private static void changeInto(SpikeType into, Level level, BlockPos pos, BlockState state, Player player, int particles, SoundEvent sound) {
+        BlockState changed = ModBlocks.get(into).withPropertiesOf(state);
+        level.setBlock(pos, changed, Block.UPDATE_ALL_IMMEDIATE);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, changed));
+        level.levelEvent(player, particles, pos, 0);
+        level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     private static DamageSource damageSource(Level level, ResourceKey<DamageType> key) {

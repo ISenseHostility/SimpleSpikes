@@ -1,6 +1,8 @@
 package tech.jarno.simple_spikes.block;
 
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
@@ -18,8 +20,11 @@ public enum SpikeMaterial {
     COPPER(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
     IRON(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL),
     GOLD(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
+    AMETHYST(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.CHIMES, BlockTags.MINEABLE_WITH_PICKAXE, null),
+    PRISMARINE(2.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.STRONGER_WATERLOGGED, BlockTags.MINEABLE_WITH_PICKAXE, null),
+    OBSIDIAN(3.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.BLAST_PROOF, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
     DIAMOND(6.0F, ModDamageTypes.SPIKE, Flags.REQUIRES_TOOL | Flags.NEVER_KILLS, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_IRON_TOOL),
-    NETHERITE(10.0F, ModDamageTypes.SPIKE_IGNORE_ARMOR, Flags.REQUIRES_TOOL | Flags.FIRE_RESISTANT, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
+    NETHERITE(10.0F, ModDamageTypes.SPIKE_IGNORE_ARMOR, Flags.REQUIRES_TOOL | Flags.FIRE_RESISTANT | Flags.BLAST_PROOF, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL),
     SLIME(3.0F, ModDamageTypes.SPIKE_SLIME, Flags.BOUNCY, BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL);
 
     private static final class Flags {
@@ -28,6 +33,9 @@ public enum SpikeMaterial {
         static final int NEVER_KILLS = 1 << 1;
         static final int BOUNCY = 1 << 2;
         static final int FIRE_RESISTANT = 1 << 3;
+        static final int BLAST_PROOF = 1 << 4;
+        static final int STRONGER_WATERLOGGED = 1 << 5;
+        static final int CHIMES = 1 << 6;
     }
 
     private final float defaultDamage;
@@ -81,6 +89,29 @@ public enum SpikeMaterial {
     /** Whether the spike's item survives fire and lava. */
     public boolean isFireResistant() {
         return (flags & Flags.FIRE_RESISTANT) != 0;
+    }
+
+    /**
+     * Whether no explosion short of a command can break the spike. It comes from the block it copies: obsidian and
+     * netherite blocks are this tough too.
+     */
+    public boolean isBlastProof() {
+        return (flags & Flags.BLAST_PROOF) != 0;
+    }
+
+    /** Whether the spike hits twice as hard when it is waterlogged. */
+    public boolean isStrongerWaterlogged() {
+        return (flags & Flags.STRONGER_WATERLOGGED) != 0;
+    }
+
+    /** The light the spike gives off, from 0 to 15. Amethyst spikes glow like an amethyst cluster. */
+    public int getLightLevel() {
+        return (flags & Flags.CHIMES) != 0 ? 5 : 0;
+    }
+
+    /** The sound the spike makes when it hurts something, on top of the hurt sound, or null for none. */
+    public SoundEvent getHitSound() {
+        return (flags & Flags.CHIMES) != 0 ? SoundEvents.AMETHYST_BLOCK_CHIME : null;
     }
 
     /** The {@code mineable/...} block tag of the tool that mines this spike fastest. */

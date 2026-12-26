@@ -39,6 +39,9 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
         translations.add(SpikeItem.NEVER_KILLS_KEY, "Never kills");
         translations.add(SpikeItem.IGNORES_ARMOR_KEY, "Ignores armor");
         translations.add(SpikeItem.BOUNCY_KEY, "Bouncy");
+        translations.add(SpikeItem.STRONGER_WATERLOGGED_KEY, "Double damage when waterlogged");
+        translations.add(SpikeItem.BLAST_PROOF_KEY, "Blast-proof");
+        translations.add(SpikeItem.WEAKENS_WITH_AGE_KEY, "Weakens as it ages");
 
         addConfigTranslations(translations);
         // Tag names, as recipe viewers show them. Later Fabric versions write these keys from the tag itself.
@@ -62,8 +65,12 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
             Map.entry("damage.wood", "Wood"),
             Map.entry("damage.stone", "Stone"),
             Map.entry("damage.copper", "Copper"),
+            Map.entry("damage.copperWeakensWithAge", "Copper weakens with age"),
             Map.entry("damage.iron", "Iron"),
             Map.entry("damage.gold", "Gold"),
+            Map.entry("damage.amethyst", "Amethyst"),
+            Map.entry("damage.prismarine", "Prismarine"),
+            Map.entry("damage.obsidian", "Obsidian"),
             Map.entry("damage.diamond", "Diamond"),
             Map.entry("damage.netherite", "Netherite"),
             Map.entry("damage.slime", "Slime"),

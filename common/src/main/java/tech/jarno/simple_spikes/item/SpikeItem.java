@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import tech.jarno.simple_spikes.SimpleSpikes;
 import tech.jarno.simple_spikes.block.SpikeMaterial;
 import tech.jarno.simple_spikes.block.SpikeType;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 
 import java.util.List;
 
@@ -24,6 +25,9 @@ public class SpikeItem extends BlockItem {
     public static final String NEVER_KILLS_KEY = tooltipKey("never_kills");
     public static final String IGNORES_ARMOR_KEY = tooltipKey("ignores_armor");
     public static final String BOUNCY_KEY = tooltipKey("bouncy");
+    public static final String STRONGER_WATERLOGGED_KEY = tooltipKey("stronger_waterlogged");
+    public static final String BLAST_PROOF_KEY = tooltipKey("blast_proof");
+    public static final String WEAKENS_WITH_AGE_KEY = tooltipKey("weakens_with_age");
 
     private final SpikeType type;
 
@@ -41,7 +45,7 @@ public class SpikeItem extends BlockItem {
         super.appendHoverText(stack, level, tooltip, flag);
 
         SpikeMaterial material = type.getMaterial();
-        float damage = material.getDamage();
+        float damage = type.getDamage();
         if (damage > 0) {
             String amount = ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(damage);
             tooltip.add(Component.translatable(DAMAGE_KEY, amount).withStyle(ChatFormatting.GRAY));
@@ -56,8 +60,17 @@ public class SpikeItem extends BlockItem {
         if (damage > 0 && material.ignoresArmor()) {
             tooltip.add(Component.translatable(IGNORES_ARMOR_KEY).withStyle(ChatFormatting.BLUE));
         }
+        if (damage > 0 && material.isStrongerWaterlogged()) {
+            tooltip.add(Component.translatable(STRONGER_WATERLOGGED_KEY).withStyle(ChatFormatting.BLUE));
+        }
+        if (damage > 0 && type.getNextAge().isPresent() && SimpleSpikesConfig.get().damage.copperWeakensWithAge) {
+            tooltip.add(Component.translatable(WEAKENS_WITH_AGE_KEY).withStyle(ChatFormatting.BLUE));
+        }
         if (material.isBouncy()) {
             tooltip.add(Component.translatable(BOUNCY_KEY).withStyle(ChatFormatting.BLUE));
+        }
+        if (material.isBlastProof()) {
+            tooltip.add(Component.translatable(BLAST_PROOF_KEY).withStyle(ChatFormatting.BLUE));
         }
     }
 }

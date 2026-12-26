@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "item": "minecraft:amethyst_block"
+    },
+    "y": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "count": 3,
+    "item": "simple_spikes:amethyst_spikes"
+  },
+  "show_notification": true
+}

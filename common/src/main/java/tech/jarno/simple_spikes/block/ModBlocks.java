@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes.block;
 import net.blay09.mods.balm.api.DeferredObject;
 import net.blay09.mods.balm.api.block.BalmBlocks;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,8 +22,13 @@ public class ModBlocks {
 
     public static void initialize(BalmBlocks blocks) {
         for (SpikeType type : SpikeType.values()) {
-            SPIKES.put(type, blocks.registerBlock(id -> new SpikeBlock(type, type.createProperties()), type.getId()));
+            SPIKES.put(type, blocks.registerBlock(id -> createBlock(type, type.createProperties()), type.getId()));
         }
+    }
+
+    // Unwaxed copper spikes age; every other spike stays as it is.
+    private static SpikeBlock createBlock(SpikeType type, BlockBehaviour.Properties properties) {
+        return type.isWeathering() ? new WeatheringCopperSpikeBlock(type, properties) : new SpikeBlock(type, properties);
     }
 
     /** The registered block of a spike. Only call this once the blocks are registered. */
