@@ -12,7 +12,7 @@ spikes in them are the mod's own item textures, read straight from
 
 | File | Size | Used for |
 | --- | --- | --- |
-| [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge and Modrinth |
+| [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge |
 | [`logo.png`](logo.png) | 1110 × 300 | Icon and wordmark, transparent background |
 | [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and mod pages |
 | [`lineup.png`](lineup.png) | 1600 × 320 | Every spike in the mod, by material |
@@ -30,9 +30,8 @@ high-density screens.
 ## Where they're used
 
 - [`README.md`](../README.md) uses relative paths.
-- [`modpage.md`](../modpage.md) (synced to Modrinth on release) and
-  [`curseforge.html`](../curseforge.html) (pasted into CurseForge's description
-  editor in source mode) load the images from
+- [`curseforge.html`](../curseforge.html) (pasted into CurseForge's description
+  editor in source mode) loads the images from
   `https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/…`,
   so they only show up once this folder is on the `latest` branch.
 
@@ -85,6 +84,6 @@ than straight in a browser.
   [Silkscreen](https://fonts.google.com/specimen/Silkscreen) and
   [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans), under the
   SIL Open Font License 1.1 (see [`src/fonts/OFL.txt`](src/fonts/OFL.txt)).
-- CurseForge, Modrinth and GitHub glyphs: [Simple Icons](https://simpleicons.org/) (CC0).
+- CurseForge and GitHub glyphs: [Simple Icons](https://simpleicons.org/) (CC0).
   The names and logos belong to their owners.
 - Everything else (pixel art, layouts, item textures) is part of Simple Spikes.

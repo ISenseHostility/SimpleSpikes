@@ -22,11 +22,6 @@ on:
         required: true
         type: boolean
         default: true
-      modrinth:
-        description: 'Modrinth'
-        required: true
-        type: boolean
-        default: true
       republish:
         description: 'Publish the version in gradle.properties again, built from the branch as it is, without bumping or tagging it'
         required: true
@@ -115,13 +110,11 @@ jobs:
             const includeNeoForge = includes.includes('neoforge') && ${{inputs.neoforge}};
             const gradleProperties = fs.readFileSync('gradle.properties', 'utf8');
             const curseForgeProjectId = gradleProperties.match(/^(?!#)curseforge_project_id\s*=\s*(.+)/m);
-            const modrinthProjectId = gradleProperties.match(/^(?!#)modrinth_project_id\s*=\s*(.+)/m);
             return {
               loader: ['common', includeFabric ? 'fabric' : false, includeForge ? 'forge' : false, includeNeoForge ? 'neoforge' : false].filter(Boolean),
-              site: [curseForgeProjectId && ${{inputs.curseforge}} ? 'curseforge' : '', modrinthProjectId && ${{inputs.modrinth}} ? 'modrinth' : ''].filter(Boolean),
+              site: [curseForgeProjectId && ${{inputs.curseforge}} ? 'curseforge' : ''].filter(Boolean),
               exclude: [
-                {loader: 'common', site: 'curseforge'},
-                {loader: 'common', site: 'modrinth'}
+                {loader: 'common', site: 'curseforge'}
               ]
             }
   build-common:
@@ -213,7 +206,6 @@ jobs:
         run: ./gradlew :${{ matrix.loader }}:${{ matrix.site }} '-Pversion=${{needs.create-release.outputs.version}}'
         env:
           CURSEFORGE_TOKEN: ${{secrets.CURSEFORGE_TOKEN}}
-          MODRINTH_TOKEN: ${{secrets.MODRINTH_TOKEN}}
     needs:
       - create-release
       - build-common
