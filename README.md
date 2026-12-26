@@ -24,20 +24,23 @@
 <a name="about"></a>
 <img src="branding/headers/about.png" alt="About" width="100%">
 
-**Simple Spikes** adds **19 spike blocks** to Minecraft. Anything that walks onto a spike gets hurt, and every material hits differently: wooden spikes give a light jab, gold and diamond spikes wear mobs down without killing them, netherite spikes go straight through armor, and slime spikes send their victims bouncing.
+**Simple Spikes** adds **32 spike blocks** to Minecraft. Anything that walks onto a spike gets hurt, and every material hits differently: wooden spikes give a light jab, gold and diamond spikes wear mobs down without killing them, copper spikes weather and dull with age, netherite spikes go straight through armor, and slime spikes send their victims bouncing.
 
 Use them to finish off a mob farm, guard the front door, or turn a hallway into a nasty surprise. Every spike is crafted from plain vanilla materials.
 
-<img src="branding/lineup.png" alt="All 19 spikes: eleven wooden ones, stone, cobblestone, copper, iron, gold, diamond, netherite and slime" width="100%">
+<img src="branding/lineup.png" alt="Every spike: twelve wooden ones; stone, cobblestone, deepslate, blackstone and copper in four ages; then iron, gold, amethyst, prismarine, obsidian, diamond, netherite and slime" width="100%">
 
 <a name="features"></a>
 <img src="branding/headers/features.png" alt="Features" width="100%">
 
-- **🗡️ 19 spikes:** one for each of the 11 wood types, plus stone, cobblestone, copper, iron, gold, diamond, netherite and slime.
+- **🗡️ 32 spikes:** 12 wooden ones (every wood type and bamboo), stone, cobblestone, deepslate and blackstone, copper in four ages (each waxed or not), then iron, gold, amethyst, prismarine, obsidian, diamond, netherite and slime.
 - **❤️ Every material hits differently:** from a ½-heart jab with wood up to 5 hearts a hit with netherite.
 - **🌾 Farm-friendly gold and diamond:** they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
+- **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb to keep them as they are, or scrape them back with an axe.
+- **💥 Blast-proof obsidian:** creepers can't blow up an obsidian or netherite spike trap.
+- **🌊 Prismarine for water farms:** it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
 - **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
 - **🕳️ Spike pits:** landing on spikes deals double fall damage, like pointed dripstone.
@@ -49,17 +52,20 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 <a name="the-spikes"></a>
 <img src="branding/headers/the-spikes.png" alt="The spikes" width="100%">
 
-<img src="branding/damage.png" alt="Damage per hit: wooden ½ heart, stone 1, copper, iron, gold and slime 1½, diamond 3, netherite 5" width="100%">
+<img src="branding/damage.png" alt="Damage per hit: wooden ½ heart; stone and prismarine 1 (prismarine 2 when waterlogged); copper, iron, gold, amethyst, obsidian and slime 1½; diamond 3; netherite 5" width="100%">
 
 | | Spike | Damage | What makes it special |
 | :-: | --- | :-: | --- |
-| <img src="branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Crimson and Warped), so it matches any build. |
-| <img src="branding/items/stone.png" alt="" width="32" height="32"> | **Stone & Cobblestone** | 1 ❤️ | Twice the bite of wood. |
-| <img src="branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | Your first metal spikes. |
+| <img src="branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types and bamboo (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson and Warped), so it matches any build. |
+| <img src="branding/items/stone.png" alt="" width="32" height="32"> | **Stone** | 1 ❤️ | Twice the bite of wood. Comes in Stone, Cobblestone, Deepslate and Blackstone. |
+| <img src="branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | **Ages.** Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage. |
 | <img src="branding/items/iron.png" alt="" width="32" height="32"> | **Iron** | 1½ ❤️ | The classic, and the base for Diamond Spikes. |
 | <img src="branding/items/gold.png" alt="" width="32" height="32"> | **Gold** | 1½ ❤️ | **Never kills.** Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops. |
+| <img src="branding/items/amethyst.png" alt="" width="32" height="32"> | **Amethyst** | 1½ ❤️ | **Glows.** Chimes with every hit and gives off a soft light, like an amethyst cluster. |
+| <img src="branding/items/prismarine.png" alt="" width="32" height="32"> | **Prismarine** | 1 ❤️ | **Double damage when waterlogged:** 2 ❤️ underwater, for drowned and guardian farms. |
+| <img src="branding/items/obsidian.png" alt="" width="32" height="32"> | **Obsidian** | 1½ ❤️ | **Blast-proof.** Creepers and TNT can't break it. |
 | <img src="branding/items/diamond.png" alt="" width="32" height="32"> | **Diamond** | 3 ❤️ | **Never kills** either, but gets mobs down to ½ ❤️ twice as fast. |
-| <img src="branding/items/netherite.png" alt="" width="32" height="32"> | **Netherite** | 5 ❤️ | **Ignores armor.** The strongest spike, for anything that came prepared. |
+| <img src="branding/items/netherite.png" alt="" width="32" height="32"> | **Netherite** | 5 ❤️ | **Ignores armor** and **blast-proof.** The strongest spike, for anything that came prepared. |
 | <img src="branding/items/slime.png" alt="" width="32" height="32"> | **Slime** | 1½ ❤️ | **Bouncy.** Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down. |
 
 Damage is per hit, and spikes keep hitting for as long as something stands on them. Players are no exception, so watch your step. These are the defaults: a server can change them in the config.
@@ -71,13 +77,15 @@ A spike points away from the block you place it against: up from a floor, down f
 
 | Spike | Recipe | Makes |
 | --- | --- | :-: |
-| Wooden & Stone | 3 planks (or stone) in an arch: one on top, two below | 3 |
+| Wooden, Stone & Prismarine | 3 planks (or stone, cobbled deepslate, blackstone or prismarine) in an arch: one on top, two below | 3 |
 | Copper, Iron & Gold | 3 ingots around a block of the same metal | 3 |
+| Waxed Copper | Any copper spike and a honeycomb | 1 |
+| Amethyst | 3 amethyst shards around a block of amethyst | 3 |
 | Slime | 3 slimeballs around a block of iron | 3 |
-| Diamond | 3 diamonds around a set of Iron Spikes | 1 |
+| Obsidian & Diamond | 3 obsidian (or diamonds) around a set of Iron Spikes | 1 |
 | Netherite | In a smithing table: a Netherite Upgrade Smithing Template, Diamond Spikes and a netherite ingot | 1 |
 
-Wooden spikes are mined with an axe, everything else with a pickaxe.
+Wooden and bamboo spikes are mined with an axe, everything else with a pickaxe. Obsidian and netherite spikes need a diamond pickaxe. Exposed, weathered and oxidized copper spikes aren't crafted: copper spikes age into them.
 
 ### Configuration
 
@@ -85,7 +93,8 @@ The config is in `config/simple_spikes-common.toml`. NeoForge also has a config 
 
 | Setting | Default | What it does |
 | --- | :-: | --- |
-| `damage` | as above | Damage per hit for each material. 2 is one heart. |
+| `damage` | as above | Damage per hit for each material. 2 is one heart. Copper sets the damage of new copper spikes. |
+| `damage.copperWeakensWithAge` | `true` | Whether copper spikes hit softer as they age: five sixths of the copper damage when exposed, two thirds when weathered and half when oxidized. |
 | `fallDamageMultiplier` | `2` | How many times the normal fall damage a fall onto spikes deals. 1 turns spike pits off. Gold and diamond spikes never add any. |
 | `hurtPlayers` | `true` | Whether spikes hurt players. |
 | `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |

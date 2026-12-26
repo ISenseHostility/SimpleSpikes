@@ -2,6 +2,21 @@
 
 ---
 
+## 21.1.4
+
+- 🪨 **Six new spikes:**
+  - **Bamboo** (½ heart), from 3 bamboo planks.
+  - **Deepslate** and **Blackstone** (1 heart), from 3 cobbled deepslate or 3 blackstone.
+  - **Prismarine** (1 heart, 2 when waterlogged), from 3 prismarine. It's made for drowned and guardian farms.
+  - **Amethyst** (1½ hearts), from 3 amethyst shards around a block of amethyst. It chimes when it hits and glows softly, like an amethyst cluster.
+  - **Obsidian** (1½ hearts), from 3 obsidian around a set of Iron Spikes. It's **blast-proof**, so creepers can't blow up your traps, and it needs a diamond pickaxe.
+- 🟠 **Copper spikes now age like copper blocks:** from copper to exposed, weathered and oxidized. **Each stage hits softer:** 1½, 1¼, 1 and ¾ hearts. **This changes farms built with copper spikes:** they weaken over time unless you wax them. Servers can turn this off with `copperWeakensWithAge`.
+- 🍯 **Wax copper spikes with a honeycomb** to stop them aging: use it on a placed spike, or craft a spike with a honeycomb. An axe scrapes off the wax, or one stage of age.
+- 🔎 Tooltips now also show *Blast-proof* (obsidian and netherite), *Double damage when waterlogged* (prismarine) and *Weakens as it ages* (copper).
+- ⚙️ The four new settings are added to your config file the first time you start the game. Your other settings are kept, but on Fabric, Balm logs this as an error and keeps a copy of the old file as `simple_spikes-common.toml.bak1`.
+
+---
+
 ## 21.1.3
 
 - 🧱 **Spikes now go on walls and ceilings.** Like a lightning rod, a spike points away from the face you place it against: up from a floor, down from a ceiling or out from a wall. Wall and ceiling spikes hurt whatever walks or jumps into their points. Standing on their back or their edge is safe.

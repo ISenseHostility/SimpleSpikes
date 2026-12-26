@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -72,6 +73,11 @@ class SpikeDataTest {
     @EnumSource(SpikeType.class)
     void hasRecipe(SpikeType type) throws IOException {
         List<String> recipes = recipesFor(type);
+        if (type.getPreviousAge().isPresent()) {
+            // Like exposed copper blocks, aged copper spikes only come from aging.
+            assertTrue(recipes.isEmpty(), type.getId() + " should only come from aging, but " + recipes + " make it");
+            return;
+        }
         assertFalse(recipes.isEmpty(), "No recipe makes " + type.getId() + ". Run the data generators.");
         for (String recipe : recipes) {
             Path advancement = RECIPE_ADVANCEMENTS.resolve(recipe + ".json");
@@ -94,8 +100,35 @@ class SpikeDataTest {
     @EnumSource(SpikeType.class)
     void hasTextures(SpikeType type) {
         for (String file : TEXTURES) {
-            Path path = MAIN.resolve(file.formatted(type.getName()));
+            Path path = MAIN.resolve(file.formatted(type.getTextureSource().getName()));
             assertTrue(Files.isRegularFile(path), "Missing texture " + path);
+        }
+    }
+
+    // Copper spikes age from new to oxidized, and each age has a waxed twin that honeycomb makes and an axe undoes.
+    @Test
+    void copperSpikesAgeInOrder() throws IOException {
+        List<SpikeType> ages = List.of(SpikeType.COPPER, SpikeType.EXPOSED_COPPER, SpikeType.WEATHERED_COPPER, SpikeType.OXIDIZED_COPPER);
+        for (int age = 0; age < ages.size(); age++) {
+            SpikeType type = ages.get(age);
+            assertEquals(age, type.getCopperAge(), type + " has the wrong age");
+            assertEquals(age + 1 < ages.size() ? Optional.of(ages.get(age + 1)) : Optional.empty(), type.getNextAge(), type + " ages into the wrong spike");
+            assertEquals(age > 0 ? Optional.of(ages.get(age - 1)) : Optional.empty(), type.getPreviousAge(), type + " scrapes back to the wrong spike");
+
+            SpikeType waxed = type.getWaxed().orElseThrow(() -> new AssertionError(type + " can't be waxed"));
+            assertEquals(Optional.of(type), waxed.getUnwaxed(), waxed + " unwaxes to the wrong spike");
+            assertEquals(age, waxed.getCopperAge(), waxed + " has the wrong age");
+            assertTrue(waxed.getNextAge().isEmpty() && waxed.getWaxed().isEmpty(), waxed + " should neither age nor take more wax");
+
+            JsonObject recipe = readJson(RECIPES.resolve(waxed.getName() + "_from_honeycomb.json")).getAsJsonObject();
+            Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream().map(ingredient -> ingredient.getAsJsonObject().get("item").getAsString()).collect(Collectors.toSet());
+            assertEquals(Set.of(type.getId().toString(), "minecraft:honeycomb"), ingredients, waxed + " should be made from " + type + " and a honeycomb");
+        }
+        for (SpikeType type : SpikeType.values()) {
+            if (!ages.contains(type) && !type.isWaxed()) {
+                assertEquals(0, type.getCopperAge(), type + " isn't copper, so it can't age");
+                assertTrue(type.getNextAge().isEmpty() && type.getWaxed().isEmpty(), type + " isn't copper, so it can't age or be waxed");
+            }
         }
     }
 
