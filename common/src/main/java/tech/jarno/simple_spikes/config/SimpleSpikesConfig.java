@@ -37,19 +37,23 @@ public class SimpleSpikesConfig {
 
     public static class Damage {
         @Synced
-        @Comment("Damage per hit from wooden spikes. 2 is one heart.")
+        @Comment("Damage per hit from wooden and bamboo spikes. 2 is one heart.")
         @Range(min = "0", max = "1000")
         public float wood = SpikeMaterial.WOOD.getDefaultDamage();
 
         @Synced
-        @Comment("Damage per hit from cobblestone and stone spikes. 2 is one heart.")
+        @Comment("Damage per hit from cobblestone, stone, deepslate and blackstone spikes. 2 is one heart.")
         @Range(min = "0", max = "1000")
         public float stone = SpikeMaterial.STONE.getDefaultDamage();
 
         @Synced
-        @Comment("Damage per hit from copper spikes. 2 is one heart.")
+        @Comment("Damage per hit from new copper spikes. 2 is one heart. Aged ones hit softer, unless copperWeakensWithAge is off.")
         @Range(min = "0", max = "1000")
         public float copper = SpikeMaterial.COPPER.getDefaultDamage();
+
+        @Synced
+        @Comment("Whether copper spikes hit softer as they age: exposed ones deal five sixths of the copper damage, weathered ones two thirds and oxidized ones half. Waxing stops them aging.")
+        public boolean copperWeakensWithAge = true;
 
         @Synced
         @Comment("Damage per hit from iron spikes. 2 is one heart.")
@@ -60,6 +64,21 @@ public class SimpleSpikesConfig {
         @Comment("Damage per hit from gold spikes. 2 is one heart. They never kill, whatever this is set to.")
         @Range(min = "0", max = "1000")
         public float gold = SpikeMaterial.GOLD.getDefaultDamage();
+
+        @Synced
+        @Comment("Damage per hit from amethyst spikes. 2 is one heart.")
+        @Range(min = "0", max = "1000")
+        public float amethyst = SpikeMaterial.AMETHYST.getDefaultDamage();
+
+        @Synced
+        @Comment("Damage per hit from prismarine spikes. 2 is one heart. Waterlogged ones deal twice this.")
+        @Range(min = "0", max = "1000")
+        public float prismarine = SpikeMaterial.PRISMARINE.getDefaultDamage();
+
+        @Synced
+        @Comment("Damage per hit from obsidian spikes. 2 is one heart.")
+        @Range(min = "0", max = "1000")
+        public float obsidian = SpikeMaterial.OBSIDIAN.getDefaultDamage();
 
         @Synced
         @Comment("Damage per hit from diamond spikes. 2 is one heart. They never kill, whatever this is set to.")
@@ -88,6 +107,9 @@ public class SimpleSpikesConfig {
                 case COPPER -> copper;
                 case IRON -> iron;
                 case GOLD -> gold;
+                case AMETHYST -> amethyst;
+                case PRISMARINE -> prismarine;
+                case OBSIDIAN -> obsidian;
                 case DIAMOND -> diamond;
                 case NETHERITE -> netherite;
                 case SLIME -> slime;

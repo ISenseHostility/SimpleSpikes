@@ -35,14 +35,16 @@ public class SpikeModelProvider extends FabricModelProvider {
     public void generateBlockStateModels(BlockModelGenerators generators) {
         for (SpikeType type : SpikeType.values()) {
             Block block = ModBlocks.get(type).asBlock();
-            Identifier blockModel = SPIKES.create(block, TextureMapping.defaultTexture(block), generators.modelOutput);
+            // Waxed copper spikes use the textures of the unwaxed ones, as waxed copper blocks do.
+            Block textures = ModBlocks.get(type.getTextureSource()).asBlock();
+            Identifier blockModel = SPIKES.create(block, TextureMapping.defaultTexture(textures), generators.modelOutput);
             // The model points up. Like a lightning rod's, it is turned to point the way the spike faces.
             generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(blockModel))))
                     .with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
 
             // The item is drawn flat, from its own texture.
             Item item = block.asItem();
-            Identifier itemModel = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(item), generators.modelOutput);
+            Identifier itemModel = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(textures.asItem()), generators.modelOutput);
             generators.itemModelOutput.accept(item, ItemModelUtils.plainModel(itemModel));
         }
     }
