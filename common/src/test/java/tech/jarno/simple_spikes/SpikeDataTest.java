@@ -1,0 +1,278 @@
+package tech.jarno.simple_spikes;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import tech.jarno.simple_spikes.block.SpikeType;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+import tech.jarno.simple_spikes.tag.ModTags;
+
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Checks that every spike in {@link SpikeType} has everything it needs to work in game. Most of these files are
+ * written by the data generators, so a failure usually means they need running again: ./gradlew :fabric:runDatagen
+ */
+class SpikeDataTest {
+    private static final Path MAIN = Path.of("src/main/resources");
+    private static final Path GENERATED = Path.of("src/generated/resources");
+
+    private static final String ASSETS = "assets/simple_spikes/";
+    private static final String DATA = "data/simple_spikes/";
+
+    // Where each generated file of a spike goes, by the spike's name.
+    private static final List<String> GENERATED_FILES = List.of(
+            ASSETS + "blockstates/%s.json",
+            ASSETS + "items/%s.json",
+            ASSETS + "models/block/%s.json",
+            ASSETS + "models/item/%s.json",
+            DATA + "loot_table/blocks/%s.json"
+    );
+
+    // Recipes are named after what they make, but not always just that: netherite_spikes_smithing makes
+    // netherite_spikes. So the recipe checks go by the result in each recipe.
+    private static final Path RECIPES = GENERATED.resolve(DATA + "recipe");
+    private static final Path RECIPE_ADVANCEMENTS = GENERATED.resolve(DATA + "advancement/recipes/misc");
+
+    private static final List<String> TEXTURES = List.of(
+            ASSETS + "textures/block/%s.png",
+            ASSETS + "textures/item/%s.png"
+    );
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasGeneratedFiles(SpikeType type) {
+        for (String file : GENERATED_FILES) {
+            Path path = GENERATED.resolve(file.formatted(type.getName()));
+            assertTrue(Files.isRegularFile(path), "Missing " + path + ". Run the data generators.");
+        }
+    }
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasRecipe(SpikeType type) throws IOException {
+        List<String> recipes = recipesFor(type);
+        if (type.getPreviousAge().isPresent()) {
+            // Like exposed copper blocks, aged copper spikes only come from aging.
+            assertTrue(recipes.isEmpty(), type.getId() + " should only come from aging, but " + recipes + " make it");
+            return;
+        }
+        assertFalse(recipes.isEmpty(), "No recipe makes " + type.getId() + ". Run the data generators.");
+        for (String recipe : recipes) {
+            Path advancement = RECIPE_ADVANCEMENTS.resolve(recipe + ".json");
+            assertTrue(Files.isRegularFile(advancement), "Missing " + advancement + ", so the recipe book never shows " + recipe + ". Run the data generators.");
+        }
+    }
+
+    @Test
+    void netheriteSpikesAreAnUpgradeOfDiamondSpikes() throws IOException {
+        List<String> recipes = recipesFor(SpikeType.NETHERITE);
+        assertEquals(List.of("netherite_spikes_smithing"), recipes, "Netherite spikes should only come from the smithing table");
+        JsonObject recipe = readJson(RECIPES.resolve("netherite_spikes_smithing.json")).getAsJsonObject();
+        assertEquals("minecraft:smithing_transform", recipe.get("type").getAsString());
+        assertEquals("minecraft:netherite_upgrade_smithing_template", recipe.get("template").getAsString());
+        assertEquals(SpikeType.DIAMOND.getId().toString(), recipe.get("base").getAsString());
+    }
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasTextures(SpikeType type) {
+        for (String file : TEXTURES) {
+            Path path = MAIN.resolve(file.formatted(type.getTextureSource().getName()));
+            assertTrue(Files.isRegularFile(path), "Missing texture " + path);
+        }
+    }
+
+    // Copper spikes age from new to oxidized, and each age has a waxed twin that honeycomb makes and an axe undoes.
+    @Test
+    void copperSpikesAgeInOrder() throws IOException {
+        List<SpikeType> ages = List.of(SpikeType.COPPER, SpikeType.EXPOSED_COPPER, SpikeType.WEATHERED_COPPER, SpikeType.OXIDIZED_COPPER);
+        for (int age = 0; age < ages.size(); age++) {
+            SpikeType type = ages.get(age);
+            assertEquals(age, type.getCopperAge(), type + " has the wrong age");
+            assertEquals(age + 1 < ages.size() ? Optional.of(ages.get(age + 1)) : Optional.empty(), type.getNextAge(), type + " ages into the wrong spike");
+            assertEquals(age > 0 ? Optional.of(ages.get(age - 1)) : Optional.empty(), type.getPreviousAge(), type + " scrapes back to the wrong spike");
+
+            SpikeType waxed = type.getWaxed().orElseThrow(() -> new AssertionError(type + " can't be waxed"));
+            assertEquals(Optional.of(type), waxed.getUnwaxed(), waxed + " unwaxes to the wrong spike");
+            assertEquals(age, waxed.getCopperAge(), waxed + " has the wrong age");
+            assertTrue(waxed.getNextAge().isEmpty() && waxed.getWaxed().isEmpty(), waxed + " should neither age nor take more wax");
+
+            JsonObject recipe = readJson(RECIPES.resolve(waxed.getName() + "_from_honeycomb.json")).getAsJsonObject();
+            Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
+            assertEquals(Set.of(type.getId().toString(), "minecraft:honeycomb"), ingredients, waxed + " should be made from " + type + " and a honeycomb");
+        }
+        for (SpikeType type : SpikeType.values()) {
+            if (!ages.contains(type) && !type.isWaxed()) {
+                assertEquals(0, type.getCopperAge(), type + " isn't copper, so it can't age");
+                assertTrue(type.getNextAge().isEmpty() && type.getWaxed().isEmpty(), type + " isn't copper, so it can't age or be waxed");
+            }
+        }
+    }
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasName(SpikeType type) throws IOException {
+        JsonObject lang = readJson(GENERATED.resolve(ASSETS + "lang/en_us.json")).getAsJsonObject();
+        String key = "block.simple_spikes." + type.getName();
+        assertTrue(lang.has(key), "No English name for " + key);
+    }
+
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasToolTags(SpikeType type) throws IOException {
+        assertInTag(ModTags.SPIKES, type);
+        assertInTag(type.getMaterial().getMineableWith(), type);
+        TagKey<Block> toolTier = type.getMaterial().getNeededToolTier();
+        if (toolTier != null) {
+            assertInTag(toolTier, type);
+        }
+    }
+
+    // A spike can point any of the six ways, so its block state needs a model for each.
+    @ParameterizedTest
+    @EnumSource(SpikeType.class)
+    void hasAModelForEveryFacing(SpikeType type) throws IOException {
+        JsonObject variants = readJson(GENERATED.resolve(ASSETS + "blockstates/" + type.getName() + ".json")).getAsJsonObject()
+                .getAsJsonObject("variants");
+        for (Direction facing : Direction.values()) {
+            String key = "facing=" + facing.getSerializedName();
+            assertTrue(variants.has(key), type.getName() + " has no model for " + key + ". Run the data generators.");
+        }
+    }
+
+    // Every spike damage type needs a death message, for a death with and without a mob or player to blame.
+    @Test
+    void damageTypesHaveDeathMessages() throws IOException {
+        JsonObject lang = readJson(GENERATED.resolve(ASSETS + "lang/en_us.json")).getAsJsonObject();
+        List<Path> damageTypes = listJson(MAIN.resolve("data/simple_spikes/damage_type"));
+        assertFalse(damageTypes.isEmpty(), "Found no damage types");
+        for (Path path : damageTypes) {
+            String key = "death.attack." + readJson(path).getAsJsonObject().get("message_id").getAsString();
+            assertTrue(lang.has(key), "No death message " + key + " for " + path);
+            assertTrue(lang.has(key + ".player"), "No death message " + key + ".player for " + path);
+        }
+    }
+
+    // Falling onto spikes counts as a fall, like pointed dripstone's stalagmite: Feather Falling protects from it and
+    // armor doesn't.
+    @Test
+    void fallingOntoSpikesIsAFall() throws IOException {
+        for (String tag : List.of("is_fall", "bypasses_armor")) {
+            JsonObject json = readJson(MAIN.resolve("data/minecraft/tags/damage_type/" + tag + ".json")).getAsJsonObject();
+            Set<String> values = json.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
+            assertTrue(values.contains("simple_spikes:simple_spike_fall"), "simple_spikes:simple_spike_fall is not in minecraft:" + tag);
+        }
+    }
+
+    // Every config setting needs a name and a tooltip in its config screen. The data generator writes them, and fails
+    // if a setting has no name.
+    @Test
+    void configHasNamesAndTooltips() throws IOException {
+        JsonObject lang = readJson(GENERATED.resolve(ASSETS + "lang/en_us.json")).getAsJsonObject();
+        for (Field category : configFields(SimpleSpikesConfig.class)) {
+            List<Field> settings = configFields(category.getType());
+            assertFalse(settings.isEmpty(), "Config category " + category.getName() + " has no settings");
+            for (Field setting : settings) {
+                String key = "simple_spikes.configuration." + category.getName() + "." + setting.getName();
+                assertTrue(lang.has(key), "No name for config setting " + key + ". Run the data generators.");
+                assertTrue(lang.has(key + ".tooltip"), "No tooltip for config setting " + key + ". Run the data generators.");
+            }
+        }
+    }
+
+    @Test
+    void generatesNoRecipesForSpikesThatAreGone() throws IOException {
+        Set<String> ids = Arrays.stream(SpikeType.values()).map(type -> type.getId().toString()).collect(Collectors.toSet());
+        Set<String> recipes = new HashSet<>();
+        for (Path path : listJson(RECIPES)) {
+            String result = resultOf(path);
+            assertTrue(ids.contains(result), path + " makes " + result + ", which is no spike in SpikeType. Run the data generators.");
+            recipes.add(nameOf(path));
+        }
+        for (Path path : listJson(RECIPE_ADVANCEMENTS)) {
+            assertTrue(recipes.contains(nameOf(path)), path + " unlocks a recipe that is gone. Run the data generators.");
+        }
+    }
+
+    @Test
+    void generatesNothingForSpikesThatAreGone() throws IOException {
+        Set<String> names = Arrays.stream(SpikeType.values()).map(SpikeType::getName).collect(Collectors.toSet());
+        for (String file : GENERATED_FILES) {
+            Path folder = GENERATED.resolve(file.formatted("x")).getParent();
+            try (Stream<Path> files = Files.list(folder)) {
+                for (Path path : files.toList()) {
+                    String name = path.getFileName().toString().replace(".json", "");
+                    assertTrue(names.contains(name), path + " is for no spike in SpikeType. Run the data generators.");
+                }
+            }
+        }
+    }
+
+    private static void assertInTag(TagKey<Block> tag, SpikeType type) throws IOException {
+        Path path = GENERATED.resolve("data/" + tag.location().getNamespace() + "/tags/block/" + tag.location().getPath() + ".json");
+        assertTrue(Files.isRegularFile(path), "Missing tag " + path);
+        Set<String> values = readJson(path).getAsJsonObject().getAsJsonArray("values").asList().stream()
+                .map(JsonElement::getAsString)
+                .collect(Collectors.toSet());
+        assertTrue(values.contains(type.getId().toString()), type.getId() + " is not in " + path);
+    }
+
+    // The names, without .json, of the recipes that make this spike.
+    private static List<String> recipesFor(SpikeType type) throws IOException {
+        List<String> recipes = new ArrayList<>();
+        for (Path path : listJson(RECIPES)) {
+            if (resultOf(path).equals(type.getId().toString())) {
+                recipes.add(nameOf(path));
+            }
+        }
+        return recipes;
+    }
+
+    private static String resultOf(Path recipe) throws IOException {
+        return readJson(recipe).getAsJsonObject().getAsJsonObject("result").get("id").getAsString();
+    }
+
+    private static List<Path> listJson(Path folder) throws IOException {
+        try (Stream<Path> files = Files.list(folder)) {
+            return files.filter(path -> path.toString().endsWith(".json")).sorted().toList();
+        }
+    }
+
+    private static String nameOf(Path path) {
+        return path.getFileName().toString().replace(".json", "");
+    }
+
+    // The fields Balm turns into config settings: public and neither static nor final.
+    private static List<Field> configFields(Class<?> type) {
+        return Arrays.stream(type.getFields())
+                .filter(field -> !Modifier.isStatic(field.getModifiers()) && !Modifier.isFinal(field.getModifiers()))
+                .toList();
+    }
+
+    private static JsonElement readJson(Path path) throws IOException {
+        return JsonParser.parseString(Files.readString(path));
+    }
+}

@@ -4,71 +4,47 @@ import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import tech.jarno.simple_spikes.item.SpikeItem;
 
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class ModBlocks {
-    public static DeferredBlock copperSpikes;
-    public static DeferredBlock diamondSpikes;
-    public static DeferredBlock goldSpikes;
-    public static DeferredBlock ironSpikes;
-    public static DeferredBlock netheriteSpikes;
-    public static DeferredBlock slimeSpikes;
-    public static DeferredBlock stoneSpikes;
-    public static DeferredBlock cobblestoneSpikes;
-    public static DeferredBlock oakSpikes;
-    public static DeferredBlock darkOakSpikes;
-    public static DeferredBlock birchSpikes;
-    public static DeferredBlock jungleSpikes;
-    public static DeferredBlock acaciaSpikes;
-    public static DeferredBlock spruceSpikes;
-    public static DeferredBlock warpedSpikes;
-    public static DeferredBlock crimsonSpikes;
-    public static DeferredBlock mangroveSpikes;
-    public static DeferredBlock cherrySpikes;
-    public static DeferredBlock paleOakSpikes;
+    // Same odds as vanilla planks.
+    private static final int WOOD_IGNITE_ODDS = 5;
+    private static final int WOOD_BURN_ODDS = 20;
 
-    private record SpikeEntry(
-            String name,
-            Function<BlockBehaviour.Properties, Block> factory,
-            Supplier<BlockBehaviour.Properties> properties,
-            Consumer<DeferredBlock> setter
-    ) {}
+    private static final Map<SpikeType, DeferredBlock> SPIKES = new EnumMap<>(SpikeType.class);
 
-    private static final List<SpikeEntry> SPIKES = List.of(
-            new SpikeEntry("copper_spikes", CopperSpikes::new, CopperSpikes::createProperties, b -> copperSpikes = b),
-            new SpikeEntry("diamond_spikes", DiamondSpikes::new, DiamondSpikes::createProperties, b -> diamondSpikes = b),
-            new SpikeEntry("gold_spikes", GoldSpikes::new, GoldSpikes::createProperties, b -> goldSpikes = b),
-            new SpikeEntry("iron_spikes", IronSpikes::new, IronSpikes::createProperties, b -> ironSpikes = b),
-            new SpikeEntry("netherite_spikes", NetheriteSpikes::new, NetheriteSpikes::createProperties, b -> netheriteSpikes = b),
-            new SpikeEntry("slime_spikes", SlimeSpikes::new, SlimeSpikes::createProperties, b -> slimeSpikes = b),
-
-            // stone variants
-            new SpikeEntry("stone_spikes", StoneSpikes::new, StoneSpikes::createProperties, b -> stoneSpikes = b),
-            new SpikeEntry("cobblestone_spikes", StoneSpikes::new, StoneSpikes::createProperties, b -> cobblestoneSpikes = b),
-
-            // wooden variants
-            new SpikeEntry("oak_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> oakSpikes = b),
-            new SpikeEntry("dark_oak_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> darkOakSpikes = b),
-            new SpikeEntry("birch_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> birchSpikes = b),
-            new SpikeEntry("jungle_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> jungleSpikes = b),
-            new SpikeEntry("acacia_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> acaciaSpikes = b),
-            new SpikeEntry("spruce_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> spruceSpikes = b),
-            new SpikeEntry("warped_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> warpedSpikes = b),
-            new SpikeEntry("crimson_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> crimsonSpikes = b),
-            new SpikeEntry("cherry_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> cherrySpikes = b),
-            new SpikeEntry("mangrove_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> mangroveSpikes = b),
-            new SpikeEntry("pale_oak_spikes", WoodenSpikes::new, WoodenSpikes::createProperties, b -> paleOakSpikes = b)
-    );
+    @FunctionalInterface
+    public interface FlammabilityRegistrar {
+        void setFlammable(Block block, int igniteOdds, int burnOdds);
+    }
 
     public static void initialize(BalmBlockRegistrar blocks) {
-        for (SpikeEntry entry : SPIKES) {
-            entry.setter.accept(blocks.register(entry.name, entry.factory, entry.properties)
-                    .withDefaultItem()
-                    .asDeferredBlock());
+        for (SpikeType type : SpikeType.values()) {
+            DeferredBlock block = blocks.register(type.getName(), properties -> createBlock(type, properties), type::createProperties)
+                    .withItem((spike, properties) -> new SpikeItem(type, spike, properties), type::createItemProperties)
+                    .asDeferredBlock();
+            SPIKES.put(type, block);
+        }
+    }
+
+    // Unwaxed copper spikes age; every other spike stays as it is.
+    private static SpikeBlock createBlock(SpikeType type, BlockBehaviour.Properties properties) {
+        return type.isWeathering() ? new WeatheringCopperSpikeBlock(type, properties) : new SpikeBlock(type, properties);
+    }
+
+    public static DeferredBlock get(SpikeType type) {
+        return SPIKES.get(type);
+    }
+
+    // Each loader passes in its own way to make a block burn. Call it once the blocks are registered.
+    public static void registerFlammability(FlammabilityRegistrar registrar) {
+        for (SpikeType type : SpikeType.values()) {
+            if (type.isFlammable()) {
+                registrar.setFlammable(get(type).asBlock(), WOOD_IGNITE_ODDS, WOOD_BURN_ODDS);
+            }
         }
     }
 }

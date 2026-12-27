@@ -1,6 +1,5 @@
 package tech.jarno.simple_spikes;
 
-import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.platform.config.BalmConfig;
 import net.blay09.mods.balm.platform.module.BalmModule;
 import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
@@ -9,9 +8,8 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tech.jarno.simple_spikes.block.ModBlocks;
+import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 import tech.jarno.simple_spikes.item.ModItems;
-
-import java.util.Objects;
 
 public class SimpleSpikes implements BalmModule {
 
@@ -21,10 +19,6 @@ public class SimpleSpikes implements BalmModule {
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
-    }
-
-    public static SimpleSpikesConfig config() {
-        return Objects.requireNonNull(Balm.config().getActiveConfig(SimpleSpikesConfig.class));
     }
 
     @Override
