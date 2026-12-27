@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "x": "minecraft:iron_block",
+    "y": "minecraft:slime_ball"
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "count": 3,
+    "id": "simple_spikes:slime_spikes"
+  }
+}
