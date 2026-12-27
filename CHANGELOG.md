@@ -2,6 +2,35 @@
 
 ---
 
+## 26.4.0.3
+
+This update brings everything added for Minecraft 26.4.1 to this version. **Three changes affect worlds and farms you already have:** copper spikes age, falls onto spikes deal double damage and Netherite Spikes have a new recipe.
+
+- 🪨 **Six new spikes:**
+  - **Bamboo** (½ heart), from 3 bamboo planks.
+  - **Deepslate** and **Blackstone** (1 heart), from 3 cobbled deepslate or 3 blackstone.
+  - **Prismarine** (1 heart, 2 when waterlogged), from 3 prismarine. It's made for drowned and guardian farms.
+  - **Amethyst** (1½ hearts), from 3 amethyst shards around a block of amethyst. It chimes when it hits and glows softly, like an amethyst cluster.
+  - **Obsidian** (1½ hearts), from 3 obsidian around a set of Iron Spikes. It's **blast-proof**, so creepers can't blow up your traps, and it needs a diamond pickaxe.
+- 🟠 **Copper spikes now age like copper blocks:** from copper to exposed, weathered and oxidized. **Each stage hits softer:** 1½, 1¼, 1 and ¾ hearts. **This changes farms built with copper spikes:** they weaken over time unless you wax them. Servers can turn this off with `copperWeakensWithAge`.
+- 🍯 **Wax copper spikes with a honeycomb** to stop them aging: use it on a placed spike, or craft a spike with a honeycomb. An axe scrapes off the wax, or one stage of age.
+- 🧱 **Spikes now go on walls and ceilings.** Like a lightning rod, a spike points away from the face you place it against: up from a floor, down from a ceiling or out from a wall. Wall and ceiling spikes hurt whatever walks or jumps into their points. Standing on their back or their edge is safe.
+- 💧 **Spikes can be waterlogged**, for drowned farms and anything else underwater. Place one in still water, or empty a water bucket onto it. A spike placed in flowing water stays dry, so it doesn't turn a water stream into a water source.
+- 🕳️ **Spike pits:** landing on spikes that point up now deals double fall damage, like landing on pointed dripstone. Feather Falling protects from it, and it has its own death message, *"…fell onto spikes"*. Gold and diamond spikes add nothing, as they never kill, and slime spikes still take fall damage away. **This changes farms that drop mobs onto spikes from a height**: those mobs now take twice the fall damage. Servers can change the extra damage with `fallDamageMultiplier`, and 1 turns it off.
+- 💎 **Netherite Spikes are now a smithing upgrade**, like netherite tools and armor: Diamond Spikes, a Netherite Upgrade Smithing Template and a netherite ingot make 1 Netherite Spike. The old recipe, 1 netherite ingot on 3 Diamond Spikes for 3 Netherite Spikes, is gone, so Netherite Spikes now cost far more.
+- 🐕 Pets and villagers now walk around spikes instead of over them, as they do with cactus and sweet berry bushes. Other mobs, hostile ones included, walk exactly as before, so mob farms keep working. Servers can turn this off with `petsAndVillagersAvoidSpikes`.
+- 🔎 Spike tooltips now show the damage per hit, and what makes a spike special: *Never kills*, *Ignores armor*, *Bouncy*, *Blast-proof*, *Double damage when waterlogged* or *Weakens as it ages*.
+- ⚙️ Added a config: damage per hit for each material, whether spikes hurt players, pets and villagers, whether sneaking protects you, as it does on magma blocks, and the settings named above. Edit it in `config/simple_spikes-common.toml` (Fabric) or `config/simple_spikes-local.toml` (NeoForge), or in the config screen: NeoForge has one in the mod list, and Fabric has one with Mod Menu installed. On a server, the server's settings apply to everyone, and tooltips show the server's damage.
+- 🔊 Spikes now prick like a sweet berry bush: players hear the berry-bush hurt sound when a spike hits them. Mobs keep their own hurt sounds.
+- 💬 Reworded two death messages for players killed while fleeing a mob: *"…stepped on spikes while trying to escape …"* and *"…was pierced by a spike while trying to escape …"*.
+- 📖 Spike recipes now show up in the recipe book as soon as you pick up one of their ingredients.
+- 🗂️ The creative tab now lists spikes by material, starting with the wooden spikes and ending with netherite and slime.
+- 🏷️ Added the `simple_spikes:spikes` block and item tags, so datapacks and other mods can find every spike.
+- 🗺️ Spikes already in your world load as they were: dry and pointing up. Copper spikes start out unaged and unwaxed.
+- 🧹 Behind the scenes: all spikes now share one block class, and their models, recipes, loot tables, tool tags and names are generated from one list, with a test that fails the build if a spike is missing any of them. Addons that used the old per-material spike classes should switch to `SpikeBlock` or the new tag.
+
+---
+
 ## 26.4.0.2
 
 - 🐛 Fixed **Cobblestone Spikes** having no recipe and dropping nothing when mined. They're crafted like Stone Spikes, from 3 cobblestone.
