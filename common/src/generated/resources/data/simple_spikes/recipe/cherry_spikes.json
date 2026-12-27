@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "y": "minecraft:cherry_planks"
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "count": 3,
+    "id": "simple_spikes:cherry_spikes"
+  }
+}

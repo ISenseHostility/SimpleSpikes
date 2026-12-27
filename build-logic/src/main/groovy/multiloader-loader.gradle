@@ -30,7 +30,10 @@ processResources {
     dependsOn(configurations.commonResources)
     dependsOn(configurations.commonGeneratedResources)
     from(configurations.commonResources)
-    from(configurations.commonGeneratedResources)
+    from(configurations.commonGeneratedResources) {
+        // The datagen cache only tells the data generators which files are stale.
+        exclude '.cache/**'
+    }
 }
 
 tasks.named('javadoc', Javadoc).configure {
@@ -44,5 +47,7 @@ tasks.named("sourcesJar", Jar) {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources)
     dependsOn(configurations.commonGeneratedResources)
-    from(configurations.commonGeneratedResources)
+    from(configurations.commonGeneratedResources) {
+        exclude '.cache/**'
+    }
 }

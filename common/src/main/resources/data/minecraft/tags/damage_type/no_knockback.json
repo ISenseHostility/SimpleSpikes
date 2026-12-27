@@ -3,6 +3,7 @@
   "values": [
     "simple_spikes:simple_spike",
     "simple_spikes:simple_spike_ignore_armor",
-    "simple_spikes:simple_spike_slime"
+    "simple_spikes:simple_spike_slime",
+    "simple_spikes:simple_spike_fall"
   ]
 }

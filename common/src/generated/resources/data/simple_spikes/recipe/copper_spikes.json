@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "x": "minecraft:copper_block",
+    "y": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " y ",
+    "yxy"
+  ],
+  "result": {
+    "count": 3,
+    "id": "simple_spikes:copper_spikes"
+  }
+}

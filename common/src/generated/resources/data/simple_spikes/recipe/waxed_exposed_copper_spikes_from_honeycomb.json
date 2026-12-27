@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_spikes",
+  "ingredients": [
+    "simple_spikes:exposed_copper_spikes",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "simple_spikes:waxed_exposed_copper_spikes"
+  }
+}

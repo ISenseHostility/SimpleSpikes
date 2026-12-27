@@ -7,10 +7,12 @@ modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
 displayURL="${homepage}"
-iconFile="icon.png"
+iconFile="${mod_id}.png"
 credits="${credits}"
 authors="${mod_author}"
 description='''${description}'''
+[[mixins]]
+config = "${mod_id}.mixins.json"
 [[accessTransformers]]
 file = "META-INF/accesstransformer.cfg"
 [[dependencies.${mod_id}]]
