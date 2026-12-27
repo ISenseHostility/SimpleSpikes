@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Simple Spikes: footer</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 208px; }
+  .center { position: absolute; left: 0; width: 1600px; top: 26px; text-align: center; }
+  .wordmark { font-size: 100px; --o: 6px; }
+  .sub {
+    position: absolute; left: 0; width: 1600px; top: 128px; text-align: center;
+    font: 500 28px/1 'Pixelify Sans', sans-serif; color: var(--mist-dim);
+  }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="center"><div class="wordmark">
+      <span class="back">Watch your step!</span>
+      <span class="front"><i class="steel">Watch your</i> <i class="lime">step!</i></span>
+    </div></div>
+    <div class="sub px-outline">Thanks for playing Simple Spikes.</div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, draw, S, frame, scaled, bricks, torchlight, floor, spikeFloor, textures, ready } = PX;
+  const W = 200, H = 26, SCALE = 8, FLOOR = 22;
+
+  textures(['iron', 'slime']).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const inside = frame(c, W, H, 3, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+    const torches = [{ x: 14, y: 9, r: 22 }, { x: 186, y: 9, r: 22 }];
+    const light = torchlight(torches, { base: 0.2 });
+    bricks(c, 0, 0, W, FLOOR, { bw: 12, bh: 6, seed: 77, tone: light.tone, ramp: light.ramp, mask: inner });
+    floor(c, 1, FLOOR, W - 2, H - FLOOR - 1, {
+      seed: 8, mask: inner,
+      lit: (x) => Math.max(0, ...torches.map((k) => 1 - Math.abs(x - k.x) / (k.r * 0.9))),
+    });
+
+    // Spikes line the floor on both sides of the message.
+    spikeFloor(c, tex.iron, 24, 52, FLOOR - 1, { fade: 0.01, mask: inner });
+    spikeFloor(c, tex.slime, 148, 176, FLOOR - 1, { fade: 0.01, mask: inner });
+    torches.forEach((k) => draw(c, S.torch(), k.x - 3, k.y - 4));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

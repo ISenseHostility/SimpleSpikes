@@ -4,7 +4,6 @@ plugins {
     id 'multiloader-loader'
     alias libs.plugins.forgeGradle
     alias libs.plugins.curseForgeGradle
-    alias libs.plugins.modrinthMinotaur
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(java_version)
@@ -14,9 +13,6 @@ minecraft {
     runs {
         configureEach {
             workingDir.convention layout.projectDirectory.dir('run')
-            // Mixin requires either specifying the config via command line, or in the Manifest
-            args "--mixin.config=${mod_id}.mixins.json"
-            args "--mixin.config=${mod_id}.forge.mixins.json"
         }
         register('client') {
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
@@ -47,12 +43,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
-tasks.named('jar', Jar) {
-    manifest {
-        attributes["MixinConfigs"] = "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
-    }
-}
-
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
 tasks.register('curseforge', TaskPublishCurseForge) {
@@ -74,22 +64,6 @@ tasks.register('curseforge', TaskPublishCurseForge) {
         mainFile.addGameVersion(libs.minecraft.get().version)
         mainFile.releaseType = "release"
         project.findProperty("curseforge_environments")?.split(",")?.toList()?.each { mainFile.addEnvironment(it) }
-    }
-}
-
-modrinth {
-    token = project.findProperty("modrinth.token") ?: System.getenv("MODRINTH_TOKEN") ?: "none"
-    projectId = findProperty("modrinth_project_id")
-    versionName = "${mod_name} v${version} Forge"
-    versionType = "release"
-    versionNumber = project.version + "+forge-" + libs.minecraft.get().version
-    uploadFile = jar
-    changelog = rootProject.file("CHANGELOG.md").text
-    gameVersions = [libs.minecraft.get().version]
-    syncBodyFrom = rootProject.file("modpage.md").text
-    loaders = ['forge']
-    dependencies {
-        required.project "balm"
     }
 }
 

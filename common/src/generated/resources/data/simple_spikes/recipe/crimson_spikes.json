@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "y": "minecraft:crimson_planks"
+  },
+  "pattern": [
+    " y ",
+    "y y"
+  ],
+  "result": {
+    "count": 3,
+    "id": "simple_spikes:crimson_spikes"
+  }
+}

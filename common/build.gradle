@@ -10,11 +10,24 @@ neoForge {
     if (at.exists()) {
         accessTransformers.from(at.absolutePath)
     }
+    // The tests read the spike list, so they need Minecraft too.
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 dependencies {
     compileOnly libs.mixin
     compileOnly libs.mixinExtras
+
+    testImplementation platform(libs.junitBom)
+    testImplementation libs.junitJupiter
+    testRuntimeOnly libs.junitPlatformLauncher
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // The tests read these folders, so rerun them when a file in them changes.
+    inputs.dir('src/main/resources').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir('src/generated/resources').withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 apply from: rootProject.file('repositories.gradle')

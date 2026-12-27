@@ -1,0 +1,47 @@
+package tech.jarno.simple_spikes.fabric.datagen;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import tech.jarno.simple_spikes.block.SpikeMaterial;
+import tech.jarno.simple_spikes.block.SpikeType;
+import tech.jarno.simple_spikes.tag.ModTags;
+
+import java.util.concurrent.CompletableFuture;
+
+public class SpikeTagProviders {
+    public static class Blocks extends FabricTagsProvider.BlockTagsProvider {
+        public Blocks(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.Provider registries) {
+            for (SpikeType type : SpikeType.values()) {
+                ResourceKey<Block> block = ResourceKey.create(Registries.BLOCK, type.getId());
+                SpikeMaterial material = type.getMaterial();
+                builder(ModTags.SPIKES).add(block);
+                builder(material.getMineableWith()).add(block);
+                TagKey<Block> toolTier = material.getNeededToolTier();
+                if (toolTier != null) {
+                    builder(toolTier).add(block);
+                }
+            }
+        }
+    }
+
+    public static class Items extends FabricTagsProvider.ItemTagsProvider {
+        public Items(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries, Blocks blockTags) {
+            super(output, registries, blockTags);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.Provider registries) {
+            copy(ModTags.SPIKES, ModTags.SPIKE_ITEMS);
+        }
+    }
+}
