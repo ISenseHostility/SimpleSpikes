@@ -15,9 +15,12 @@
   },
 
   "license": "${license}",
-  "icon": "icon.png",
+  "icon": "${mod_id}.png",
 
   "environment": "*",
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "${group}.${mod_id}.fabric.Fabric${mod_main}"
@@ -26,13 +29,9 @@
       "${group}.${mod_id}.fabric.client.Fabric${mod_main}Client"
     ],
     "fabric-datagen": [
-      "${group}.${mod_id}.fabric.datagen.ModDataGenerator"
+      "${group}.${mod_id}.fabric.datagen.SimpleSpikesDataGenerator"
     ]
   },
-  "mixins": [
-    "${mod_id}.mixins.json",
-    "${mod_id}.fabric.mixins.json"
-  ],
   "depends": {
     "java": ">=${java_version}",
     "minecraft": "${fabric_minecraft_version_range}",
@@ -41,12 +40,5 @@
     "balm-fabric": ">=${balm_version}"
   },
   "suggests": {
-  },
-  "custom": {
-    "modmenu": {
-      "links": {
-        "modmenu.discord": "${discord}"
-      }
-    }
   }
 }
