@@ -4,7 +4,9 @@
   "package": "tech.jarno.simple_spikes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ItemStackMixin",
     "NodeEvaluatorMixin",
+    "TransformBlockDispenseBehaviorMixin",
     "WalkNodeEvaluatorMixin"
   ],
   "injectors": {

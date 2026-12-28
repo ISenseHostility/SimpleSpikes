@@ -10,6 +10,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -54,6 +55,9 @@ public class SpikeRecipeProvider extends FabricRecipeProvider {
                         case NETHERITE -> netheriteUpgrade(SpikeType.DIAMOND, type);
                     };
                     recipe.accept(output);
+                    if (type.isStonecuttable()) {
+                        stonecutting(type);
+                    }
                 }
             }
 
@@ -100,6 +104,16 @@ public class SpikeRecipeProvider extends FabricRecipeProvider {
                         .pattern(" y ")
                         .pattern("y y")
                         .unlockedBy(getHasName(material), has(material));
+            }
+
+            // Like stone stairs, the stonecutter makes 1 spike out of 1 block, as crafting does. The recipe is named like
+            // vanilla's, <result>_from_<block>_stonecutting.
+            private void stonecutting(SpikeType type) {
+                ItemLike material = type.getBaseBlock();
+                String name = getConversionRecipeName(spikes(type), material) + "_stonecutting";
+                SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), RecipeCategory.MISC, spikes(type), 1)
+                        .unlockedBy(getHasName(material), has(material))
+                        .save(output, ResourceKey.create(Registries.RECIPE, SimpleSpikes.id(name)));
             }
 
             // Three points on a base block make 3 spikes.

@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -40,7 +43,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -191,35 +193,68 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
-    @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        // Like a copper block: honeycomb waxes a copper spike, and an axe takes the wax off or scrapes off an age.
-        // Vanilla only does this for its own blocks, so the spike does it itself, the same way on every loader.
-        if (stack.is(Items.HONEYCOMB)) {
-            Optional<SpikeType> waxed = type.getWaxed();
-            if (waxed.isPresent()) {
-                changeInto(waxed.get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_ON, SoundEvents.HONEYCOMB_WAX_ON);
-                stack.consume(1, player);
-                return InteractionResult.SUCCESS;
-            }
-        } else if (stack.is(ItemTags.AXES)) {
-            Optional<SpikeType> unwaxed = type.getUnwaxed();
-            Optional<SpikeType> scraped = type.getPreviousAge();
-            if (unwaxed.isPresent()) {
-                changeInto(unwaxed.get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_OFF, SoundEvents.AXE_WAX_OFF);
-            } else if (scraped.isPresent()) {
-                changeInto(scraped.get(), level, pos, state, player, LevelEvent.PARTICLES_SCRAPE, SoundEvents.AXE_SCRAPE);
-            }
-            if (unwaxed.isPresent() || scraped.isPresent()) {
-                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-                return InteractionResult.SUCCESS;
-            }
+    /**
+     * Uses an item on a copper spike, as on a copper block: honeycomb waxes it, and an axe takes the wax off or scrapes
+     * off an age. Vanilla only does this for its own blocks, so {@code ItemStackMixin} asks here first. That goes for
+     * sneaking players too, who never get to use the block itself.
+     *
+     * @return empty if the item does nothing special to this spike
+     */
+    public static Optional<InteractionResult> useItem(ItemStack stack, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        Player player = context.getPlayer();
+        if (player == null || !(state.getBlock() instanceof SpikeBlock spike)) {
+            return Optional.empty();
         }
-        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+
+        boolean waxes = stack.is(Items.HONEYCOMB) && spike.type.getWaxed().isPresent();
+        Optional<SpikeType> unwaxed = spike.type.getUnwaxed();
+        Optional<SpikeType> scraped = spike.type.getPreviousAge();
+        boolean scrapes = stack.is(ItemTags.AXES) && (unwaxed.isPresent() || scraped.isPresent());
+        if (!waxes && !scrapes) {
+            return Optional.empty();
+        }
+        // In adventure mode, only items that may be used on this block work.
+        if (!player.getAbilities().mayBuild && !stack.canPlaceOnBlockInAdventureMode(new BlockInWorld(level, pos, false))) {
+            return Optional.of(InteractionResult.PASS);
+        }
+
+        if (waxes) {
+            wax(level, pos, state, player);
+            stack.consume(1, player);
+            return Optional.of(InteractionResult.SUCCESS);
+        }
+        // With a shield in the other hand, an axe only scrapes while sneaking, so you can raise the shield instead.
+        if (context.getHand() == InteractionHand.MAIN_HAND && player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS) && !player.isSecondaryUseActive()) {
+            return Optional.of(InteractionResult.PASS);
+        }
+        if (unwaxed.isPresent()) {
+            changeInto(unwaxed.get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_OFF, SoundEvents.AXE_WAX_OFF);
+        } else {
+            changeInto(scraped.get(), level, pos, state, player, LevelEvent.PARTICLES_SCRAPE, SoundEvents.AXE_SCRAPE);
+        }
+        stack.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
+        return Optional.of(InteractionResult.SUCCESS);
+    }
+
+    /**
+     * Waxes the block at this position if it is a copper spike that can still age.
+     *
+     * @param player who waxes it, or null for a dispenser
+     * @return whether it got waxed
+     */
+    public static boolean wax(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
+        if (!(state.getBlock() instanceof SpikeBlock spike) || spike.type.getWaxed().isEmpty()) {
+            return false;
+        }
+        changeInto(spike.type.getWaxed().get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_ON, SoundEvents.HONEYCOMB_WAX_ON);
+        return true;
     }
 
     // Swaps this spike for another, facing the same way, with the particles and sound vanilla copper makes.
-    private static void changeInto(SpikeType into, Level level, BlockPos pos, BlockState state, Player player, int particles, Holder<SoundEvent> sound) {
+    private static void changeInto(SpikeType into, Level level, BlockPos pos, BlockState state, @Nullable Player player, int particles, Holder<SoundEvent> sound) {
         BlockState changed = ModBlocks.get(into).asBlock().withPropertiesOf(state);
         level.setBlock(pos, changed, Block.UPDATE_ALL_IMMEDIATE);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, changed));
