@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:prismarine",
+  "result": {
+    "id": "simple_spikes:prismarine_spikes"
+  }
+}
