@@ -36,7 +36,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🌾 Farm-friendly gold and diamond:** they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
-- **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb to keep them as they are, or scrape them back with an axe.
+- **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe.
 - **💥 Blast-proof obsidian:** creepers can't blow up an obsidian or netherite spike trap.
 - **🌊 Prismarine for water farms:** it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
@@ -76,6 +76,7 @@ A spike points away from the block you place it against: up from a floor, down f
 | Spike | Recipe | Makes |
 | --- | --- | :-: |
 | Wooden, Stone & Prismarine | 3 planks (or stone, cobbled deepslate, blackstone or prismarine) in an arch: one on top, two below | 3 |
+| Stone & Prismarine, in a stonecutter | 1 stone, cobblestone, cobbled deepslate, blackstone or prismarine | 1 |
 | Copper, Iron & Gold | 3 ingots around a block of the same metal | 3 |
 | Waxed Copper | Any copper spike and a honeycomb | 1 |
 | Amethyst | 3 amethyst shards around a block of amethyst | 3 |
