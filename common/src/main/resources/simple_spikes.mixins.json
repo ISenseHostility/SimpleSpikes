@@ -4,6 +4,8 @@
   "package": "tech.jarno.simple_spikes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "HoneycombItemMixin",
+    "ItemStackMixin",
     "NodeEvaluatorMixin",
     "WalkNodeEvaluatorMixin"
   ],
