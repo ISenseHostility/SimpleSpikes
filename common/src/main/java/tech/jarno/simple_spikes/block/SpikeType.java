@@ -160,6 +160,11 @@ public enum SpikeType {
         return material.isFireResistant() ? properties.fireResistant() : properties;
     }
 
+    /** Whether a stonecutter can cut this spike out of its base block. */
+    public boolean isStonecuttable() {
+        return material == SpikeMaterial.STONE || material == SpikeMaterial.PRISMARINE;
+    }
+
     /** Whether fire spreads to this spike and burns it away, like the planks it is made of. */
     public boolean isFlammable() {
         // Like their planks, nether wood spikes don't burn.
