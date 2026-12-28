@@ -2,6 +2,16 @@
 
 ---
 
+## 20.1.6
+
+- 🪚 **Cut spikes in a stonecutter:** Stone, Cobblestone, Deepslate, Blackstone and Prismarine Spikes can now be made one at a time, from 1 block each. That costs the same as crafting 3 from 3 blocks, which still works.
+- 🐛 **Fixed copper spikes not taking honeycomb and axes the way copper blocks do:**
+  - Dispensers can now wax them with honeycomb, so a farm can wax its own spikes.
+  - Waxing and scraping now also work while you sneak.
+  - Players in adventure mode can no longer wax or scrape them.
+
+---
+
 ## 20.1.5
 
 - 🐛 Fixed the waxing sound playing twice when you wax a copper spike with a honeycomb.
