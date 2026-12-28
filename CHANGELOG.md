@@ -2,6 +2,12 @@
 
 ---
 
+## 20.1.5
+
+- 🐛 Fixed the waxing sound playing twice when you wax a copper spike with a honeycomb.
+
+---
+
 ## 20.1.4
 
 - 🪨 **Six new spikes:**
