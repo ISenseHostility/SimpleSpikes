@@ -41,6 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
 
@@ -212,7 +213,8 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
         if (stack.is(Items.HONEYCOMB)) {
             Optional<SpikeType> waxed = type.getWaxed();
             if (waxed.isPresent()) {
-                changeInto(waxed.get(), level, pos, state, player, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, SoundEvents.HONEYCOMB_WAX_ON);
+                // This event makes the waxing sound too, so there is none to play here.
+                changeInto(waxed.get(), level, pos, state, player, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, null);
                 stack.consume(1, player);
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -233,12 +235,14 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     // Swaps this spike for another, facing the same way, with the particles and sound vanilla copper makes.
-    private static void changeInto(SpikeType into, Level level, BlockPos pos, BlockState state, Player player, int particles, SoundEvent sound) {
+    private static void changeInto(SpikeType into, Level level, BlockPos pos, BlockState state, Player player, int particles, @Nullable SoundEvent sound) {
         BlockState changed = ModBlocks.get(into).withPropertiesOf(state);
         level.setBlock(pos, changed, Block.UPDATE_ALL_IMMEDIATE);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, changed));
         level.levelEvent(player, particles, pos, 0);
-        level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+        if (sound != null) {
+            level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+        }
     }
 
     private static DamageSource damageSource(Level level, ResourceKey<DamageType> key) {
