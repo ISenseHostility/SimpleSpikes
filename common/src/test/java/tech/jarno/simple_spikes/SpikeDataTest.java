@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -104,6 +105,31 @@ class SpikeDataTest {
         assertEquals("minecraft:netherite_upgrade_smithing_template", recipe.getAsJsonObject("template").get("item").getAsString());
         assertEquals(SpikeType.DIAMOND.getId().toString(), recipe.getAsJsonObject("base").get("item").getAsString());
         assertEquals("minecraft:netherite_ingot", recipe.getAsJsonObject("addition").get("item").getAsString());
+    }
+
+    // Stone spikes can also be cut in a stonecutter, 1 spike from 1 block. Crafting costs the same: 3 blocks for 3.
+    @Test
+    void stoneSpikesCanBeCutInAStonecutter() throws IOException {
+        Map<String, String> materials = Map.of(
+                "stone_spikes", "stone",
+                "cobblestone_spikes", "cobblestone",
+                "deepslate_spikes", "cobbled_deepslate",
+                "blackstone_spikes", "blackstone",
+                "prismarine_spikes", "prismarine");
+        Set<String> cut = new HashSet<>();
+        for (Path path : listJson(RECIPES)) {
+            JsonObject recipe = readJson(path).getAsJsonObject();
+            if (!recipe.get("type").getAsString().equals("minecraft:stonecutting")) {
+                continue;
+            }
+            String spike = resultOf(path).replace("simple_spikes:", "");
+            String material = materials.get(spike);
+            assertEquals(spike + "_from_" + material + "_stonecutting", nameOf(path));
+            assertEquals("minecraft:" + material, recipe.getAsJsonObject("ingredient").get("item").getAsString(), path + " cuts the wrong block");
+            assertEquals(1, recipe.get("count").getAsInt(), path + " should make 1 spike");
+            cut.add(spike);
+        }
+        assertEquals(materials.keySet(), cut, "Wrong set of spikes from the stonecutter. Run the data generators.");
     }
 
     @ParameterizedTest
@@ -262,7 +288,9 @@ class SpikeDataTest {
     }
 
     private static String resultOf(Path recipe) throws IOException {
-        return readJson(recipe).getAsJsonObject().getAsJsonObject("result").get("item").getAsString();
+        // Stonecutting recipes name the result directly.
+        JsonElement result = readJson(recipe).getAsJsonObject().get("result");
+        return result.isJsonObject() ? result.getAsJsonObject().get("item").getAsString() : result.getAsString();
     }
 
     private static List<Path> listJson(Path folder) throws IOException {
