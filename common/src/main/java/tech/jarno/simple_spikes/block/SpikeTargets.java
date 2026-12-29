@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
@@ -38,8 +39,14 @@ public final class SpikeTargets {
         return canHurt(entity);
     }
 
-    /** A tamed animal: wolves, cats, parrots and the like, and tamed horses, donkeys, mules and llamas. */
+    /**
+     * A tamed animal: wolves, cats, parrots and the like, and tamed horses, donkeys, mules and llamas. Not while a
+     * hostile mob rides it: Minecraft counts the horses of a skeleton trap as tamed, but they are no one's pets.
+     */
     public static boolean isPet(Entity entity) {
+        if (entity.getFirstPassenger() instanceof Enemy) {
+            return false;
+        }
         return entity instanceof TamableAnimal tamable && tamable.isTame()
                 || entity instanceof AbstractHorse horse && horse.isTamed();
     }
