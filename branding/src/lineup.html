@@ -19,7 +19,7 @@
 <body>
 <div id="art"><div class="layer" id="labels"></div></div>
 <script>
-  const { C, canvas, px, rect, frame, scaled, bricks, textures, ready } = PX;
+  const { C, px, rect, draw, S, frame, bricks, textures, itemSprite, trap, clock, during, along, sunk, glint, show } = PX;
   const SCALE = 4, W = 400, ROW = 24, SLOT = 21, X0 = 98;
 
   // Every spike in the mod, by material. Names are texture files.
@@ -31,15 +31,26 @@
   const H = SHELVES.length * ROW + 8;
   document.getElementById('art').style.height = H * SCALE + 'px';
 
-  textures(SHELVES.flatMap(([, items]) => items)).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  const SHINY = ['iron', 'gold', 'amethyst', 'prismarine', 'diamond'];
+  // A little slime hops in from the right, along the bottom shelf, and turns around in front of the spikes: [frame, x, y].
+  const HOPS = [[2, 402, 71], [5, 395, 65], [8, 388, 71], [10, 388, 71], [13, 379, 65], [16, 370, 71], [18, 370, 71], [21, 361, 65], [24, 352, 71], [30, 352, 71],
+    [33, 361, 65], [36, 370, 71], [37, 370, 71], [40, 382, 64], [43, 394, 71], [46, 404, 66]];
+
+  SHELVES.forEach(([title, items], r) => {
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.style.top = (4 + r * ROW + 6) * SCALE + 'px';
+    label.innerHTML = `<b>${title.replace('&', '&amp;')}</b><span>${items.length} spike${items.length > 1 ? 's' : ''}</span>`;
+    document.getElementById('labels').appendChild(label);
+  });
+
+  textures(SHELVES.flatMap(([, items]) => items)).then((tex) => show(W, H, SCALE, (c) => {
     const inside = frame(c, W, H, 4, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
     bricks(c, 0, 0, W, H, { bw: 16, bh: 8, seed: 31, tone: () => 0.16, mask: inner });
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.w6); px(c, x, H - 2, C.w0); }
 
-    SHELVES.forEach(([title, items], r) => {
+    SHELVES.forEach(([, items], r) => {
       const y0 = 4 + r * ROW;
       // A stone shelf under each row.
       if (r > 0) for (let x = 2; x < W - 2; x++) { px(c, x, y0 - 1, C.w0); px(c, x, y0, C.w5); }
@@ -49,20 +60,19 @@
         rect(c, sx, sy, 20, 20, C.w1);
         rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
         rect(c, sx + 1, sy + 19, 19, 1, C.w5); rect(c, sx + 19, sy + 1, 1, 19, C.w5);
-        c.drawImage(tex[name], 0, 0, 16, 16, sx + 2, sy + 2, 16, 16);
+        // One after the other snaps back and shoots out again. The shiny ones glint.
+        const age = clock.at - 2 - 2 * i - 6 * r, spikes = trap(itemSprite(tex[name], null), Math.round(6 * sunk(age)));
+        draw(c, SHINY.includes(name) ? glint(spikes, (age - 10) / 7) : spikes, sx + 3, sy + 5);
       });
-
-      const label = document.createElement('div');
-      label.className = 'label';
-      label.style.top = (y0 + 6) * SCALE + 'px';
-      label.innerHTML = `<b>${title.replace('&', '&amp;')}</b><span>${items.length} spike${items.length > 1 ? 's' : ''}</span>`;
-      document.getElementById('labels').appendChild(label);
     });
 
+    if (during(2, 46)) {
+      const flat = during(8, 10) || during(16, 18) || during(24, 26) || during(36, 37) || clock.at === 43, [x, y] = along(HOPS);
+      draw(c, S.slimeling(flat), x - (flat ? 1 : 0), y + (flat ? 1 : 0));
+    }
+
     frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>

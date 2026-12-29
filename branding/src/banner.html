@@ -32,19 +32,23 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, draw, S, frame, scaled, bricks, torchlight, floor, vines, motes, isoBlock, textures, itemSprite, dither, ready } = PX;
+  const { C, px, draw, S, frame, bricks, torchlight, floor, vines, motes, isoBlock, textures, itemSprite, trap, outlined, dither, clock, sway, during, hop, along, sunk, twinkle, embers, show } = PX;
   const W = 200, H = 64, SCALE = 8, FLOOR = 56;
 
   const LINEUP = ['oak', 'stone', 'copper', 'iron', 'gold', 'diamond', 'netherite', 'slime'];
 
-  textures(LINEUP).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  // The slime falls onto the block, bounces a little, and is sent flying again: [frame, its top row, how squashed it is].
+  const FLIGHT = [[0, 2], [3, 3], [4, 4], [5, 6], [6, 9], [7, 13], [8, 18], [9, 24], [10, 28], [11, 32, 2], [13, 31, 1], [14, 26, -1], [15, 25], [18, 26], [19, 29], [20, 31, 1],
+    [22, 28], [24, 29], [25, 31, 1], [26, 30], [35, 29], [37, 31, 1], [38, 23, -1], [39, 13, -1], [40, 5, -1], [41, 2], [42, 1], [45, 2]];
+  // How far the hero's spikes are pulled in, from the tallest to the front one. The front one goes first.
+  const HERO = [0, 0.15, 0.3, 0.5, 0.7, ...Array(30).fill(0.85), 0.75, 0.75, 0.85, 0.4];
+
+  textures(LINEUP).then((tex) => show(W, H, SCALE, (c) => {
     const inside = frame(c, W, H, 4, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
 
-    // Torch-lit dungeon wall, darker towards the ceiling.
-    const torches = [{ x: 9, y: 22, r: 30 }, { x: 190, y: 22, r: 26 }];
+    // Torch-lit dungeon wall, darker towards the ceiling. The light breathes.
+    const torches = [{ x: 9, y: 22, r: 30 + 0.8 * sway() }, { x: 190, y: 22, r: 26 - 0.8 * sway() }];
     const light = torchlight(torches, { base: 0.26, falloff: (x, y) => Math.max(0, (14 - y) / 60) });
     bricks(c, 0, 0, W, FLOOR, { bw: 12, bh: 6, seed: 21, tone: light.tone, ramp: light.ramp, mask: inner });
 
@@ -54,11 +58,14 @@
       lit: (x) => Math.max(0, ...torches.map((k) => 1 - Math.abs(x - k.x) / (k.r * 0.9))),
     });
 
-    // Cobwebs in the corners, vines creeping in from the ceiling.
+    // Cobwebs in the corners, vines creeping in from the ceiling, and a spider that takes a look around.
     draw(c, S.web(), 1, 1);
     draw(c, S.web(), W - 10, 1, { flip: true });
     vines(c, 52, 1, [6, 11, 4, 8], 7);
     vines(c, 172, 1, [4, 7, 3], 9);
+    const [sx, sy] = along([[3, 16, -5], [14, 16, 9], [17, 16, 8], [27, 16, 8], [29, 16, 10], [33, 16, 10], [43, 16, -5]]);
+    for (let y = 1; y < sy; y++) px(c, sx + 2, y, '#5b6884');
+    draw(c, S.spider(), sx, sy, { allow: inner });
 
     // A little dust in the torchlight.
     motes(c, 2, 4, 66, 40, 14, 3, (x, y) => !inner(x, y) || Math.hypot(x - 33, y - 30) < 18);
@@ -69,28 +76,37 @@
       const d = Math.abs(x + 0.5 - 33) / 19;
       if (d < 1) { px(c, x, FLOOR, dither(x, FLOOR, 1 - d, C.w3, C.w1)); px(c, x, FLOOR + 1, C.w1); }
     }
-    isoBlock(c, 33, top, { half: 17, depth: 6, grid: 2, coneW: 7, cone: (d) => (d < 0.75 ? 17 : d < 1.25 ? 14 : 11) });
+    const cone = (d) => (d < 0.75 ? 17 : d < 1.25 ? 14 : 11);
+    isoBlock(c, 33, top, { half: 17, depth: 6, grid: 2, coneW: 7, cone, sunk: (d) => Math.round((cone(d) + 2) * (HERO[clock.at + Math.round(d * 2) - 3] || 0)) });
 
     // A slime, sent flying by the spikes: motion lines under it.
-    const slime = S.slime();
-    draw(c, slime, 27, 2);
-    [[29, 16, 3], [33, 17, 2], [37, 16, 3]].forEach(([x, y, n]) => {
-      for (let j = 0; j < n; j++) px(c, x, y + j, j === 0 ? C.limeLight : C.limeDark);
+    const [, y, squash = 0] = FLIGHT.findLast(([from]) => from <= clock.at);
+    const slime = S.slime({ squash, blink: during(29, 32) });
+    draw(c, slime, 33 - slime.w / 2, y);
+    [[29, 16, 3], [33, 17, 2], [37, 16, 3]].forEach(([x, y0, n]) => {
+      const gone = clock.at < 3 ? clock.at : during(3, 41) ? 3 : 0;
+      for (let j = gone; j < n; j++) px(c, x, y0 + j, j === 0 ? C.limeLight : C.limeDark);
     });
+    // Drops of slime when it lands, and a glint on the spikes once they are out.
+    const splat = clock.at - 11;
+    if (splat >= 0 && splat < 6) [[-1, 6], [-1, 9], [1, 7], [1, 10]].forEach(([way, far], i) => (
+      px(c, 33 + way * (6 + Math.round(far * splat / 6)), 40 + Math.round(0.5 * splat * splat - (2 + i % 2) * splat), i % 2 ? C.lime : C.limeDark)));
+    const shine = [0, 1, 2, 1, 0][clock.at - 41] ?? -1;
+    twinkle(c, 24, 29, shine);
+    twinkle(c, 41, 29, [0, 1, 2, 1, 0][clock.at - 42] ?? -1);
 
-    // The in-game spikes, lined up along the floor under the title.
+    // The in-game spikes, lined up along the floor under the title. One after the other snaps back and shoots out.
     LINEUP.forEach((name, i) => {
-      const spr = itemSprite(tex[name]);
+      const from = 3 + i * 4, spr = outlined(trap(itemSprite(tex[name], null), Math.round(6 * sunk(clock.at - from))), C.ink);
       draw(c, spr, 76 + i * 14, FLOOR - spr.h + 1);
+      if (['iron', 'gold', 'diamond'].includes(name)) twinkle(c, 76 + i * 14 + 11, FLOOR - 9, [0, 1, 2, 1, 0][clock.at - from - 10] ?? -1);
     });
 
     // Wall torches.
-    torches.forEach((k) => draw(c, S.torch(), k.x - 3, k.y - 4));
+    torches.forEach((k, i) => { embers(c, k.x, k.y - 5, i > 0); draw(c, S.torch(i > 0), k.x - 3, k.y - 4); });
 
     frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>

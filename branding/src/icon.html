@@ -9,11 +9,7 @@
 <body>
 <div id="art"></div>
 <script>
-  const { icon, scaled, ready, param } = PX;
-
-  const scale = +param('scale', 16);
-  document.getElementById('art').appendChild(scaled(icon(+param('frame', 0)), scale));
-  ready();
+  PX.show(32, 32, +PX.param('scale', 16), PX.icon, 24);
 </script>
 </body>
 </html>

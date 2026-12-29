@@ -21,7 +21,7 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, draw, S, frame, scaled, bricks, spikeFloor, motes, textures, ready, param } = PX;
+  const { C, px, draw, compose, S, frame, bricks, spikeFloor, motes, textures, param, clock, sway, loop, during, sunk, twinkle, show } = PX;
   const W = 200, H = 20, SCALE = 8;
   const title = param('title', 'Section');
   const iconName = param('icon', 'star');
@@ -29,9 +29,7 @@
   document.querySelector('.back').textContent = title;
   document.querySelector('.front i').textContent = title;
 
-  Promise.all([textures([spike]), document.fonts.ready]).then(([tex]) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  Promise.all([textures([spike]), document.fonts.ready]).then(([tex]) => show(W, H, SCALE, (c) => {
     const inside = frame(c, W, H, 3, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
 
@@ -42,33 +40,36 @@
     // Bevel: a lit top edge, deep shadow at the bottom.
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.w6); px(c, x, H - 2, C.w0); }
 
-    // After the title, a floor of this section's spikes slides in.
+    // After the title, a floor of this section's spikes slides in. They snap back and shoot out, one after the other.
     const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
     const x1 = W - 3;
-    spikeFloor(c, tex[spike], titleEnd, x1, H - 3, { fade: Math.min(40, (x1 - titleEnd) * 0.6), mask: inner });
+    spikeFloor(c, tex[spike], titleEnd, x1, H - 3, { fade: Math.min(40, (x1 - titleEnd) * 0.6), mask: inner, down: (k) => Math.round(6 * sunk(clock.at - 2 - 0.6 * k)) });
     motes(c, titleEnd, 3, x1 - titleEnd, 5, (x1 - titleEnd) * 0.05, title.length * 31 + 5, (x, y) => !inner(x, y));
 
-    // Icon slot on the left.
+    // Icon slot on the left. Every icon moves in its own way.
+    const bob = Math.round(0.8 * sway()), dot = (color) => ({ w: 1, h: 1, data: [[color]] });
+    /** The parts of a twinkle at (x, y): a dot that grows to a small star while `shine` goes up to 1. */
+    const twinkles = (spots, shine) => spots.flatMap(([x, y]) => (shine < 0.3 ? [] : [
+      ...(shine > 0.75 ? [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, j]) => [dot(C.lime), x + i, y + j]) : []), [dot('#ffffff'), x, y]]));
     const icons = {
-      spike: () => S.miniBlock(),
-      star: () => S.star(),
-      heart: () => S.bigHeart(),
-      grid: () => PX.outlined(S.grid(), C.ink),
-      arrow: () => S.download(),
-      scroll: () => S.scroll(),
+      spike: () => S.miniBlock(4),
+      star: () => compose(15, 15, [[S.star(), 2, 2], ...twinkles([[2, 3], [12, 11]], sway())]),
+      heart: () => S.bigHeart(during(3, 6) || during(9, 12)),
+      grid: () => PX.outlined(S.grid(during(4, 20) ? Math.floor(clock.at / 4) - 1 : 4), C.ink),
+      arrow: () => S.download(bob),
+      scroll: () => S.scroll(during(3, 20) ? Math.round((clock.at - 4) * 21 / 16) : 21),
       question: () => S.question(),
       hammer: () => S.hammer(),
-      bubble: () => S.bubble(),
+      bubble: () => S.bubble([3, 0, 1, 2][Math.floor(loop() * 4)]),
       puzzle: () => S.puzzle(),
     };
     const spr = icons[iconName]();
     const slot = { x: 3, y: 1, w: 18, h: 18 };
-    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.max(1, Math.floor((slot.h - spr.h) / 2)));
+    const dy = { question: bob, hammer: sway(2) > 0.6 ? 1 : 0 }[iconName] || 0;
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.max(1, Math.floor((slot.h - spr.h) / 2)) + dy);
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 24)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>
