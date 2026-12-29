@@ -8,6 +8,7 @@
     "GoalUtilsMixin",
     "HoneycombItemMixin",
     "ItemStackMixin",
+    "LightningBoltMixin",
     "NodeEvaluatorMixin"
   ],
   "injectors": {

@@ -3,6 +3,7 @@ package tech.jarno.simple_spikes.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 
@@ -40,7 +41,7 @@ public final class SpikeAvoidance {
         }
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
-        if (isSpike(level, pos)) {
+        if (isHarmfulSpike(level, pos)) {
             return BlockPathTypes.DAMAGE_OTHER;
         }
 
@@ -50,7 +51,7 @@ public final class SpikeAvoidance {
             for (int dy = -1; dy <= 0; dy++) {
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
-                        if ((dx != 0 || dz != 0) && isSpike(level, pos.set(x + dx, y + dy, z + dz))) {
+                        if ((dx != 0 || dz != 0) && isHarmfulSpike(level, pos.set(x + dx, y + dy, z + dz))) {
                             return BlockPathTypes.DANGER_OTHER;
                         }
                     }
@@ -60,7 +61,9 @@ public final class SpikeAvoidance {
         return type;
     }
 
-    private static boolean isSpike(BlockGetter level, BlockPos pos) {
-        return level.getBlockState(pos).getBlock() instanceof SpikeBlock;
+    // Spikes the config sets to no damage are nothing to walk around.
+    private static boolean isHarmfulSpike(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof SpikeBlock spike && spike.getDamage(state) > 0;
     }
 }
