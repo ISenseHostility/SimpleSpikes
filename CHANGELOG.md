@@ -2,6 +2,14 @@
 
 ---
 
+## 21.1.7
+
+- ⚡ **Fixed lightning not cleaning copper spikes:** it only made the particles. Now it cleans them the way it cleans copper blocks: the spike it strikes becomes like new, and some of the copper around it goes back one stage. **This changes farms where lightning strikes aged copper spikes:** the cleaned ones hit harder again. Waxed spikes stay as they are.
+- 🐛 **Fixed hostile riders avoiding spikes:** the horses of a skeleton trap counted as pets, so they walked around spikes. The horses skeletons ride now go straight onto spikes, like other hostile mobs, and `hurtPets` no longer protects them.
+- 🐛 **Fixed spikes set to 0 damage still hitting:** mobs and players on them kept flashing red and making hurt sounds. Now standing on those spikes or touching them does nothing, and pets and villagers walk over them instead of around them.
+
+---
+
 ## 21.1.6
 
 - 🪚 **Cut spikes in a stonecutter:** Stone, Cobblestone, Deepslate, Blackstone and Prismarine Spikes can now be made one at a time, from 1 block each. That costs the same as crafting 3 from 3 blocks, which still works.
