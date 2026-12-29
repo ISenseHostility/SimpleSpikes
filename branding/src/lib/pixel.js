@@ -788,8 +788,9 @@
    *   cx, top  screen position of the top face's back corner
    *   half     half the width of the top face (its height is the same)
    *   depth    height of the side faces
+   *   sunk     how far the cone at depth d is pulled back into the slab, in pixels
    */
-  function isoBlock(ctx, cx, top, { half = 12, depth = 5, grid = 3, cone = 9, coneW = 5, body, spikeRamp } = {}) {
+  function isoBlock(ctx, cx, top, { half = 12, depth = 5, grid = 3, cone = 9, coneW = 5, body, spikeRamp, sunk = () => 0 } = {}) {
     const [tl, tf, td, lf, ld, rf, rd] = body || [C.limeLight, C.lime, '#a3ea74', C.limeDark, '#6dbf48', C.limeDeep, '#3c7a2d'];
     const H = half; // top face is 2H wide and H tall (2:1 isometric)
     const inTop = (x, y) => Math.abs(x + 0.5 - cx) / H + Math.abs(y + 0.5 - (top + H / 2)) / (H / 2) <= 1;
@@ -841,7 +842,9 @@
     }
     spots.sort((a, b) => a.d - b.d || a.x - b.x);
     spots.forEach((s) => {
-      const spr = S.cone(typeof cone === 'function' ? cone(s.d) : cone, spikeRamp, coneW);
+      const whole = S.cone(typeof cone === 'function' ? cone(s.d) : cone, spikeRamp, coneW);
+      const h = Math.max(0, whole.h - sunk(s.d));
+      const spr = { ...whole, h, data: whole.data.slice(0, h) };
       const bx = Math.round(s.x - 0.5), by = Math.round(s.y);
       // A dark socket where the spike meets the slab.
       const r = Math.floor(coneW / 2);
@@ -854,9 +857,10 @@
 
   /**
    * The 32x32 mod icon: a lime spike block bristling with steel, glinting in
-   * the torchlight of a dungeon wall.
+   * the torchlight of a dungeon wall. In icon.gif the spikes snap back and
+   * shoot out again; the first of its frames is icon.png.
    */
-  function icon(opts = {}) {
+  function icon(f = 0) {
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d');
@@ -877,9 +881,14 @@
     const top = 13;
     // The far spike stands tallest so all four read clearly.
     const heights = (d) => (d < 0.75 ? 14 : d < 1.25 ? 11 : 9);
-    isoBlock(c, 16, top, { half: 13, depth: 4, grid: 2, cone: heights, coneW: 7 });
-    // A glint on the tip of the tallest spike.
-    draw(c, S.sparkle(C.limeLight, '#ffffff', C.lime), 16 - 2, 1);
+    // How much of every spike is inside the block, frame by frame: they sink slowly, wait, and shoot out, front ones first.
+    const TRAP = [0, 0, 0, 0, 0, 0, 0, 0, 0.15, 0.3, 0.5, 0.7, 0.85, 0.85, 0.85, 0.85, 0.4, 0];
+    const sunk = (d) => Math.round((heights(d) + 2) * (TRAP[f + Math.round(d * 2) - 2] || 0));
+    isoBlock(c, 16, top, { half: 13, depth: 4, grid: 2, cone: heights, coneW: 7, sunk });
+    // A glint on the tip of the tallest spike, once it is out.
+    const glint = f < 5 || f > 20 ? 2 : f === 5 || f === 20 ? 1 : f === 6 || f === 19 ? 0 : -1;
+    const spark = S.sparkle(C.limeLight, '#ffffff', C.lime);
+    spark.data.forEach((row, j) => row.forEach((col, i) => { if (Math.abs(i - 2) + Math.abs(j - 2) <= glint) px(c, 14 + i, 1 + j, col); }));
 
     frame(c, W, H, 3, C.ink, null);
     return sub;

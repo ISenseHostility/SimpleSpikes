@@ -13,6 +13,7 @@ spikes in them are the mod's own item textures, read straight from
 | File | Size | Used for |
 | --- | --- | --- |
 | [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge |
+| [`icon.gif`](icon.gif) | 512 × 512 | The same icon, animated. Its first frame is `icon.png` |
 | [`logo.png`](logo.png) | 1110 × 300 | Icon and wordmark, transparent background |
 | [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and mod pages |
 | [`lineup.png`](lineup.png) | 1600 × 320 | Every spike in the mod, by material |
