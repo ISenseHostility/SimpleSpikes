@@ -1,28 +1,31 @@
-<img src="logo.png" alt="Simple Spikes" width="520">
+<img src="logo.gif" alt="Simple Spikes" width="520">
 
 # Branding
 
 The logo, banners, section headers, badges and charts for Simple Spikes. They are
-all drawn in code, from the HTML pages in [`src/`](src), and rendered to PNG with
-Chromium, so they stay crisp and can be re-rendered when something changes. The
-spikes in them are the mod's own item textures, read straight from
+all drawn in code, from the HTML pages in [`src/`](src), and rendered to GIF and
+PNG with Chromium, so they stay crisp and can be re-rendered when something
+changes. The spikes in them are the mod's own item textures, read straight from
 [`common/`](../common/src/main/resources/assets/simple_spikes/textures/item).
 
 ## Assets
 
 | File | Size | Used for |
 | --- | --- | --- |
-| [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge |
-| [`icon.gif`](icon.gif) | 512 × 512 | The same icon, animated. Its first frame is `icon.png` |
-| [`logo.png`](logo.png) | 1110 × 300 | Icon and wordmark, transparent background |
-| [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and mod pages |
-| [`lineup.png`](lineup.png) | 1600 × 320 | Every spike in the mod, by material |
-| [`damage.png`](damage.png) | 1600 × 448 | Damage per hit for each spike, as a health bar |
-| [`footer.png`](footer.png) | 1600 × 208 | Closing banner |
+| [`icon.gif`](icon.gif) | 512 × 512 | Project avatar on CurseForge |
+| [`logo.gif`](logo.gif) | 1110 × 300 | Icon and wordmark, transparent background |
+| [`banner.gif`](banner.gif) | 1600 × 512 | Hero banner at the top of the README and mod pages |
+| [`lineup.gif`](lineup.gif) | 1600 × 320 | Every spike in the mod, by material |
+| [`damage.gif`](damage.gif) | 1600 × 448 | Damage per hit for each spike, as a health bar |
+| [`footer.gif`](footer.gif) | 1600 × 208 | Closing banner |
 | [`headers/`](headers) | 1600 × 160 | Section headers |
 | [`badges/`](badges) | 80 px high | Download, loader, dependency and bug-report badges. Show them at `height="40"` |
 | [`items/`](items) | 64 × 64 | Each spike's item texture at 4×, for the tables. Show them at 32 × 32 |
 | [`../common/src/main/resources/simple_spikes.png`](../common/src/main/resources/simple_spikes.png) | 256 × 256 | The in-game mod icon (mod list, Mod Menu) |
+
+Every GIF has a PNG of the same name next to it: its first frame, for places that
+don't show GIFs. Don't delete those, because older versions of the CurseForge
+page load them.
 
 The full-width images share the same width, so they line up when shown at 100%.
 The badges are rendered at twice their display size so they stay sharp on
@@ -44,6 +47,7 @@ npm install
 npx playwright install chromium
 npm run render              # everything
 npm run render -- headers/  # only outputs whose path contains "headers/"
+npm run render -- .gif      # only what moves
 ```
 
 [`render.js`](render.js) lists every output: to add a section header, add a line
@@ -52,9 +56,25 @@ render again. The pages read the item textures' pixels, so open them through
 `render.js` (it starts Chromium with `--allow-file-access-from-files`) rather
 than straight in a browser.
 
+### Movement
+
+A page that moves hands its drawing to `show` in [`pixel.js`](src/lib/pixel.js),
+which draws one frame at a time. `clock` holds the current frame, and everything
+that moves reads it, mostly through `sway`, `along` (a way from place to place) and
+`sunk` (how far a spike is inside its block, before it shoots out). A frame takes
+80 ms.
+
+- The first frame has to be the picture without any movement, because it's also
+  the PNG. Things that come and go are outside the picture then.
+- Use a multiple of 24 frames, so that everything is back in its place at the end
+  of the loop.
+- To add movement to a page, list it with `moving` in [`render.js`](render.js).
+
+### Sources
+
 | Source | What it draws |
 | --- | --- |
-| [`src/lib/pixel.js`](src/lib/pixel.js) | Palette, spike materials, sprites (spikes, slime, torch, hearts, icons) and helpers for bricks, torchlight, dithering and frames. The 32 × 32 mod icon is `PX.icon()` |
+| [`src/lib/pixel.js`](src/lib/pixel.js) | Palette, spike materials, sprites (spikes, slime, torch, hearts, icons) and helpers for bricks, torchlight, dithering, frames and movement. The 32 × 32 mod icon is `PX.icon()` |
 | [`src/lib/base.css`](src/lib/base.css) | Fonts, the wordmark style and chips |
 | [`src/icon.html`](src/icon.html) | The mod icon, `?scale=` sets the size |
 | [`src/logo.html`](src/logo.html) | Icon and wordmark |

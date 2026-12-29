@@ -244,11 +244,12 @@
     return { w: spr.w + 2, h: spr.h + 2, data };
   }
 
+  /** Draws a sprite with its top left corner at (x, y), but only where `opts.allow(x, y)` says so. */
   function draw(ctx, spr, x, y, opts = {}) {
     for (let j = 0; j < spr.h; j++) {
       for (let i = 0; i < spr.w; i++) {
         const c = spr.data[j][opts.flip ? spr.w - 1 - i : i];
-        if (c) px(ctx, x + i, y + j, opts.tint || c);
+        if (c && (!opts.allow || opts.allow(x + i, y + j))) px(ctx, x + i, y + j, opts.tint || c);
       }
     }
   }
@@ -301,6 +302,12 @@
       return d[i + 3] > 0 ? hex(i) : null;
     });
     return outline ? outlined(spr, outline) : spr;
+  }
+
+  /** An item texture without its outline whose spikes are pulled `down` pixels into the slab. It is 9 pixels tall, and 3 of those are the slab. */
+  function trap(spr, down) {
+    const slab = spr.h - 3, none = Array(spr.w).fill(null);
+    return { ...spr, data: spr.data.map((row, y) => (y >= slab ? row : y >= down ? spr.data[y - down] : none)) };
   }
 
   // -------------------------------------------------------- sprite library
@@ -405,8 +412,19 @@
     o: C.ink, L: C.heartLight, R: C.heart, D: C.heartDark, e: C.w1, f: C.w2,
   });
 
-  // A big heart, for damage.
-  S.bigHeart = () => mask([
+  // A big heart, for damage. It is bigger when it `beats`.
+  S.bigHeart = (beats = false) => mask(beats ? [
+    '.####.####.',
+    '###########',
+    '###########',
+    '###########',
+    '###########',
+    '.#########.',
+    '..#######..',
+    '...#####...',
+    '....###....',
+    '.....#.....',
+  ] : [
     '.###.###.',
     '#########',
     '#########',
@@ -420,16 +438,21 @@
     paint: (x, y) => (x === 1 && y === 1 ? '#ffffff' : null),
   });
 
-  // A small isometric spike block, for icon slots.
-  S.miniBlock = () => {
-    const c = canvas(24, 24);
-    const ctx = c.getContext('2d');
-    isoBlock(ctx, 12, 9, { half: 8, depth: 3, grid: 2, coneW: 5, cone: (d) => (d < 0.75 ? 7 : d < 1.25 ? 6 : 5) });
-    const d = ctx.getImageData(0, 0, 24, 24).data;
+  // A small isometric spike block, for icon slots. Its spikes sink halfway and shoot out again, starting at frame `from`.
+  S.miniBlock = (from = 24) => {
+    const cone = (d) => (d < 0.75 ? 7 : d < 1.25 ? 6 : 5);
+    const pixels = (hidden) => {
+      const c = canvas(24, 24);
+      const ctx = c.getContext('2d');
+      isoBlock(ctx, 12, 9, { half: 8, depth: 3, grid: 2, coneW: 5, cone, sunk: hidden });
+      return ctx.getImageData(0, 0, 24, 24).data;
+    };
+    let d = pixels();
     let x0 = 24, y0 = 24, x1 = 0, y1 = 0;
     for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) if (d[(y * 24 + x) * 4 + 3]) {
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     }
+    d = pixels((depth) => Math.round(0.6 * (cone(depth) + 2) * sunk(clock.at - from + Math.round(depth * 2) - 2)));
     const hex = (i) => '#' + [0, 1, 2].map((k) => d[i + k].toString(16).padStart(2, '0')).join('');
     return paint(x1 - x0 + 1, y1 - y0 + 1, (x, y) => {
       const i = ((y + y0) * 24 + x + x0) * 4;
@@ -441,12 +464,15 @@
    * A trap floor: an in-game spike texture tiled from x0 to x1, standing on
    * row `y` (the bottom row of the slab), outlined in ink. Over the first
    * `fade` pixels it dithers in, so the strip slides in from the left.
+   * `down(k)` is how far spike `k` is pulled into the slab, in pixels.
    */
-  function spikeFloor(ctx, img, x0, x1, y, { fade = 30, mask } = {}) {
+  function spikeFloor(ctx, img, x0, x1, y, { fade = 30, mask, down = () => 0 } = {}) {
     const spr = itemSprite(img, null); // 14 x 9, no outline
     const solid = (x, yy) => {
       if (x < x0 || x >= x1) return null;
-      const tx = (x - x0) % spr.w, ty = yy - (y - spr.h + 1);
+      const tx = (x - x0) % spr.w;
+      let ty = yy - (y - spr.h + 1);
+      if (ty < spr.h - 3) ty -= down(Math.floor((x - x0) / 7));
       return ty >= 0 && ty < spr.h ? spr.data[ty][tx] : null;
     };
     for (let x = x0 - 1; x <= x1; x++) {
@@ -462,12 +488,20 @@
   }
 
   // A bouncy slime cube: a clear jelly shell around a darker core with a face.
-  S.slime = () => sprite([
+  // `squash` makes it lower and wider (1 or 2), or taller and thinner (-1). It can also blink.
+  S.slime = ({ squash = 0, blink = false } = {}) => {
+    const spr = slimeCube(blink), only = (from, to, skip, twice) => Array.from({ length: to - from }, (_, i) => i + from)
+      .flatMap((i) => (skip.includes(i) ? [] : twice.includes(i) ? [i, i] : [i]));
+    const rows = only(0, 12, squash > 0 ? [2, 9].slice(0, squash) : [], squash < 0 ? [2] : []);
+    const cols = only(0, 12, squash < 0 ? [2, 9] : [], squash > 0 ? [1, 10] : []);
+    return { w: cols.length, h: rows.length, data: rows.map((y) => cols.map((x) => spr.data[y][x])) };
+  };
+  const slimeCube = (blink) => sprite([
     '.oooooooooo.',
     'ohhlllllllLo',
     'ohllllllllLo',
     'ollddddddlLo',
-    'olldEddEdlLo',
+    blink ? 'ollddddddlLo' : 'olldEddEdlLo',
     'olldEddEdlLo',
     'ollddddddlLo',
     'olldddMddlLo',
@@ -477,14 +511,42 @@
     '.oooooooooo.',
   ], { o: C.ink, h: '#efffd6', l: '#a4e57c', L: '#6dbb52', d: '#5ea548', E: '#1c3319', M: '#2c5426' });
 
-  // A wall torch on an iron bracket.
-  S.torch = () => sprite([
-    '...a...',
-    '..aba..',
-    '.abcba.',
-    '.bcdcb.',
-    '.bcdcb.',
-    '..bcb..',
+  // A little slime, 8 x 7 or 10 x 6 when it lands.
+  S.slimeling = (squash = false) => sprite(squash ? [
+    '.oooooooo.',
+    'ohllllllLo',
+    'oldEddEdLo',
+    'olddddddLo',
+    'oLLLLLLLLo',
+    '.oooooooo.',
+  ] : [
+    '.oooooo.',
+    'ohllllLo',
+    'olEddELo',
+    'olEddELo',
+    'olddddLo',
+    'oLLLLLLo',
+    '.oooooo.',
+  ], { o: C.ink, h: '#efffd6', l: '#a4e57c', L: '#6dbb52', d: '#5ea548', E: '#1c3319' });
+
+  // A spider on its thread. Its legs move.
+  S.spider = () => {
+    const legs = clock.at % 6 < 3 ? 'o...o' : '.o.o.';
+    return sprite([legs, '.ooo.', 'ororo', '.ooo.', legs], { o: C.ink, r: C.heart });
+  };
+
+  // The shapes of the torch's flame, and which one burns when: two frames each.
+  const FLAMES = [
+    ['...a...', '..aba..', '.abcba.', '.bcdcb.', '.bcdcb.', '..bcb..'],
+    ['..a....', '..ab...', '.abcba.', '.bcdcb.', '.bcdcb.', '..bcb..'],
+    ['.......', '...a...', '..aba..', '.abcba.', '.bcdcb.', '..bcb..'],
+    ['....a..', '...ba..', '.abcba.', '.bcdcb.', '.bcdcb.', '..bcb..'],
+  ];
+  const BURN = [0, 1, 2, 3, 0, 2, 1, 1, 0, 3, 2, 3];
+
+  // A wall torch on an iron bracket. The `other` one flickers at other times.
+  S.torch = (other = false) => sprite([
+    ...FLAMES[BURN[(Math.floor(clock.at / 2) + (other ? 4 : 0)) % 12]],
     '..oeo..',
     '..ofo..',
     '..ofo..',
@@ -507,12 +569,14 @@
     return sprite(rows, { o: C.ink, I: '#a3aec2', i: '#5d6880' });
   };
 
-  /** Vines hanging from the ceiling: `lengths` per strand, drawn from (x, y). */
+  /** Vines hanging from the ceiling: `lengths` per strand, drawn from (x, y). Their ends sway. */
   function vines(ctx, x, y, lengths, seed = 1) {
     const rand = rng(seed);
     lengths.forEach((len, i) => {
-      const vx = x + i * 2 + (i > 1 ? 1 : 0);
+      const X = x + i * 2 + (i > 1 ? 1 : 0);
+      let vx = X;
       for (let j = 0; j < len; j++) {
+        vx = X + Math.round(0.9 * sway(0.5) * j / 7);
         px(ctx, vx, y + j, j === len - 1 ? C.mossLight : C.moss);
         if (j > 0 && j < len - 1 && rand() < 0.35) px(ctx, vx + (rand() < 0.5 ? -1 : 1), y + j, C.mossLight);
       }
@@ -551,9 +615,10 @@
     '###########',
   ], { fill: C.mist, light: '#ffffff', dark: C.mistDim, outline: C.ink });
 
-  S.download = () => {
+  // An arrow that drops into a tray. It can `bob` one pixel up and down.
+  S.download = (bob = 0) => {
     const a = S.arrow(), t = S.tray();
-    return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+    return compose(t.w, a.h + t.h, [[t, 0, a.h - 1], [a, 1, 1 + bob]]);
   };
 
   S.question = () => mask([
@@ -569,7 +634,8 @@
     '..##...',
   ], { fill: C.lime, light: C.limeLight, dark: C.limeDark, outline: C.ink });
 
-  S.bubble = () => {
+  // A speech bubble. `typed` is how many of its three dots are there.
+  S.bubble = (typed = 3) => {
     const inside = (x, y) => {
       const X = x + 0.5, Y = y + 0.5;
       const inRect = (X >= 1 && X <= 14 && Y >= 0 && Y <= 9) && !(
@@ -577,7 +643,7 @@
       const tail = Y > 9 && Y <= 12 && X >= 3 && X <= 3 + (12 - Y) * 1.4 + 0.5;
       return inRect || tail;
     };
-    const dots = [[4, 4], [5, 4], [7, 4], [8, 4], [10, 4], [11, 4], [4, 5], [5, 5], [7, 5], [8, 5], [10, 5], [11, 5]];
+    const dots = [[4, 4], [5, 4], [4, 5], [5, 5], [7, 4], [8, 4], [7, 5], [8, 5], [10, 4], [11, 4], [10, 5], [11, 5]].slice(0, typed * 4);
     return bevel(15, 12, inside, {
       fill: C.mist, light: '#ffffff', dark: C.mistDim, outline: C.ink,
       paint: (x, y) => (dots.some(([a, b]) => a === x && b === y) ? C.w3 : null),
@@ -596,13 +662,14 @@
     return compose(head.w, head.h + handle.h - 1, [[handle, 5, head.h - 1], [head, 0, 0]]);
   };
 
-  // A crafting grid with a spike recipe laid out in it.
-  S.grid = () => {
+  // A crafting grid with a spike recipe laid out in it. `placed` is how many of its four ingredients are there.
+  S.grid = (placed = 4) => {
     // Ingots around a metal block, the way most spikes are crafted.
     const ing = { y: M.gold[2], Y: M.gold[3], x: M.iron[2], X: M.iron[4] };
     // 3x3 slots of 4x4 pixels with 1px ink gaps.
     const W = 16, H = 16;
-    const recipe = ['.y.', 'yxy', '...'];
+    const order = [[1, 0], [0, 1], [1, 1], [2, 1]].slice(0, placed);
+    const recipe = ['.y.', 'yxy', '...'].map((row, y) => [...row].map((ch, x) => (order.some(([a, b]) => a === x && b === y) ? ch : '.')));
     const data = [];
     for (let y = 0; y < H; y++) {
       const row = [];
@@ -621,8 +688,8 @@
     return { w: W, h: H, data };
   };
 
-  // A rolled-up scroll (for the version list).
-  S.scroll = () => sprite([
+  // A rolled-up scroll (for the version list). `written` is how many of its 21 letters are there.
+  S.scroll = (written = 21) => sprite([
     '.oooooooooooo.',
     'oPPpppppppppPo',
     'oDooooooooooDo',
@@ -636,7 +703,7 @@
     'oPPpppppppppPo',
     'oDooooooooooDo',
     '.oooooooooooo.',
-  ], { o: C.ink, P: '#f3e3bd', p: '#d9c08f', D: '#9c7f4f', W: '#f1e6cb', l: '#a3906a' });
+  ].map((row) => row.replace(/l/g, () => (written-- > 0 ? 'l' : 'W'))), { o: C.ink, P: '#f3e3bd', p: '#d9c08f', D: '#9c7f4f', W: '#f1e6cb', l: '#a3906a' });
 
   /** Puzzle piece (compatibility). */
   S.puzzle = () => mask([
@@ -735,17 +802,18 @@
     }
   }
 
-  /** Dust motes drifting in the air. */
+  /** Dust motes drifting in the air. They wander around where they started, and the big ones go out for a moment. */
   function motes(ctx, x0, y0, w, h, count, seed, avoid) {
-    const rand = rng(seed);
+    const rand = rng(seed), own = rng(seed + 501);
     const colors = [C.w6, C.haze, C.mistDim];
     for (let i = 0; i < count; i++) {
       const x = x0 + Math.floor(rand() * w);
       const y = y0 + Math.floor(rand() * h);
-      const k = rand();
+      const k = rand(), when = 0.3 + 0.4 * own(), way = own();
       if (avoid && avoid(x, y)) continue;
-      if (k > 0.95) draw(ctx, S.sparkle(), x - 2, y - 2);
-      else px(ctx, x, y, colors[Math.floor(k * k * colors.length)]);
+      const X = x + wander(way), Y = y + wander(way + 0.25);
+      if (k > 0.95) twinkle(ctx, x, y, Math.min(2, Math.floor(Math.abs(loop() - when) * 12)));
+      else if (Math.abs(loop() - when) > 0.05 && !(avoid && avoid(X, Y))) px(ctx, X, Y, colors[Math.floor(k * k * colors.length)]);
     }
   }
 
@@ -855,15 +923,96 @@
     });
   }
 
+  // ------------------------------------------------------------- movement
+  /** Where the loop is: frame `at` of `frames`. `show` sets it and everything that moves reads it. A PNG is frame 0. */
+  const clock = { at: 0, frames: 24 };
+
+  /** A sine wave from -1 to 1 that fits `times` whole periods into 24 frames. It is 0 on the first frame. */
+  function sway(times = 1) {
+    return Math.sin(2 * Math.PI * clock.at * times / 24);
+  }
+
+  /** How far (0..1) the loop is. */
+  function loop() {
+    return clock.at / clock.frames;
+  }
+
+  /** Whether the loop is between two of its frames. */
+  function during(from, to) {
+    return clock.at >= from && clock.at < to;
+  }
+
+  /** A slow wander of about 1.5 pixels that goes round once per loop. It starts at 0, wherever on the round `phase` is. */
+  function wander(phase) {
+    return Math.round(1.5 * (Math.sin(2 * Math.PI * (loop() + phase)) - Math.sin(2 * Math.PI * phase)));
+  }
+
+  /** How high something is that hops `h` pixels up between two frames of the loop. */
+  function hop(from, to, h = 2) {
+    const t = (clock.at - from) / (to - from);
+    return t > 0 && t < 1 ? Math.round(h * 4 * t * (1 - t)) : 0;
+  }
+
+  /** Where something is on its way past `stops` ([frame, x, y], in order). */
+  function along(stops, at = clock.at) {
+    const i = Math.max(0, stops.findLastIndex(([from]) => from <= at)), last = stops[i], next = stops[i + 1] || last;
+    const part = next === last ? 0 : Math.max(0, (at - last[0]) / (next[0] - last[0]));
+    return [1, 2].map((k) => Math.round(last[k] + (next[k] - last[k]) * part));
+  }
+
+  /** How much of a spike (0..1) is inside its block, `age` frames after it began to move: it sinks slowly, waits, and shoots out. */
+  const TRAP = [0.15, 0.3, 0.5, 0.7, 0.85, 0.85, 0.85, 0.85, 0.4];
+  function sunk(age) {
+    return TRAP[Math.floor(age)] || 0;
+  }
+
+  /** A shine that sweeps over a sprite from the top left while `t` goes from 0 to 1. */
+  function glint(spr, t, color = '#ffffff') {
+    const at = Math.round(t * (spr.w + spr.h + 3)) - 3;
+    return { w: spr.w, h: spr.h, data: spr.data.map((row, y) => row.map((c, x) => (
+      c && c !== C.ink && t > 0 && t < 1 && x + y >= at && x + y < at + 2 ? color : c))) };
+  }
+
+  /** A twinkle around (x, y) that reaches `reach` pixels far: -1 is nothing, 0 its core, 2 the whole sparkle. */
+  function twinkle(ctx, x, y, reach, spr = S.sparkle()) {
+    spr.data.forEach((row, j) => row.forEach((col, i) => { if (Math.abs(i - 2) + Math.abs(j - 2) <= reach) px(ctx, x - 2 + i, y - 2 + j, col); }));
+  }
+
+  /** Embers that rise from a torch's flame with its tip at (x, y). The `other` torch has them at other times. */
+  function embers(ctx, x, y, other = false) {
+    [[4, -1], [17, 1], [27, 0], [36, 1]].forEach(([from, side], i) => {
+      const age = clock.at % 48 - from + (other ? 3 : 0);
+      if (age < 0 || age > 8) return;
+      px(ctx, x + side + Math.round(1.3 * Math.sin(age * 0.8 + i)), y - Math.floor(age * 0.9), age < 3 ? C.flameHot : age < 6 ? C.flame : C.warm[5]);
+    });
+  }
+
+  /** Paints the art `scale` times as big into `into`, and lets the renderer ask for every other frame of the loop. */
+  function show(w, h, scale, paintFrame, frames = 1, into = document.getElementById('art')) {
+    const big = canvas(w * scale, h * scale), out = big.getContext('2d');
+    out.imageSmoothingEnabled = false;
+    into.prepend(big);
+    global.FRAMES = frames;
+    global.renderFrame = (at) => {
+      clock.at = at;
+      clock.frames = frames;
+      const art = canvas(w, h);
+      paintFrame(art.getContext('2d', { willReadFrequently: true }));
+      out.clearRect(0, 0, big.width, big.height);
+      out.drawImage(art, 0, 0, big.width, big.height);
+    };
+    global.renderFrame(0);
+    ready();
+  }
+
+  // ----------------------------------------------------------------- icon
+
   /**
    * The 32x32 mod icon: a lime spike block bristling with steel, glinting in
-   * the torchlight of a dungeon wall. In icon.gif the spikes snap back and
-   * shoot out again; the first of its frames is icon.png.
+   * the torchlight of a dungeon wall. The spikes snap back and shoot out again.
    */
-  function icon(f = 0) {
-    const W = 32, H = 32;
-    const sub = canvas(W, H);
-    const c = sub.getContext('2d');
+  function icon(c) {
+    const W = 32, H = 32, f = clock.at;
 
     const inside = frame(c, W, H, 3, C.ink, null);
     // Torchlit dungeon bricks, brightest behind the block.
@@ -881,17 +1030,14 @@
     const top = 13;
     // The far spike stands tallest so all four read clearly.
     const heights = (d) => (d < 0.75 ? 14 : d < 1.25 ? 11 : 9);
-    // How much of every spike is inside the block, frame by frame: they sink slowly, wait, and shoot out, front ones first.
-    const TRAP = [0, 0, 0, 0, 0, 0, 0, 0, 0.15, 0.3, 0.5, 0.7, 0.85, 0.85, 0.85, 0.85, 0.4, 0];
-    const sunk = (d) => Math.round((heights(d) + 2) * (TRAP[f + Math.round(d * 2) - 2] || 0));
-    isoBlock(c, 16, top, { half: 13, depth: 4, grid: 2, cone: heights, coneW: 7, sunk });
+    // The front spikes go first.
+    const hidden = (d) => Math.round((heights(d) + 2) * sunk(f + Math.round(d * 2) - 10));
+    isoBlock(c, 16, top, { half: 13, depth: 4, grid: 2, cone: heights, coneW: 7, sunk: hidden });
     // A glint on the tip of the tallest spike, once it is out.
-    const glint = f < 5 || f > 20 ? 2 : f === 5 || f === 20 ? 1 : f === 6 || f === 19 ? 0 : -1;
-    const spark = S.sparkle(C.limeLight, '#ffffff', C.lime);
-    spark.data.forEach((row, j) => row.forEach((col, i) => { if (Math.abs(i - 2) + Math.abs(j - 2) <= glint) px(c, 14 + i, 1 + j, col); }));
+    const reach = f < 5 || f > 20 ? 2 : f === 5 || f === 20 ? 1 : f === 6 || f === 19 ? 0 : -1;
+    twinkle(c, 16, 3, reach, S.sparkle(C.limeLight, '#ffffff', C.lime));
 
     frame(c, W, H, 3, C.ink, null);
-    return sub;
   }
 
   /** Marks the page as finished once fonts are loaded (the renderer waits on this). */
@@ -906,6 +1052,7 @@
 
   global.PX = {
     C, M, rng, canvas, px, rect, scaled, shade, dither, vGradient, glow, sprite, bevel, mask, paint, outlined,
-    draw, compose, spriteCanvas, textures, itemSprite, S, bricks, torchlight, floor, vines, spikeFloor, motes, frame, isoBlock, icon, ready, param,
+    draw, compose, spriteCanvas, textures, itemSprite, trap, S, bricks, torchlight, floor, vines, spikeFloor, motes, frame, isoBlock,
+    clock, sway, loop, during, hop, along, sunk, glint, twinkle, embers, show, icon, ready, param,
   };
 })(window);

@@ -25,7 +25,7 @@
 <body>
 <div id="art"><div class="layer" id="labels"></div></div>
 <script>
-  const { C, canvas, px, rect, draw, S, frame, scaled, bricks, textures, ready } = PX;
+  const { C, px, rect, draw, S, frame, bricks, dither, textures, itemSprite, trap, clock, during, along, sunk, glint, twinkle, show } = PX;
   const SCALE = 4, W = 400, COL = 196, ROW = 26, TOP = 4;
 
   // Damage is in half hearts, as in Spike.Type.
@@ -42,13 +42,69 @@
     { tex: 'netherite', name: 'Netherite', dmg: 10, tag: 'Ignores armor', tagColor: '#ff7b6b' },
     { tex: 'slime', name: 'Slime', dmg: 3, tag: 'Bouncy', tagColor: '#befe8e' },
   ];
+  // Spikes that come in several kinds show them all in one loop.
+  const KINDS = {
+    oak: ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'bamboo', 'crimson', 'warped'],
+    stone: ['stone', 'cobblestone', 'deepslate', 'blackstone'],
+    copper: ['copper', 'exposed_copper', 'weathered_copper', 'oxidized_copper'],
+  };
+  // The frame at which the spikes of each one snap back. They shoot out 9 frames later.
+  const START = { iron: 6, gold: 24, amethyst: 32, obsidian: 14, diamond: 3, netherite: 28, slime: 19 };
   const ROWS = Math.ceil(SPIKES.length / 2);
   const H = TOP + ROWS * ROW + 4;
   document.getElementById('art').style.height = H * SCALE + 'px';
 
-  textures(SPIKES.map((s) => s.tex)).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  /** What goes on in the slot at (x, y) behind the spikes. It is 18 pixels wide and tall. */
+  const behind = {
+    amethyst(c, x, y) {
+      // It glows
+      const glow = 0.5 - 0.5 * Math.cos(2 * Math.PI * clock.at / 24);
+      for (let j = 0; j < 18; j++) for (let i = 0; i < 18; i++) {
+        const near = 1.15 - Math.hypot(i - 8.5, j - 10) / 9;
+        px(c, x + i, y + j, dither(x + i, y + j, near * glow * 1.4, false, '#3b2a66') || dither(x + i, y + j, near * glow * 2, false, '#2a2147'));
+      }
+    },
+    prismarine(c, x, y) {
+      // The slot fills with water
+      const [, level] = along([[6, 0, 0], [16, 0, 15], [34, 0, 15], [44, 0, 0]]);
+      for (let j = 18 - level; j < 18; j++) for (let i = 0; i < 18; i++) px(c, x + i, y + j, j === 18 - level ? ((i + clock.at) % 6 < 2 ? '#8fd8f5' : '#4a93bd') : '#234b70');
+      [[4, 16], [13, 20], [8, 24], [15, 28]].forEach(([i, from]) => { const up = clock.at - from; if (up >= 0 && up < 11) px(c, x + i + (up % 4 < 2 ? 0 : 1), y + 16 - up, '#8fd8f5'); });
+    },
+    obsidian(c, x, y) {
+      // Something blows up, and nothing happens
+      const age = clock.at - START.obsidian, r = [2, 5, 7, 8, 8, 7][age] || 0;
+      for (let j = 0; j < 18; j++) for (let i = 0; i < 18; i++) {
+        const d = Math.hypot(i - 8.5, j - 7.5);
+        if (d < r) px(c, x + i, y + j, age < 3 ? (d < r - 3 ? C.flameCore : d < r - 1.5 ? C.flameHot : C.flame) : dither(x + i, y + j, (6 - age) / 4, false, d < 4 ? C.flame : C.w6));
+      }
+    },
+    netherite(c, x, y) {
+      // Embers rise
+      [[3, 2], [14, 8], [7, 15], [12, 22], [5, 29], [15, 35]].forEach(([i, from]) => {
+        const age = clock.at - from;
+        if (age >= 0 && age < 11) px(c, x + i + Math.round(Math.sin(age * 0.7 + i)), y + 13 - age, age < 4 ? C.flameHot : age < 8 ? C.flame : C.heartDark);
+      });
+    },
+  };
+
+  // Labels, one cell for each spike.
+  SPIKES.forEach((s, k) => {
+    const x0 = 4 + (k % 2) * COL, y0 = TOP + Math.floor(k / 2) * ROW;
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.style.left = x0 * SCALE + 'px';
+    cell.style.top = y0 * SCALE + 'px';
+    cell.style.width = COL * SCALE + 'px';
+    cell.style.height = ROW * SCALE + 'px';
+    const hearts = s.dmg / 2;
+    const amount = (hearts === 0.5 ? '½' : String(Math.floor(hearts)) + (hearts % 1 ? '½' : '')) + (hearts > 1 ? ' hearts' : ' heart');
+    cell.innerHTML = `<b style="left:${29 * SCALE}px; top:${4 * SCALE}px">${s.name}</b>`
+      + `<span class="dmg" style="left:${71 * SCALE}px; top:${16 * SCALE + 2}px">${amount}</span>`
+      + (s.tag ? `<span class="tag" style="right:${6 * SCALE}px; top:${4 * SCALE}px; background:${s.tagColor}">${s.tag}</span>` : '');
+    document.getElementById('labels').appendChild(cell);
+  });
+
+  textures([...new Set([...SPIKES.map((s) => s.tex), ...Object.values(KINDS).flat()])]).then((tex) => show(W, H, SCALE, (c) => {
     const inside = frame(c, W, H, 4, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
     bricks(c, 0, 0, W, H, { bw: 16, bh: 8, seed: 12, tone: () => 0.14, mask: inner });
@@ -67,32 +123,34 @@
       rect(c, sx, sy, 20, 20, C.w1);
       rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
       rect(c, sx + 1, sy + 19, 19, 1, C.w5); rect(c, sx + 19, sy + 1, 1, 19, C.w5);
-      c.drawImage(tex[s.tex], 0, 0, 16, 16, sx + 2, sy + 2, 16, 16);
-
-      // A health bar of five hearts: how much of it one hit takes.
-      for (let i = 0; i < 5; i++) {
-        const left = s.dmg - i * 2;
-        draw(c, S.heart(left >= 2 ? 1 : left === 1 ? 0.5 : 0), x0 + 28 + i * 8, y0 + 15);
+      const slot = (x, y) => x > sx && x < sx + 19 && y > sy && y < sy + 19;
+      if (behind[s.tex]) behind[s.tex](c, sx + 1, sy + 1);
+      const kinds = KINDS[s.tex] || [s.tex], stay = 48 / kinds.length, age = clock.at - START[s.tex];
+      let spikes = itemSprite(tex[kinds[Math.floor(clock.at / stay)]], null), lift = 0, down = 0;
+      if (kinds.length > 1) lift = kinds.length < 5 && clock.at >= stay && clock.at % stay < 2 ? 1 : 0;
+      else if (s.tex === 'obsidian') lift = age === 1 ? 1 : 0;
+      else if (s.tex === 'slime') down = [1, 2, 3, 3, 3, 1][age] || 0;
+      else down = Math.round(6 * sunk(age));
+      if (['gold', 'diamond'].includes(s.tex)) spikes = glint(spikes, (age - 11) / 8);
+      draw(c, trap(spikes, down), sx + 3, sy + 5 - lift);
+      if (['iron', 'gold', 'amethyst', 'diamond'].includes(s.tex)) twinkle(c, sx + 14, sy + 5, [0, 1, 2, 2, 1, 0][age - 10] ?? -1);
+      if (s.tex === 'slime') { // a little slime drops in and bounces off again
+        const [x, y] = along([[START.slime - 5, 0, -9], [START.slime, 0, 0], [START.slime + 2, 0, 2], [START.slime + 4, 0, 2], [START.slime + 10, 0, -9]]);
+        const flat = age === 1 || age === 2;
+        draw(c, S.slimeling(flat), sx + 6 + x - (flat ? 1 : 0), sy + 1 + y, { allow: slot });
       }
 
-      const cell = document.createElement('div');
-      cell.className = 'cell';
-      cell.style.left = x0 * SCALE + 'px';
-      cell.style.top = y0 * SCALE + 'px';
-      cell.style.width = COL * SCALE + 'px';
-      cell.style.height = ROW * SCALE + 'px';
-      const hearts = s.dmg / 2;
-      const amount = (hearts === 0.5 ? '½' : String(Math.floor(hearts)) + (hearts % 1 ? '½' : '')) + (hearts > 1 ? ' hearts' : ' heart');
-      cell.innerHTML = `<b style="left:${29 * SCALE}px; top:${4 * SCALE}px">${s.name}</b>`
-        + `<span class="dmg" style="left:${71 * SCALE}px; top:${16 * SCALE + 2}px">${amount}</span>`
-        + (s.tag ? `<span class="tag" style="right:${6 * SCALE}px; top:${4 * SCALE}px; background:${s.tagColor}">${s.tag}</span>` : '');
-      document.getElementById('labels').appendChild(cell);
+      // A health bar of five hearts: how much of it one hit takes. They jump at every hit, and prismarine hits harder in water.
+      const hit = age - (s.tex === 'slime' ? 1 : 9), soaked = s.tex === 'prismarine' && during(16, 36);
+      for (let i = 0; i < 5; i++) {
+        const left = s.dmg * (soaked ? 2 : 1) - i * 2;
+        const jumps = left > 0 && (s.tex === 'prismarine' ? during(16 + 2 * i, 18 + 2 * i) : kinds.length > 1 ? lift : s.tex !== 'obsidian' && hit >= i && hit < i + 2);
+        draw(c, S.heart(left >= 2 ? 1 : left === 1 ? 0.5 : 0), x0 + 28 + i * 8, y0 + 15 - (jumps ? 1 : 0));
+      }
     });
 
     frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>

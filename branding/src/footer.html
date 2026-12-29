@@ -26,32 +26,38 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, draw, S, frame, scaled, bricks, torchlight, floor, spikeFloor, textures, ready } = PX;
+  const { C, draw, S, frame, bricks, torchlight, floor, spikeFloor, textures, clock, sway, during, along, sunk, twinkle, embers, show } = PX;
   const W = 200, H = 26, SCALE = 8, FLOOR = 22;
 
-  textures(['iron', 'slime']).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  // A little slime hops in from the right, doesn't watch its step, and is sent flying: [frame, x, y].
+  const HOPS = [[4, 202, 15], [6, 198, 10], [8, 194, 9], [10, 190, 11], [12, 186, 15], [15, 186, 15], [17, 183, 10], [19, 180, 9], [21, 178, 15], [25, 178, 15],
+    [27, 173, 6], [29, 168, 2], [31, 164, 4], [33, 161, 9], [34, 161, 11], [38, 161, 11], [39, 163, 5], [41, 168, -1], [43, 173, -8]];
+
+  textures(['iron', 'slime']).then((tex) => show(W, H, SCALE, (c) => {
     const inside = frame(c, W, H, 3, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
 
-    const torches = [{ x: 14, y: 9, r: 22 }, { x: 186, y: 9, r: 22 }];
+    const torches = [{ x: 14, y: 9, r: 22 + 0.7 * sway() }, { x: 186, y: 9, r: 22 - 0.7 * sway() }];
     const light = torchlight(torches, { base: 0.2 });
     bricks(c, 0, 0, W, FLOOR, { bw: 12, bh: 6, seed: 77, tone: light.tone, ramp: light.ramp, mask: inner });
     floor(c, 1, FLOOR, W - 2, H - FLOOR - 1, {
       seed: 8, mask: inner,
       lit: (x) => Math.max(0, ...torches.map((k) => 1 - Math.abs(x - k.x) / (k.r * 0.9))),
     });
+    torches.forEach((k, i) => { embers(c, k.x, k.y - 5, i > 0); draw(c, S.torch(i > 0), k.x - 3, k.y - 4); });
 
-    // Spikes line the floor on both sides of the message.
-    spikeFloor(c, tex.iron, 24, 52, FLOOR - 1, { fade: 0.01, mask: inner });
-    spikeFloor(c, tex.slime, 148, 176, FLOOR - 1, { fade: 0.01, mask: inner });
-    torches.forEach((k) => draw(c, S.torch(), k.x - 3, k.y - 4));
+    // Spikes line the floor on both sides of the message. The iron ones snap back in turn, the slimy ones give way.
+    spikeFloor(c, tex.iron, 24, 52, FLOOR - 1, { fade: 0.01, mask: inner, down: (k) => Math.round(6 * Math.max(sunk(clock.at - 3 - 2 * k), sunk(clock.at - 27 - 2 * k))) });
+    [0, 1, 2, 3].forEach((k) => twinkle(c, 27 + 7 * k, 14, [0, 1, 1, 0][(clock.at - 14 - 2 * k) % 24] ?? -1));
+    const load = during(33, 34) || during(38, 39) ? 1 : during(34, 38) ? 3 : 0;
+    spikeFloor(c, tex.slime, 148, 176, FLOOR - 1, { fade: 0.01, mask: inner, down: (k) => (k === 1 || k === 2 ? load : k === 3 ? Math.floor(load / 2) : 0) });
+    if (during(4, 43)) {
+      const flat = during(12, 14) || during(21, 23) || during(34, 36), [x, y] = along(HOPS);
+      draw(c, S.slimeling(flat), x - (flat ? 1 : 0), y + (flat ? 1 : 0), { allow: inner });
+    }
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>
