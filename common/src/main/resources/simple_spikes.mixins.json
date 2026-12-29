@@ -6,6 +6,7 @@
   "mixins": [
     "HoneycombItemMixin",
     "ItemStackMixin",
+    "LightningBoltMixin",
     "NodeEvaluatorMixin",
     "WalkNodeEvaluatorMixin"
   ],

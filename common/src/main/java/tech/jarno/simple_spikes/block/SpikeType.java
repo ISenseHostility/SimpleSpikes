@@ -137,6 +137,11 @@ public enum SpikeType {
         return age > 0 ? Optional.of(COPPER_AGES.get(age - 1)) : Optional.empty();
     }
 
+    /** The copper spike lightning cleans this one back to when it strikes it: the new one, unless this one is waxed. */
+    public Optional<SpikeType> getFirstAge() {
+        return isWeathering() ? Optional.of(COPPER) : Optional.empty();
+    }
+
     /** The waxed copper spike honeycomb turns this one into. */
     public Optional<SpikeType> getWaxed() {
         int age = COPPER_AGES.indexOf(this);
