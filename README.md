@@ -36,7 +36,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🌾 Farm-friendly gold and diamond:** they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
-- **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe.
+- **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe. Lightning cleans them too.
 - **💥 Blast-proof obsidian:** creepers can't blow up an obsidian or netherite spike trap.
 - **🌊 Prismarine for water farms:** it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
@@ -56,7 +56,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 | :-: | --- | :-: | --- |
 | <img src="branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types and bamboo (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson and Warped), so it matches any build. |
 | <img src="branding/items/stone.png" alt="" width="32" height="32"> | **Stone** | 1 ❤️ | Twice the bite of wood. Comes in Stone, Cobblestone, Deepslate and Blackstone. |
-| <img src="branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | **Ages.** Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage. |
+| <img src="branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | **Ages.** Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage, and lightning cleans it too. |
 | <img src="branding/items/iron.png" alt="" width="32" height="32"> | **Iron** | 1½ ❤️ | The classic, and the base for Diamond Spikes. |
 | <img src="branding/items/gold.png" alt="" width="32" height="32"> | **Gold** | 1½ ❤️ | **Never kills.** Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops. |
 | <img src="branding/items/amethyst.png" alt="" width="32" height="32"> | **Amethyst** | 1½ ❤️ | **Glows.** Chimes with every hit and gives off a soft light, like an amethyst cluster. |

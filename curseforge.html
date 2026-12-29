@@ -27,7 +27,7 @@
 <li><strong>🐕 Safe for pets and villagers:</strong> they walk around spikes instead of over them. Hostile mobs still walk right onto them.</li>
 <li><strong>🛡️ Armor-piercing netherite:</strong> the strongest spike ignores armor completely.</li>
 <li><strong>🟢 Bouncy slime spikes:</strong> they work like a slime block, bouncing back whatever lands on them.</li>
-<li><strong>🟠 Copper spikes that age:</strong> they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe.</li>
+<li><strong>🟠 Copper spikes that age:</strong> they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe. Lightning cleans them too.</li>
 <li><strong>💥 Blast-proof obsidian:</strong> creepers can't blow up an obsidian or netherite spike trap.</li>
 <li><strong>🌊 Prismarine for water farms:</strong> it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.</li>
 <li><strong>💀 Their own death messages:</strong> <em>"Steve found out spikes are sharp"</em>, <em>"…was pierced by a spike"</em> or <em>"…didn't bounce high enough"</em>.</li>
@@ -47,7 +47,7 @@
 <tbody>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/oak.png" alt="" width="32" height="32" /></td><td><strong>Wooden</strong></td><td>½ ❤️</td><td>A light jab. Comes in all 11 wood types and bamboo (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson and Warped), so it matches any build.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/stone.png" alt="" width="32" height="32" /></td><td><strong>Stone</strong></td><td>1 ❤️</td><td>Twice the bite of wood. Comes in Stone, Cobblestone, Deepslate and Blackstone.</td></tr>
-<tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/copper.png" alt="" width="32" height="32" /></td><td><strong>Copper</strong></td><td>1½ ❤️</td><td><strong>Ages.</strong> Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage.</td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/copper.png" alt="" width="32" height="32" /></td><td><strong>Copper</strong></td><td>1½ ❤️</td><td><strong>Ages.</strong> Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage, and lightning cleans it too.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/iron.png" alt="" width="32" height="32" /></td><td><strong>Iron</strong></td><td>1½ ❤️</td><td>The classic, and the base for Diamond Spikes.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/gold.png" alt="" width="32" height="32" /></td><td><strong>Gold</strong></td><td>1½ ❤️</td><td><strong>Never kills.</strong> Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/amethyst.png" alt="" width="32" height="32" /></td><td><strong>Amethyst</strong></td><td>1½ ❤️</td><td><strong>Glows.</strong> Chimes with every hit and gives off a soft light, like an amethyst cluster.</td></tr>
@@ -104,7 +104,7 @@
 
 <p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working. The config can also keep spikes from hurting pets and villagers at all.</p>
 
-<p><strong>Where is the config?</strong><br />It's in <code>config/simple_spikes-common.toml</code>, or <code>config/simple_spikes-local.toml</code> with NeoForge on 26.x. NeoForge also has a config screen in the mod list, and Fabric has one with Mod Menu installed (on 26.1.2 and older it also needs Cloth Config). On a server, the server's settings apply to everyone.</p>
+<p><strong>Where is the config?</strong><br />It's in <code>config/simple_spikes-common.toml</code>, or <code>config/simple_spikes-local.toml</code> with NeoForge on 26.3 and newer. NeoForge also has a config screen in the mod list, and Fabric has one with Mod Menu installed (on 26.1.2 and older it also needs Cloth Config). On a server, the server's settings apply to everyone.</p>
 
 <p><strong>Can I put spikes on walls and ceilings?</strong><br />Yes. A spike points away from the face you place it against: up from a floor, down from a ceiling or out from a wall. Wall and ceiling spikes hurt whatever walks or jumps into their points.</p>
 
@@ -112,7 +112,7 @@
 
 <p><strong>What gets through armor?</strong><br />Netherite spikes. Every other spike deals normal damage, which armor reduces as usual.</p>
 
-<p><strong>Why are my copper spikes getting weaker?</strong><br />Copper spikes age like copper blocks, and each stage hits softer, down to half damage when oxidized. Use a honeycomb on them, by hand or from a dispenser, to wax them and stop the aging, and an axe to scrape them back a stage. A server can turn this off with <code>copperWeakensWithAge</code>.</p>
+<p><strong>Why are my copper spikes getting weaker?</strong><br />Copper spikes age like copper blocks, and each stage hits softer, down to half damage when oxidized. Use a honeycomb on them, by hand or from a dispenser, to wax them and stop the aging, and an axe to scrape them back a stage. Lightning cleans them too, unless they are waxed. A server can turn this off with <code>copperWeakensWithAge</code>.</p>
 
 <p><strong>Can creepers blow up my spikes?</strong><br />Not obsidian or netherite ones: they're blast-proof. Every other spike is as tough as the block it's made from.</p>
 
