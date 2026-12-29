@@ -142,10 +142,12 @@ class SpikeDataTest {
             assertEquals(age + 1 < ages.size() ? Optional.of(ages.get(age + 1)) : Optional.empty(), type.getNextAge(), type + " ages into the wrong spike");
             assertEquals(age > 0 ? Optional.of(ages.get(age - 1)) : Optional.empty(), type.getPreviousAge(), type + " scrapes back to the wrong spike");
 
+            assertEquals(Optional.of(SpikeType.COPPER), type.getFirstAge(), type + " should be like new after lightning strikes it");
             SpikeType waxed = type.getWaxed().orElseThrow(() -> new AssertionError(type + " can't be waxed"));
             assertEquals(Optional.of(type), waxed.getUnwaxed(), waxed + " unwaxes to the wrong spike");
             assertEquals(age, waxed.getCopperAge(), waxed + " has the wrong age");
             assertTrue(waxed.getNextAge().isEmpty() && waxed.getWaxed().isEmpty(), waxed + " should neither age nor take more wax");
+            assertTrue(waxed.getFirstAge().isEmpty() && waxed.getPreviousAge().isEmpty(), waxed + " should not change when lightning strikes it");
 
             JsonObject recipe = readJson(RECIPES.resolve(waxed.getName() + "_from_honeycomb.json")).getAsJsonObject();
             Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream().map(ingredient -> ingredient.getAsJsonObject().get("item").getAsString()).collect(Collectors.toSet());
@@ -211,6 +213,18 @@ class SpikeDataTest {
             JsonObject json = readJson(MAIN.resolve("data/minecraft/tags/damage_type/" + tag + ".json")).getAsJsonObject();
             Set<String> values = json.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
             assertTrue(values.contains("simple_spikes:simple_spike_fall"), "simple_spikes:simple_spike_fall is not in minecraft:" + tag);
+        }
+    }
+
+    // A mixin that isn't in the list does nothing, and one that is gone crashes the game.
+    @Test
+    void everyMixinIsListed() throws IOException {
+        Set<String> listed = readJson(MAIN.resolve("simple_spikes.mixins.json")).getAsJsonObject().getAsJsonArray("mixins").asList().stream()
+                .map(JsonElement::getAsString)
+                .collect(Collectors.toSet());
+        try (Stream<Path> files = Files.list(Path.of("src/main/java/tech/jarno/simple_spikes/mixin"))) {
+            Set<String> mixins = files.map(path -> path.getFileName().toString().replace(".java", "")).collect(Collectors.toSet());
+            assertEquals(mixins, listed, "simple_spikes.mixins.json doesn't match the mixin classes");
         }
     }
 
