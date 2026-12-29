@@ -175,6 +175,10 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
 
         SpikeMaterial material = type.getMaterial();
         float damage = getDamage(state);
+        if (damage <= 0) {
+            // A hit for nothing still flashes the mob red and plays the hurt sound.
+            return;
+        }
         if (material.neverKills()) {
             // Stop at half a heart. Armor shrinks the last hits, so stop once the mob is within 0.1 of it:
             // a hit that does next to nothing still flashes the mob red and plays the hurt sound.
@@ -251,6 +255,20 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
         }
         changeInto(spike.type.getWaxed().get(), level, pos, state, player, LevelEvent.PARTICLES_WAX_ON, SoundEvents.HONEYCOMB_WAX_ON);
         return true;
+    }
+
+    /** What lightning turns this block into when it strikes it: a new copper spike if it is an unwaxed one, or else itself. */
+    public static BlockState getStruckState(BlockState state) {
+        return state.getBlock() instanceof SpikeBlock spike
+                ? spike.type.getFirstAge().map(first -> ModBlocks.get(first).asBlock().withPropertiesOf(state)).orElse(state)
+                : state;
+    }
+
+    /** What lightning turns this block into when it strikes nearby: an unwaxed copper spike loses one age, others stay. */
+    public static BlockState getStruckNearbyState(BlockState state) {
+        return state.getBlock() instanceof SpikeBlock spike
+                ? spike.type.getPreviousAge().map(previous -> ModBlocks.get(previous).asBlock().withPropertiesOf(state)).orElse(state)
+                : state;
     }
 
     // Swaps this spike for another, facing the same way, with the particles and sound vanilla copper makes.
