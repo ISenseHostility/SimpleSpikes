@@ -43,7 +43,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
 - **🕳️ Spike pits:** landing on spikes deals double fall damage, like pointed dripstone.
 - **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them. MineColonies citizens count as villagers.
-- **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, and tooltips show the damage.
+- **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, a datapack can keep any mob safe, and tooltips show the damage.
 - **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
 - **🌐 Multi-loader:** one codebase for Fabric, Forge and NeoForge, built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
@@ -54,7 +54,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 
 | | Spike | Damage | What makes it special |
 | :-: | --- | :-: | --- |
-| <img src="branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types and bamboo (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson and Warped), so it matches any build. |
+| <img src="branding/items/oak.png" alt="" width="32" height="32"> | **Wooden** | ½ ❤️ | A light jab. Comes in all 11 wood types and bamboo (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Crimson and Warped), so it matches any build. All but Crimson and Warped also burn as furnace fuel, as long as a plank. |
 | <img src="branding/items/stone.png" alt="" width="32" height="32"> | **Stone** | 1 ❤️ | Twice the bite of wood. Comes in Stone, Cobblestone, Deepslate and Blackstone. |
 | <img src="branding/items/copper.png" alt="" width="32" height="32"> | **Copper** | 1½ ❤️ | **Ages.** Weathers like a copper block, to exposed, weathered and oxidized, and each stage hits softer: 1¼, 1 and ¾ ❤️. A honeycomb waxes it to stop the aging; an axe scrapes off the wax or one stage, and lightning cleans it too. |
 | <img src="branding/items/iron.png" alt="" width="32" height="32"> | **Iron** | 1½ ❤️ | The classic, and the base for Diamond Spikes. |
@@ -100,6 +100,16 @@ The config is in `config/simple_spikes-common.toml`. NeoForge also has a config 
 | `hurtPets` | `true` | Whether spikes hurt tamed animals. |
 | `hurtVillagers` | `true` | Whether spikes hurt villagers, wandering traders and villager-like mobs from other mods, such as MineColonies citizens. |
 | `petsAndVillagersAvoidSpikes` | `true` | Whether pets and villagers walk around spikes. Other mobs aren't affected. MineColonies citizens always walk around them. |
+
+To keep spikes from hurting a certain mob, from Minecraft or another mod, add it to the `simple_spikes:immune_to_spikes` entity tag with a datapack. The tag is empty by default. This file, for example, keeps iron golems safe:
+
+`data/simple_spikes/tags/entity_type/immune_to_spikes.json`
+
+```json
+{
+  "values": ["minecraft:iron_golem"]
+}
+```
 
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">

@@ -2,6 +2,14 @@
 
 ---
 
+## 21.1.9
+
+- 🔥 **Wooden spikes are now furnace fuel:** a spike burns as long as a plank, enough for 1½ items. Like their planks, Crimson and Warped Spikes don't burn.
+- 🛡️ **Choose mobs that spikes never hurt:** datapacks and modpacks can add any mob, from Minecraft or another mod, to the new `simple_spikes:immune_to_spikes` entity tag. Use it to let iron golems guard a base full of spikes, for example. The tag is empty by default, so spikes hurt the same mobs as before.
+- 🐛 **Fixed spike pits hurting riders that spikes shouldn't hurt:** with `hurtPlayers`, `hurtPets` or `hurtVillagers` set to `false`, whoever landed on spikes while riding a horse or another mob still took the double fall damage. Now they take the damage of a normal fall. With the default settings nothing changes.
+
+---
+
 ## 21.1.8
 
 - 🏘️ **Fixed MineColonies citizens being treated like any other mob:** they walked straight onto spikes, and no setting kept them from getting hurt. Now they count as villagers, and so do visitors, mercenaries and villager-like mobs from other mods. `hurtVillagers` set to `false` keeps them all safe.
