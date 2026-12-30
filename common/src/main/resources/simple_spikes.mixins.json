@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "simple_spikes.refmap.json",
   "mixins": [
+    "AbstractHorseMixin",
+    "EntityMixin",
     "HoneycombItemMixin",
     "ItemStackMixin",
     "LightningBoltMixin",

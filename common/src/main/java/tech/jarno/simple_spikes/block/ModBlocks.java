@@ -1,5 +1,6 @@
 package tech.jarno.simple_spikes.block;
 
+import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.DeferredObject;
 import net.blay09.mods.balm.api.block.BalmBlocks;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +13,8 @@ public class ModBlocks {
     // Same odds as vanilla planks.
     private static final int WOOD_IGNITE_ODDS = 5;
     private static final int WOOD_BURN_ODDS = 20;
+    // In ticks, as long as a plank: crafting makes 1 spike out of 1 plank.
+    private static final int WOOD_FUEL_TIME = 300;
 
     private static final Map<SpikeType, DeferredObject<Block>> SPIKES = new EnumMap<>(SpikeType.class);
 
@@ -36,11 +39,13 @@ public class ModBlocks {
         return SPIKES.get(type).get();
     }
 
-    // Each loader passes in its own way to make a block burn. Call it once the blocks are registered.
+    // Makes wooden spikes burn, in fires and as furnace fuel. Each loader passes in its own way to make a block burn. Call
+    // it once the blocks and items are registered.
     public static void registerFlammability(FlammabilityRegistrar registrar) {
         for (SpikeType type : SpikeType.values()) {
             if (type.isFlammable()) {
                 registrar.setFlammable(get(type), WOOD_IGNITE_ODDS, WOOD_BURN_ODDS);
+                Balm.getHooks().setBurnTime(get(type).asItem(), WOOD_FUEL_TIME);
             }
         }
     }

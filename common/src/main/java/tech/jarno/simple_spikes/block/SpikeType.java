@@ -168,7 +168,7 @@ public enum SpikeType {
         return material == SpikeMaterial.STONE || material == SpikeMaterial.PRISMARINE;
     }
 
-    /** Whether fire spreads to this spike and burns it away, like the planks it is made of. */
+    /** Whether fire spreads to this spike and burns it away, and furnaces take it as fuel, like the planks it is made of. */
     public boolean isFlammable() {
         // Like their planks, nether wood spikes don't burn.
         return material == SpikeMaterial.WOOD && this != CRIMSON && this != WARPED;

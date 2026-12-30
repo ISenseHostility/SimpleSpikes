@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import tech.jarno.simple_spikes.block.SpikeMaterial;
 import tech.jarno.simple_spikes.block.SpikeType;
@@ -43,6 +44,18 @@ public class SpikeTagProviders {
         @Override
         protected void addTags(HolderLookup.Provider registries) {
             copy(ModTags.SPIKES, ModTags.SPIKE_ITEMS);
+        }
+    }
+
+    public static class EntityTypes extends FabricTagProvider<EntityType<?>> {
+        public EntityTypes(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, Registries.ENTITY_TYPE, registries);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.Provider registries) {
+            // Empty, so spikes hurt every mob unless a datapack adds some.
+            tag(ModTags.IMMUNE_TO_SPIKES);
         }
     }
 }
