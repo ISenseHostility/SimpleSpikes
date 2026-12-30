@@ -4,6 +4,7 @@
   "package": "tech.jarno.simple_spikes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityMixin",
     "HoneycombItemMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
