@@ -5,6 +5,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tech.jarno.simple_spikes.SimpleSpikes;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 
@@ -160,6 +161,10 @@ public enum SpikeType {
     }
 
     public Item.Properties createItemProperties(Item.Properties properties) {
+        if (isFlammable()) {
+            // Crafting makes 1 spike out of 1 plank, so it burns as long as one.
+            properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+        }
         return material.isFireResistant() ? properties.fireResistant() : properties;
     }
 
@@ -168,7 +173,7 @@ public enum SpikeType {
         return material == SpikeMaterial.STONE || material == SpikeMaterial.PRISMARINE;
     }
 
-    /** Whether fire spreads to this spike and burns it away, like the planks it is made of. */
+    /** Whether fire spreads to this spike and burns it away, and furnaces take it as fuel, like the planks it is made of. */
     public boolean isFlammable() {
         // Like their planks, nether wood spikes don't burn.
         return material == SpikeMaterial.WOOD && this != CRIMSON && this != WARPED;
