@@ -7,9 +7,10 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+import tech.jarno.simple_spikes.tag.ModTags;
 
 /**
- * Who spikes hurt, as the config sets it.
+ * Who spikes hurt, as the config and the {@link ModTags#IMMUNE_TO_SPIKES} tag set it.
  */
 public final class SpikeTargets {
 
@@ -18,6 +19,9 @@ public final class SpikeTargets {
 
     /** Whether spikes hurt this entity at all, sneaking aside. */
     public static boolean canHurt(Entity entity) {
+        if (entity.is(ModTags.IMMUNE_TO_SPIKES)) {
+            return false;
+        }
         SimpleSpikesConfig.Targets targets = SimpleSpikesConfig.get().targets;
         if (entity instanceof Player) {
             return targets.hurtPlayers;
