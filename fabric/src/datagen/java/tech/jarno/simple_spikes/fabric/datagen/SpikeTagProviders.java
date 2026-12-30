@@ -31,6 +31,7 @@ public class SpikeTagProviders {
                     builder(toolTier).add(block);
                 }
             }
+            builder(ModTags.MINECOLONIES_DANGEROUS_BLOCKS).addTag(ModTags.SPIKES);
         }
     }
 

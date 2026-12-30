@@ -4,7 +4,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.Npc;
 import net.minecraft.world.entity.player.Player;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
 
@@ -51,8 +51,11 @@ public final class SpikeTargets {
                 || entity instanceof AbstractHorse horse && horse.isTamed();
     }
 
-    /** A villager or a wandering trader. */
+    /**
+     * A villager, a wandering trader, or a villager-like mob from another mod, such as a MineColonies citizen or visitor.
+     * They all share Minecraft's {@link Npc} interface. Hostile ones don't count.
+     */
     public static boolean isVillager(Entity entity) {
-        return entity instanceof AbstractVillager;
+        return entity instanceof Npc && !(entity instanceof Enemy);
     }
 }
