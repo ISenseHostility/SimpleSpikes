@@ -17,6 +17,7 @@ public class SimpleSpikesDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(SpikeRecipeProvider::new);
         SpikeTagProviders.Blocks blockTags = pack.addProvider(SpikeTagProviders.Blocks::new);
         pack.addProvider((output, registries) -> new SpikeTagProviders.Items(output, registries, blockTags));
+        pack.addProvider(SpikeTagProviders.EntityTypes::new);
         pack.addProvider(SpikeLanguageProvider::new);
     }
 }
