@@ -47,6 +47,7 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
         // Tag names, as recipe viewers show them. Later Fabric versions write these keys from the tag itself.
         translations.add("tag.block." + ModTags.SPIKES.location().toLanguageKey(), "Spikes");
         translations.add("tag.item." + ModTags.SPIKE_ITEMS.location().toLanguageKey(), "Spikes");
+        translations.add("tag.entity_type." + ModTags.IMMUNE_TO_SPIKES.location().toLanguageKey(), "Immune to Spikes");
 
         // %1$s is the victim. The ".player" messages are used when someone else hurt the victim shortly before.
         translations.add("death.attack.simple_spike", "%1$s found out spikes are sharp");

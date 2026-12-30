@@ -84,6 +84,7 @@
   "death.attack.simple_spike_slime.player": "%1$s got bounced by %2$s",
   "itemGroup.simple_spikes.simple_spikes": "Simple Spikes",
   "tag.block.simple_spikes.spikes": "Spikes",
+  "tag.entity_type.simple_spikes.immune_to_spikes": "Immune to Spikes",
   "tag.item.simple_spikes.spikes": "Spikes",
   "tooltip.simple_spikes.blast_proof": "Blast-proof",
   "tooltip.simple_spikes.bouncy": "Bouncy",

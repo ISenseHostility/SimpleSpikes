@@ -7,6 +7,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -196,6 +197,25 @@ class SpikeDataTest {
         assertFalse(tag.has("replace") && tag.get("replace").getAsBoolean(), "The tag should add to what MineColonies and datapacks put in it");
         Set<String> values = tag.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
         assertEquals(Set.of("#simple_spikes:spikes"), values, "minecolonies:dangerousblocks should have every spike. Run the data generators.");
+    }
+
+    // Datapacks fill this tag. It has to ship, so they can find it, and it has to be empty, so spikes hurt every mob by default.
+    @Test
+    void noMobIsImmuneByDefault() throws IOException {
+        TagKey<EntityType<?>> tag = ModTags.IMMUNE_TO_SPIKES;
+        Path path = GENERATED.resolve("data/" + tag.location().getNamespace() + "/tags/entity_types/" + tag.location().getPath() + ".json");
+        assertTrue(Files.isRegularFile(path), "Missing tag " + path + ". Run the data generators.");
+        JsonObject json = readJson(path).getAsJsonObject();
+        assertFalse(json.has("replace") && json.get("replace").getAsBoolean(), "The tag should add to what datapacks put in it");
+        assertTrue(json.getAsJsonArray("values").isEmpty(), "Spikes should hurt every mob by default");
+    }
+
+    // Overworld wooden spikes burn in fires and furnaces, like the planks they are made of. Nothing else does.
+    @Test
+    void onlyOverworldWoodBurns() {
+        Set<SpikeType> burning = Arrays.stream(SpikeType.values()).filter(SpikeType::isFlammable).collect(Collectors.toSet());
+        assertEquals(Set.of(SpikeType.OAK, SpikeType.SPRUCE, SpikeType.BIRCH, SpikeType.JUNGLE, SpikeType.ACACIA, SpikeType.DARK_OAK,
+                SpikeType.MANGROVE, SpikeType.CHERRY, SpikeType.BAMBOO), burning);
     }
 
     // A spike can point any of the six ways, so its block state needs a model for each.
