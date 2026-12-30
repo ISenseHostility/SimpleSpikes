@@ -42,7 +42,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
 - **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
 - **🕳️ Spike pits:** landing on spikes deals double fall damage, like pointed dripstone.
-- **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them.
+- **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them. MineColonies citizens count as villagers.
 - **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, and tooltips show the damage.
 - **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
 - **🌐 Multi-loader:** one codebase for Fabric, Forge and NeoForge, built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
@@ -98,8 +98,8 @@ The config is in `config/simple_spikes-common.toml`. NeoForge also has a config 
 | `hurtPlayers` | `true` | Whether spikes hurt players. |
 | `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |
 | `hurtPets` | `true` | Whether spikes hurt tamed animals. |
-| `hurtVillagers` | `true` | Whether spikes hurt villagers and wandering traders. |
-| `petsAndVillagersAvoidSpikes` | `true` | Whether pets and villagers walk around spikes. Other mobs aren't affected. |
+| `hurtVillagers` | `true` | Whether spikes hurt villagers, wandering traders and villager-like mobs from other mods, such as MineColonies citizens. |
+| `petsAndVillagersAvoidSpikes` | `true` | Whether pets and villagers walk around spikes. Other mobs aren't affected. MineColonies citizens always walk around them. |
 
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
