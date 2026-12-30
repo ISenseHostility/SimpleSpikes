@@ -24,7 +24,7 @@
 <li><strong>🌾 Farm-friendly gold and diamond:</strong> they never deal the killing blow, so mobs are left on ½ heart for you to finish off, with the XP and player-only drops.</li>
 <li><strong>🧱 Floors, walls and ceilings:</strong> spikes point away from whatever you place them on, and can be waterlogged.</li>
 <li><strong>🕳️ Spike pits:</strong> landing on spikes deals double fall damage, like pointed dripstone.</li>
-<li><strong>🐕 Safe for pets and villagers:</strong> they walk around spikes instead of over them. Hostile mobs still walk right onto them.</li>
+<li><strong>🐕 Safe for pets and villagers:</strong> they walk around spikes instead of over them. Hostile mobs still walk right onto them. MineColonies citizens count as villagers.</li>
 <li><strong>🛡️ Armor-piercing netherite:</strong> the strongest spike ignores armor completely.</li>
 <li><strong>🟢 Bouncy slime spikes:</strong> they work like a slime block, bouncing back whatever lands on them.</li>
 <li><strong>🟠 Copper spikes that age:</strong> they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb to keep them as they are, or scrape them back with an axe.</li>
@@ -102,6 +102,8 @@
 <p><strong>Do spikes hurt players too?</strong><br />Yes, by default. Anything alive that walks onto a spike takes damage, players included. A server can turn that off in the config, or let sneaking protect you, as it does on magma blocks.</p>
 
 <p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working. The config can also keep spikes from hurting pets and villagers at all.</p>
+
+<p><strong>Does it work with MineColonies?</strong><br />Yes, in the newest builds. Citizens, visitors and mercenaries walk around spikes, while raiders walk straight onto them, so you can defend a colony with spikes. Set <code>hurtVillagers</code> to <code>false</code> in the config and spikes never hurt your citizens at all.</p>
 
 <p><strong>Where is the config?</strong><br />It's in <code>config/simple_spikes-common.toml</code>, or <code>config/simple_spikes-local.toml</code> with NeoForge on 26.x. NeoForge also has a config screen in the mod list, and Fabric has one with Mod Menu installed (on 1.20.1 and 1.21.1 it also needs Cloth Config). On a server, the server's settings apply to everyone.</p>
 

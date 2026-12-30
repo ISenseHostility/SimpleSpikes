@@ -2,6 +2,13 @@
 
 ---
 
+## 21.1.8
+
+- 🏘️ **Fixed MineColonies citizens being treated like any other mob:** they walked straight onto spikes, and no setting kept them from getting hurt. Now they count as villagers, and so do visitors, mercenaries and villager-like mobs from other mods. `hurtVillagers` set to `false` keeps them all safe.
+- 🏘️ **MineColonies citizens, visitors and mercenaries now walk around spikes,** through MineColonies' own `minecolonies:dangerousblocks` tag. That tag can't see the config, so they do this even if `petsAndVillagersAvoidSpikes` is off or spikes can't hurt them. Raiders still walk straight onto spikes. **This changes colonies where the only way somewhere leads over spikes:** citizens no longer take it.
+
+---
+
 ## 21.1.7
 
 - ⚡ **Fixed lightning not cleaning copper spikes:** it only made the particles. Now it cleans them the way it cleans copper blocks: the spike it strikes becomes like new, and some of the copper around it goes back one stage. **This changes farms where lightning strikes aged copper spikes:** the cleaned ones hit harder again. Waxed spikes stay as they are.
