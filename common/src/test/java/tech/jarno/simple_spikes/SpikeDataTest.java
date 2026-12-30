@@ -189,6 +189,15 @@ class SpikeDataTest {
         }
     }
 
+    // MineColonies citizens have their own pathfinding, which only walks around the blocks in MineColonies' own tag.
+    @Test
+    void mineColoniesCitizensWalkAroundSpikes() throws IOException {
+        JsonObject tag = readJson(GENERATED.resolve("data/minecolonies/tags/blocks/dangerousblocks.json")).getAsJsonObject();
+        assertFalse(tag.has("replace") && tag.get("replace").getAsBoolean(), "The tag should add to what MineColonies and datapacks put in it");
+        Set<String> values = tag.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
+        assertEquals(Set.of("#simple_spikes:spikes"), values, "minecolonies:dangerousblocks should have every spike. Run the data generators.");
+    }
+
     // A spike can point any of the six ways, so its block state needs a model for each.
     @ParameterizedTest
     @EnumSource(SpikeType.class)

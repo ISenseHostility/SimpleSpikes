@@ -119,13 +119,13 @@ public class SimpleSpikesConfig {
         public boolean hurtPets = true;
 
         @Synced
-        @Comment("Whether spikes hurt villagers and wandering traders.")
+        @Comment("Whether spikes hurt villagers, wandering traders and villager-like mobs from other mods, such as MineColonies citizens.")
         public boolean hurtVillagers = true;
     }
 
     public static class Pathfinding {
         @Synced
-        @Comment("Whether pets and villagers walk around spikes instead of over them. Only applies to the ones spikes can hurt. Other mobs, hostile mobs included, are not affected.")
+        @Comment("Whether pets and villagers walk around spikes instead of over them. Only applies to the ones spikes can hurt. Other mobs, hostile mobs included, are not affected. MineColonies citizens walk around spikes whatever this is set to.")
         public boolean petsAndVillagersAvoidSpikes = true;
     }
 }
