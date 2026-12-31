@@ -157,9 +157,11 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     // Whether landing on this spike adds to the fall damage. Gold and diamond spikes never kill, so they add nothing.
+    // Neither do spikes the config sets to no damage.
     private boolean isSpikePit(BlockState state, Entity entity) {
         return state.getValue(FACING) == Direction.UP
                 && !type.getMaterial().neverKills()
+                && getDamage(state) > 0
                 && entity instanceof LivingEntity victim
                 && SpikeTargets.shouldHurt(victim);
     }
