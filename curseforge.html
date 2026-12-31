@@ -31,7 +31,7 @@
 <li><strong>💥 Blast-proof obsidian:</strong> creepers can't blow up an obsidian or netherite spike trap.</li>
 <li><strong>🌊 Prismarine for water farms:</strong> it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.</li>
 <li><strong>💀 Their own death messages:</strong> <em>"Steve found out spikes are sharp"</em>, <em>"…was pierced by a spike"</em> or <em>"…didn't bounce high enough"</em>.</li>
-<li><strong>⚙️ Configurable:</strong> set the damage of each material, and whether spikes hurt players, pets and villagers. A datapack can keep any other mob safe.</li>
+<li><strong>⚙️ Configurable:</strong> set the damage of each material, and whether spikes hurt players, pets and villagers. A datapack can keep any other mob safe, or make it walk around spikes.</li>
 <li><strong>🧱 Vanilla recipes:</strong> no new ores or machines, and spikes have their own creative tab.</li>
 <li><strong>🌐 Multi-loader:</strong> available for Fabric, Forge and NeoForge, powered by Balm.</li>
 </ul>
@@ -102,9 +102,9 @@
 
 <p><strong>Do spikes hurt players too?</strong><br />Yes, by default. Anything alive that walks onto a spike takes damage, players included. A server can turn that off in the config, or let sneaking protect you, as it does on magma blocks.</p>
 
-<p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working. The config can also keep spikes from hurting pets and villagers at all.</p>
+<p><strong>Will my pets walk onto spikes?</strong><br />No. Pets and villagers walk around spikes, the way they avoid cactus and sweet berry bushes. Other mobs, hostile ones included, walk onto them as before, so mob farms keep working, but a datapack can make any mob walk around spikes too. The config can also keep spikes from hurting pets and villagers at all.</p>
 
-<p><strong>Can I keep my iron golems safe?</strong><br />Yes, with a datapack. Add <code>minecraft:iron_golem</code>, or any other mob, to the <code>simple_spikes:immune_to_spikes</code> entity tag, and spikes never hurt it.</p>
+<p><strong>Can I keep my iron golems safe?</strong><br />Yes, with a datapack. Add <code>minecraft:iron_golem</code>, or any other mob, to the <code>simple_spikes:immune_to_spikes</code> entity tag, and spikes never hurt it. To make a mob walk around spikes instead, as pets and villagers do, add it to the <code>simple_spikes:avoids_spikes</code> entity tag.</p>
 
 <p><strong>Does it work with MineColonies?</strong><br />Yes, in the newest builds. Citizens, visitors and mercenaries walk around spikes, while raiders walk straight onto them, so you can defend a colony with spikes. Set <code>hurtVillagers</code> to <code>false</code> in the config and spikes never hurt your citizens at all.</p>
 
