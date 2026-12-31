@@ -2,6 +2,13 @@
 
 ---
 
+## 26.4.0.7
+
+- 🚧 **Choose mobs that walk around spikes:** datapacks and modpacks can add any mob, from Minecraft or another mod, to the new `simple_spikes:avoids_spikes` entity tag. Those mobs then walk around spikes the way pets and villagers do, even if `petsAndVillagersAvoidSpikes` is off. Use it to keep your iron golems off the spikes they guard, for example, with a gap of at least 3 blocks to walk through. It does nothing for slimes, which hop without looking. The tag is empty by default, so mobs and mob farms work as before.
+- 🐛 **Fixed spikes set to 0 damage still doubling fall damage:** landing on them hurt as much as landing in a spike pit. Now it hurts as much as landing on any other block. With the default settings nothing changes.
+
+---
+
 ## 26.4.0.6
 
 - 🔥 **Wooden spikes are now furnace fuel:** a spike burns as long as a plank, enough for 1½ items. Like their planks, Crimson and Warped Spikes don't burn.
