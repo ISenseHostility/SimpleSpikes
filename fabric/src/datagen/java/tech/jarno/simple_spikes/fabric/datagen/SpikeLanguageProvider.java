@@ -48,6 +48,7 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
         translations.add("tag.block." + ModTags.SPIKES.location().toLanguageKey(), "Spikes");
         translations.add("tag.item." + ModTags.SPIKE_ITEMS.location().toLanguageKey(), "Spikes");
         translations.add("tag.entity_type." + ModTags.IMMUNE_TO_SPIKES.location().toLanguageKey(), "Immune to Spikes");
+        translations.add("tag.entity_type." + ModTags.AVOIDS_SPIKES.location().toLanguageKey(), "Avoids Spikes");
 
         // %1$s is the victim. The ".player" messages are used when someone else hurt the victim shortly before.
         translations.add("death.attack.simple_spike", "%1$s found out spikes are sharp");
