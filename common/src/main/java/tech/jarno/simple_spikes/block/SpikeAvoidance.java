@@ -6,9 +6,11 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+import tech.jarno.simple_spikes.tag.ModTags;
 
 /**
- * Makes pets and villagers walk around spikes, if the config says so. To them a spike is like a sweet berry bush:
+ * Makes pets and villagers walk around spikes, if the config says so, and the mobs in the
+ * {@link ModTags#AVOIDS_SPIKES} tag. To them a spike is like a sweet berry bush:
  * {@link PathType#DAMAGE_OTHER} on it, so they never path onto it, and {@link PathType#DANGER_OTHER} beside it,
  * so they keep clear of it when there's room.
  *
@@ -22,12 +24,16 @@ public final class SpikeAvoidance {
 
     /** Whether this mob paths around spikes. The mob is null when no path is being worked out. */
     public static boolean avoidsSpikes(Mob mob) {
+        if (mob == null) {
+            return false;
+        }
         // The type checks go first: they are cheap, and this runs for every block a mob's pathfinding looks at.
-        if (mob == null || !SpikeTargets.isPet(mob) && !SpikeTargets.isVillager(mob)) {
+        boolean petOrVillager = SpikeTargets.isPet(mob) || SpikeTargets.isVillager(mob);
+        if (!(petOrVillager && SimpleSpikesConfig.get().pathfinding.petsAndVillagersAvoidSpikes) && !mob.getType().is(ModTags.AVOIDS_SPIKES)) {
             return false;
         }
         // Spikes that can't hurt a mob are nothing to walk around.
-        return SimpleSpikesConfig.get().pathfinding.petsAndVillagersAvoidSpikes && SpikeTargets.canHurt(mob);
+        return SpikeTargets.canHurt(mob);
     }
 
     /**

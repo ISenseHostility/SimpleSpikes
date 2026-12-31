@@ -128,6 +128,7 @@
   "simple_spikes.configuration.targets.tooltip": "Who spikes hurt.",
   "simple_spikes.configuration.title": "Simple Spikes",
   "tag.block.simple_spikes.spikes": "Spikes",
+  "tag.entity_type.simple_spikes.avoids_spikes": "Avoids Spikes",
   "tag.entity_type.simple_spikes.immune_to_spikes": "Immune to Spikes",
   "tag.item.simple_spikes.spikes": "Spikes",
   "tooltip.simple_spikes.blast_proof": "Blast-proof",

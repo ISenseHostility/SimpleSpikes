@@ -54,8 +54,9 @@ public class SpikeTagProviders {
 
         @Override
         protected void addTags(HolderLookup.Provider registries) {
-            // Empty, so spikes hurt every mob unless a datapack adds some.
+            // Empty, so spikes hurt every mob, and only pets and villagers walk around them, unless a datapack adds some.
             tag(ModTags.IMMUNE_TO_SPIKES);
+            tag(ModTags.AVOIDS_SPIKES);
         }
     }
 }
