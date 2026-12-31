@@ -43,7 +43,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
 - **🕳️ Spike pits:** landing on spikes deals double fall damage, like pointed dripstone.
 - **🐕 Safe for pets and villagers:** they walk around spikes, while hostile mobs walk straight onto them. MineColonies citizens count as villagers.
-- **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, a datapack can keep any mob safe, and tooltips show the damage.
+- **⚙️ Configurable:** servers set the damage of each material and who spikes hurt, a datapack can keep any mob safe or make it walk around spikes, and tooltips show the damage.
 - **🧱 Vanilla recipes:** no new ores or machines, and spikes have their own creative tab.
 - **🌐 Multi-loader:** one codebase for Fabric, Forge and NeoForge, built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
@@ -94,7 +94,7 @@ The config is in `config/simple_spikes-common.toml`. NeoForge also has a config 
 | --- | :-: | --- |
 | `damage` | as above | Damage per hit for each material. 2 is one heart. Copper sets the damage of new copper spikes. |
 | `damage.copperWeakensWithAge` | `true` | Whether copper spikes hit softer as they age: five sixths of the copper damage when exposed, two thirds when weathered and half when oxidized. |
-| `fallDamageMultiplier` | `2` | How many times the normal fall damage a fall onto spikes deals. 1 turns spike pits off. Gold and diamond spikes never add any. |
+| `fallDamageMultiplier` | `2` | How many times the normal fall damage a fall onto spikes deals. 1 turns spike pits off. Gold and diamond spikes never add any, and neither do spikes set to 0 damage. |
 | `hurtPlayers` | `true` | Whether spikes hurt players. |
 | `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |
 | `hurtPets` | `true` | Whether spikes hurt tamed animals. |
@@ -110,6 +110,8 @@ To keep spikes from hurting a certain mob, from Minecraft or another mod, add it
   "values": ["minecraft:iron_golem"]
 }
 ```
+
+To make a certain mob walk around spikes, as pets and villagers do, add it to the `simple_spikes:avoids_spikes` entity tag in the same way. That tag is empty by default too, and works whatever `petsAndVillagersAvoidSpikes` is set to. Mobs that spikes can't hurt don't walk around them, and slimes hop onto spikes whatever the tag says. Leave wide mobs such as iron golems a gap of at least 3 blocks: in a narrower one they can catch a corner.
 
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
