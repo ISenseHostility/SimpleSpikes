@@ -14,4 +14,9 @@ public class ModTags {
     public static final TagKey<Item> SPIKE_ITEMS = TagKey.create(Registries.ITEM, SimpleSpikes.id("spikes"));
     /** Mobs spikes never hurt. Empty by default: it is there for datapacks, modpacks and other mods to fill. */
     public static final TagKey<EntityType<?>> IMMUNE_TO_SPIKES = TagKey.create(Registries.ENTITY_TYPE, SimpleSpikes.id("immune_to_spikes"));
+    /**
+     * Mobs that walk around spikes, as pets and villagers do, whatever {@code petsAndVillagersAvoidSpikes} is set to. Empty
+     * by default, like {@link #IMMUNE_TO_SPIKES}.
+     */
+    public static final TagKey<EntityType<?>> AVOIDS_SPIKES = TagKey.create(Registries.ENTITY_TYPE, SimpleSpikes.id("avoids_spikes"));
 }
