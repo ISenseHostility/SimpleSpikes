@@ -181,15 +181,17 @@ class SpikeDataTest {
         }
     }
 
-    // Datapacks fill this tag. It has to ship, so they can find it, and it has to be empty, so spikes hurt every mob by default.
+    // Datapacks fill these tags. They have to ship, so datapacks can find them, and they have to be empty, so by default spikes
+    // hurt every mob, and only pets and villagers walk around them.
     @Test
-    void noMobIsImmuneByDefault() throws IOException {
-        TagKey<EntityType<?>> tag = ModTags.IMMUNE_TO_SPIKES;
-        Path path = GENERATED.resolve("data/" + tag.location().getNamespace() + "/tags/entity_type/" + tag.location().getPath() + ".json");
-        assertTrue(Files.isRegularFile(path), "Missing tag " + path + ". Run the data generators.");
-        JsonObject json = readJson(path).getAsJsonObject();
-        assertFalse(json.has("replace") && json.get("replace").getAsBoolean(), "The tag should add to what datapacks put in it");
-        assertTrue(json.getAsJsonArray("values").isEmpty(), "Spikes should hurt every mob by default");
+    void entityTagsAreEmptyByDefault() throws IOException {
+        for (TagKey<EntityType<?>> tag : List.of(ModTags.IMMUNE_TO_SPIKES, ModTags.AVOIDS_SPIKES)) {
+            Path path = GENERATED.resolve("data/" + tag.location().getNamespace() + "/tags/entity_type/" + tag.location().getPath() + ".json");
+            assertTrue(Files.isRegularFile(path), "Missing tag " + path + ". Run the data generators.");
+            JsonObject json = readJson(path).getAsJsonObject();
+            assertFalse(json.has("replace") && json.get("replace").getAsBoolean(), "The tag should add to what datapacks put in it");
+            assertTrue(json.getAsJsonArray("values").isEmpty(), tag.location() + " should be empty by default");
+        }
     }
 
     // Overworld wooden spikes burn in fires and furnaces, like the planks they are made of. Nothing else does.
