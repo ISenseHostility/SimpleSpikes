@@ -8,6 +8,8 @@
     "HoneycombItemMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
+    "LivingEntityMixin",
+    "LootItemKilledByPlayerConditionMixin",
     "NodeEvaluatorMixin",
     "WalkNodeEvaluatorMixin"
   ],
