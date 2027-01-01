@@ -100,6 +100,10 @@ public class SimpleSpikesConfig {
         @Range(min = "1", max = "100")
         public float fallDamageMultiplier = 2.0F;
 
+        @Synced
+        @Comment("Whether mobs killed by spikes, or by landing on them, drop XP, their player-only loot and sometimes the equipment they wear, as if a player killed them. Gold and diamond spikes still never kill.")
+        public boolean killsCountAsPlayerKills = false;
+
         public float of(SpikeMaterial material) {
             return switch (material) {
                 case WOOD -> wood;
