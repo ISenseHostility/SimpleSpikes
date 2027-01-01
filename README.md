@@ -37,7 +37,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 - **🛡️ Armor-piercing netherite:** the strongest spike ignores armor completely.
 - **🟢 Bouncy slime spikes:** they work like a slime block, bouncing back whatever lands on them.
 - **🟠 Copper spikes that age:** they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe. Lightning cleans them too.
-- **💥 Blast-proof obsidian:** creepers can't blow up an obsidian or netherite spike trap.
+- **💥 Blast-proof obsidian:** creepers can't blow up an obsidian or netherite spike trap, and the Ender Dragon can't break obsidian spikes.
 - **🌊 Prismarine for water farms:** it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.
 - **💀 Their own death messages:** *"Steve found out spikes are sharp"*, *"…was pierced by a spike"* or *"…didn't bounce high enough"*.
 - **🧱 Floors, walls and ceilings:** spikes point away from whatever you place them on, and can be waterlogged.
@@ -61,7 +61,7 @@ Use them to finish off a mob farm, guard the front door, or turn a hallway into 
 | <img src="branding/items/gold.png" alt="" width="32" height="32"> | **Gold** | 1½ ❤️ | **Never kills.** Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops. |
 | <img src="branding/items/amethyst.png" alt="" width="32" height="32"> | **Amethyst** | 1½ ❤️ | **Glows.** Chimes with every hit and gives off a soft light, like an amethyst cluster. |
 | <img src="branding/items/prismarine.png" alt="" width="32" height="32"> | **Prismarine** | 1 ❤️ | **Double damage when waterlogged:** 2 ❤️ underwater, for drowned and guardian farms. |
-| <img src="branding/items/obsidian.png" alt="" width="32" height="32"> | **Obsidian** | 1½ ❤️ | **Blast-proof.** Creepers and TNT can't break it. |
+| <img src="branding/items/obsidian.png" alt="" width="32" height="32"> | **Obsidian** | 1½ ❤️ | **Blast-proof.** Creepers, TNT and the Ender Dragon can't break it. |
 | <img src="branding/items/diamond.png" alt="" width="32" height="32"> | **Diamond** | 3 ❤️ | **Never kills** either, but gets mobs down to ½ ❤️ twice as fast. |
 | <img src="branding/items/netherite.png" alt="" width="32" height="32"> | **Netherite** | 5 ❤️ | **Ignores armor** and **blast-proof.** The strongest spike, for anything that came prepared. |
 | <img src="branding/items/slime.png" alt="" width="32" height="32"> | **Slime** | 1½ ❤️ | **Bouncy.** Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down. |
@@ -95,6 +95,7 @@ The config is in `config/simple_spikes-common.toml`. NeoForge also has a config 
 | `damage` | as above | Damage per hit for each material. 2 is one heart. Copper sets the damage of new copper spikes. |
 | `damage.copperWeakensWithAge` | `true` | Whether copper spikes hit softer as they age: five sixths of the copper damage when exposed, two thirds when weathered and half when oxidized. |
 | `fallDamageMultiplier` | `2` | How many times the normal fall damage a fall onto spikes deals. 1 turns spike pits off. Gold and diamond spikes never add any, and neither do spikes set to 0 damage. |
+| `damage.killsCountAsPlayerKills` | `false` | Whether mobs killed by spikes, or by landing on them, drop XP, player-only loot such as blaze rods and sometimes the equipment they wear, as if a player killed them. Gold and diamond spikes still never kill. |
 | `hurtPlayers` | `true` | Whether spikes hurt players. |
 | `sneakingProtects` | `false` | Whether sneaking keeps you from getting hurt, as on magma blocks. |
 | `hurtPets` | `true` | Whether spikes hurt tamed animals. |
