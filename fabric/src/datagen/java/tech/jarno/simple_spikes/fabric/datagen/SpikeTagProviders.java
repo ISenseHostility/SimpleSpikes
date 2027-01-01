@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
@@ -32,6 +33,8 @@ public class SpikeTagProviders {
                     tag(toolTier).add(block);
                 }
             }
+            // Like obsidian itself: the Ender Dragon can't fly through it and break it.
+            tag(BlockTags.DRAGON_IMMUNE).add(ResourceKey.create(Registries.BLOCK, SpikeType.OBSIDIAN.getId()));
             tag(ModTags.MINECOLONIES_DANGEROUS_BLOCKS).addTag(ModTags.SPIKES);
         }
     }
