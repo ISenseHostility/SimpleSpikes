@@ -87,6 +87,10 @@ public class SimpleSpikesConfig {
         @Comment("How many times the normal fall damage you take landing on spikes that point up. 2 doubles it, 1 adds nothing. Gold and diamond spikes never add any, and slime spikes still take fall damage away.")
         public float fallDamageMultiplier = 2.0F;
 
+        @Synced
+        @Comment("Whether mobs killed by spikes, or by landing on them, drop XP, their player-only loot and sometimes the equipment they wear, as if a player killed them. Gold and diamond spikes still never kill.")
+        public boolean killsCountAsPlayerKills = false;
+
         public float of(SpikeMaterial material) {
             return switch (material) {
                 case WOOD -> wood;

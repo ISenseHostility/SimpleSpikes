@@ -12,6 +12,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import tech.jarno.simple_spikes.block.SpikeType;
 import tech.jarno.simple_spikes.config.SimpleSpikesConfig;
+import tech.jarno.simple_spikes.damagesource.ModDamageTypes;
 import tech.jarno.simple_spikes.tag.ModTags;
 
 import java.io.IOException;
@@ -194,6 +195,17 @@ class SpikeDataTest {
         }
     }
 
+    // The Ender Dragon breaks every block it flies through except the ones in this tag, which has obsidian in it.
+    @Test
+    void dragonsCannotBreakObsidianSpikes() throws IOException {
+        Path path = GENERATED.resolve("data/minecraft/tags/block/dragon_immune.json");
+        assertTrue(Files.isRegularFile(path), "Missing tag " + path + ". Run the data generators.");
+        JsonObject tag = readJson(path).getAsJsonObject();
+        assertFalse(tag.has("replace") && tag.get("replace").getAsBoolean(), "The tag should add to Minecraft's own blocks");
+        Set<String> values = tag.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).collect(Collectors.toSet());
+        assertEquals(Set.of(SpikeType.OBSIDIAN.getId().toString()), values, "Only obsidian spikes should stop the Ender Dragon");
+    }
+
     // Overworld wooden spikes burn in fires and furnaces, like the planks they are made of. Nothing else does.
     @Test
     void onlyOverworldWoodBurns() {
@@ -225,6 +237,15 @@ class SpikeDataTest {
             assertTrue(lang.has(key), "No death message " + key + " for " + path);
             assertTrue(lang.has(key + ".player"), "No death message " + key + ".player for " + path);
         }
+    }
+
+    // Mobs killed by spikes only drop what they drop for players if a server turns that on, and then every way spikes kill counts.
+    @Test
+    void spikeKillsOnlyCountAsPlayerKillsIfTurnedOn() throws IOException {
+        assertFalse(new SimpleSpikesConfig().damage.killsCountAsPlayerKills, "Mob farms should work as before by default");
+        Set<String> listed = ModDamageTypes.ALL.stream().map(type -> type.identifier().getPath()).collect(Collectors.toSet());
+        Set<String> files = listJson(MAIN.resolve("data/simple_spikes/damage_type")).stream().map(SpikeDataTest::nameOf).collect(Collectors.toSet());
+        assertEquals(files, listed, "ModDamageTypes.ALL doesn't match the damage types");
     }
 
     // Falling onto spikes counts as a fall, like pointed dripstone's stalagmite: Feather Falling protects from it and
