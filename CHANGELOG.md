@@ -2,6 +2,14 @@
 
 ---
 
+## 26.1.2.8
+
+- ✨ **Spike kills can now drop XP and player-only loot:** turn on the new `killsCountAsPlayerKills` setting, and mobs killed by spikes, or by landing on them, drop what they drop when a player kills them: XP, loot such as blaze rods, and sometimes the equipment they wear. It's off by default, so mob farms work as before. Gold and Diamond Spikes still never kill, whatever it's set to.
+- 🐉 **Fixed the Ender Dragon breaking Obsidian Spikes:** it flew straight through them, but it can't break obsidian. Now it leaves them standing. It still breaks every other spike.
+- ⚙️ The new setting is added to your config file the first time you start the game. Your other settings are kept, but on Fabric, Balm logs this as an error and keeps a copy of the old file as `simple_spikes-common.toml.bak1`.
+
+---
+
 ## 26.1.2.7
 
 - 🚧 **Choose mobs that walk around spikes:** datapacks and modpacks can add any mob, from Minecraft or another mod, to the new `simple_spikes:avoids_spikes` entity tag. Those mobs then walk around spikes the way pets and villagers do, even if `petsAndVillagersAvoidSpikes` is off. Use it to keep your iron golems off the spikes they guard, for example, with a gap of at least 3 blocks to walk through. It does nothing for slimes, which hop without looking. The tag is empty by default, so mobs and mob farms work as before.
