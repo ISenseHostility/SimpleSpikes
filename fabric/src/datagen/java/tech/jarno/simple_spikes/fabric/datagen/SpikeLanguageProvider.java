@@ -77,6 +77,7 @@ public class SpikeLanguageProvider extends FabricLanguageProvider {
             Map.entry("damage.netherite", "Netherite"),
             Map.entry("damage.slime", "Slime"),
             Map.entry("damage.fallDamageMultiplier", "Fall damage multiplier"),
+            Map.entry("damage.killsCountAsPlayerKills", "Kills count as player kills"),
             Map.entry("targets", "Targets"),
             Map.entry("targets.hurtPlayers", "Hurt players"),
             Map.entry("targets.sneakingProtects", "Sneaking protects"),

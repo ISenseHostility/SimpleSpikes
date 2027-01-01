@@ -46,6 +46,8 @@
   "config.simple_spikes.damage.gold.tooltip": "Damage per hit from gold spikes. 2 is one heart. They never kill, whatever this is set to.",
   "config.simple_spikes.damage.iron": "Iron",
   "config.simple_spikes.damage.iron.tooltip": "Damage per hit from iron spikes. 2 is one heart.",
+  "config.simple_spikes.damage.killsCountAsPlayerKills": "Kills count as player kills",
+  "config.simple_spikes.damage.killsCountAsPlayerKills.tooltip": "Whether mobs killed by spikes, or by landing on them, drop XP, their player-only loot and sometimes the equipment they wear, as if a player killed them. Gold and diamond spikes still never kill.",
   "config.simple_spikes.damage.netherite": "Netherite",
   "config.simple_spikes.damage.netherite.tooltip": "Damage per hit from netherite spikes. 2 is one heart. Armor doesn't reduce it.",
   "config.simple_spikes.damage.obsidian": "Obsidian",

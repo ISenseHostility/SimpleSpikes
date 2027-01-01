@@ -11,6 +11,8 @@
     "HoneycombItemMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
+    "LivingEntityMixin",
+    "LootItemKilledByPlayerConditionMixin",
     "NodeEvaluatorMixin"
   ],
   "injectors": {
