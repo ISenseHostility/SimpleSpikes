@@ -28,10 +28,10 @@
 <li><strong>🛡️ Armor-piercing netherite:</strong> the strongest spike ignores armor completely.</li>
 <li><strong>🟢 Bouncy slime spikes:</strong> they work like a slime block, bouncing back whatever lands on them.</li>
 <li><strong>🟠 Copper spikes that age:</strong> they weather like copper blocks and hit softer with each stage. Wax them with a honeycomb, by hand or from a dispenser, to keep them as they are, or scrape them back with an axe. Lightning cleans them too.</li>
-<li><strong>💥 Blast-proof obsidian:</strong> creepers can't blow up an obsidian or netherite spike trap.</li>
+<li><strong>💥 Blast-proof obsidian:</strong> creepers can't blow up an obsidian or netherite spike trap, and the Ender Dragon can't break obsidian spikes.</li>
 <li><strong>🌊 Prismarine for water farms:</strong> it deals double damage when waterlogged. Amethyst spikes chime when they hit and glow softly.</li>
 <li><strong>💀 Their own death messages:</strong> <em>"Steve found out spikes are sharp"</em>, <em>"…was pierced by a spike"</em> or <em>"…didn't bounce high enough"</em>.</li>
-<li><strong>⚙️ Configurable:</strong> set the damage of each material, and whether spikes hurt players, pets and villagers. A datapack can keep any other mob safe, or make it walk around spikes.</li>
+<li><strong>⚙️ Configurable:</strong> set the damage of each material, whether spikes hurt players, pets and villagers, and whether their kills drop XP and player-only loot. A datapack can keep any other mob safe, or make it walk around spikes.</li>
 <li><strong>🧱 Vanilla recipes:</strong> no new ores or machines, and spikes have their own creative tab.</li>
 <li><strong>🌐 Multi-loader:</strong> available for Fabric, Forge and NeoForge, powered by Balm.</li>
 </ul>
@@ -52,7 +52,7 @@
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/gold.png" alt="" width="32" height="32" /></td><td><strong>Gold</strong></td><td>1½ ❤️</td><td><strong>Never kills.</strong> Leaves mobs on ½ ❤️ so you land the final hit and keep the XP and player-only drops.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/amethyst.png" alt="" width="32" height="32" /></td><td><strong>Amethyst</strong></td><td>1½ ❤️</td><td><strong>Glows.</strong> Chimes with every hit and gives off a soft light, like an amethyst cluster.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/prismarine.png" alt="" width="32" height="32" /></td><td><strong>Prismarine</strong></td><td>1 ❤️</td><td><strong>Double damage when waterlogged:</strong> 2 ❤️ underwater, for drowned and guardian farms.</td></tr>
-<tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/obsidian.png" alt="" width="32" height="32" /></td><td><strong>Obsidian</strong></td><td>1½ ❤️</td><td><strong>Blast-proof.</strong> Creepers and TNT can't break it.</td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/obsidian.png" alt="" width="32" height="32" /></td><td><strong>Obsidian</strong></td><td>1½ ❤️</td><td><strong>Blast-proof.</strong> Creepers, TNT and the Ender Dragon can't break it.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/diamond.png" alt="" width="32" height="32" /></td><td><strong>Diamond</strong></td><td>3 ❤️</td><td><strong>Never kills</strong> either, but gets mobs down to ½ ❤️ twice as fast.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/netherite.png" alt="" width="32" height="32" /></td><td><strong>Netherite</strong></td><td>5 ❤️</td><td><strong>Ignores armor</strong> and <strong>blast-proof.</strong> The strongest spike, for anything that came prepared.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/items/slime.png" alt="" width="32" height="32" /></td><td><strong>Slime</strong></td><td>1½ ❤️</td><td><strong>Bouncy.</strong> Works like a slime block: whatever lands on it bounces back up, and whatever walks across it slows down.</td></tr>
@@ -98,7 +98,7 @@
 
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/SimpleSpikes/latest/branding/headers/faq.gif" alt="FAQ" width="800" /></p>
 
-<p><strong>Which spike should I use for a mob farm?</strong><br />Gold or diamond. They never deal the killing blow, so mobs pile up on ½ heart and you finish them off yourself, with the XP and player-only drops. Diamond gets them there twice as fast.</p>
+<p><strong>Which spike should I use for a mob farm?</strong><br />Gold or diamond. They never deal the killing blow, so mobs pile up on ½ heart and you finish them off yourself, with the XP and player-only drops. Diamond gets them there twice as fast. Want a farm that runs without you? Set <code>killsCountAsPlayerKills</code> to <code>true</code> in the config, and mobs that other spikes kill drop their XP and player-only loot too. It's off by default.</p>
 
 <p><strong>Do spikes hurt players too?</strong><br />Yes, by default. Anything alive that walks onto a spike takes damage, players included. A server can turn that off in the config, or let sneaking protect you, as it does on magma blocks.</p>
 
